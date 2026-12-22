@@ -12,6 +12,8 @@ Metric: e_L = ln(1/s*), where s* scales the load history so that the calibrated 
 the observed life (multifat.eval.load_error). Only assessment observations (Flag = 1, failures
 that were not used to calibrate) enter the statistics; design points and run-outs are excluded.
 Workbooks with fatigue-limit rows only have no life-based e_L and are not part of this matrix.
+Materials assessed by fewer than MIN_METHODS criteria allow no comparison: they are left out of
+the matrix and listed under `excluded_materials`.
 """
 import argparse
 import csv
@@ -27,6 +29,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'assets/data/figures/multifat-comparison.json'
 METRIC, ROLE = 'Error_load', 'assessment'
+MIN_METHODS = 10
 # Display order of the method families (module folders of multifat.models).
 FAMILIES = ['cp_methods', 'invariant_methods', 'integral_methods', 'energy_based_methods']
 
@@ -101,7 +104,10 @@ def build(rows, info, commit, exit_code):
     tests = {}
     for c in cells:
         tests[c['material']] = max(tests.get(c['material'], 0), c['n'])
-    materials = sorted(tests, key=lambda m: (-tests[m], m))
+    coverage = {m: sum(c['material'] == m for c in cells) for m in tests}
+    materials = sorted((m for m in tests if coverage[m] >= MIN_METHODS), key=lambda m: (-tests[m], m))
+    excluded = sorted(set(tests) - set(materials))
+    cells = [c for c in cells if c['material'] in materials]
 
     def median(values):
         values = sorted(values)
@@ -123,6 +129,8 @@ def build(rows, info, commit, exit_code):
                    'within': '|1/s* - 1| <= 0.10 or 0.20'},
         'families': FAMILIES,
         'materials': [{'id': m, 'assessment_tests': tests[m]} for m in materials],
+        'min_methods': MIN_METHODS,
+        'excluded_materials': [{'id': m, 'assessment_tests': tests[m], 'methods': coverage[m]} for m in excluded],
         'methods': [{'id': m, **info[base(m)]} for m in methods],
         'cells': sorted(cells, key=lambda c: (materials.index(c['material']), methods.index(c['method']))),
     }

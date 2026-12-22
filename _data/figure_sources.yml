@@ -14,5 +14,5 @@ seancp_sphere:
   data: /assets/data/figures/seancp-paths-fs-ext.json
 multifat_comparison:
   repository: andreachiocca/multiaxial-fatigue
-  commit: baee2f4f52f32b46bc49f07bd7299b03b5d563eb
+  commit: f8ff11f5c514b3afa1ced510abea11da273f2a10
   data: /assets/data/figures/multifat-comparison.json
