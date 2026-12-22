@@ -1,7 +1,12 @@
-"""Browser smoke checks using Chrome and the existing Jupyter websocket dependency."""
+"""Browser smoke checks driving Chrome through its DevTools protocol (needs websocket-client).
+
+Without Chrome or websocket-client the checks are skipped, unless REQUIRE_BROWSER_CHECKS is set,
+as CI does: there a missing dependency is an error, so the checks cannot disappear unnoticed.
+"""
 import functools
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -11,16 +16,22 @@ import time
 import urllib.request
 
 
+def unavailable(what):
+    message = f'browser checks; {what} is unavailable'
+    if os.environ.get('REQUIRE_BROWSER_CHECKS'):
+        return ['Required ' + message]
+    print('SKIP: ' + message)
+    return []
+
+
 def check_browser(root):
     chrome = next((shutil.which(name) for name in ('google-chrome', 'chromium', 'chromium-browser') if shutil.which(name)), None)
     if chrome is None:
-        print('SKIP: browser checks; Chrome/Chromium is unavailable')
-        return []
+        return unavailable('Chrome/Chromium')
     try:
         import websocket
     except ImportError:
-        print('SKIP: browser checks; websocket-client is unavailable')
-        return []
+        return unavailable('websocket-client')
 
     class QuietHandler(SimpleHTTPRequestHandler):
         def log_message(self, *args):

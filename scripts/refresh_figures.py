@@ -5,6 +5,9 @@ repository's default branch. When it differs from the pinned commit (or with --f
 the repository at that commit, installs it, reruns the figure's own generator and updates the pin.
 The generators call the original libraries; nothing is recomputed here.
 
+Figures are independent: when a source is unreachable or a generator fails, that figure keeps its
+data and pin, the others are still refreshed, and the script exits with PARTIAL_FAILURE.
+
     python scripts/refresh_figures.py --summary summary.md            # only figures with new commits
     python scripts/refresh_figures.py --force --only multifat_comparison
 
@@ -13,12 +16,14 @@ Run from a virtual environment: the source packages are installed into the curre
 import argparse
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = ROOT / '_data/figure_sources.yml'
+PARTIAL_FAILURE = 3  # exit code: at least one figure could not be checked or regenerated
 
 # How each figure is rebuilt: what to install from the clone and how to call its generator.
 RECIPES = {
@@ -63,6 +68,27 @@ def latest_commit(repository):
     return out[0]
 
 
+FAILURES = (subprocess.CalledProcessError, OSError, SystemExit)
+
+
+def fail(rows, failed, key, repository, pinned, reason, exc):
+    failed.append(key)
+    rows.append(f'| {key} | `{repository}` | `{pinned[:7]}` kept | **{reason}** |')
+    print(f'::warning::{key}: {reason} ({repository}): {exc}', flush=True)
+
+
+def install(repository, commit, kind, folder):
+    """Clone a source repository at a commit and install what its generators need."""
+    clone = folder / repository.replace('/', '_')
+    if clone.exists():  # left by a failed attempt of another figure of the same repository
+        shutil.rmtree(clone)
+    run(['git', 'clone', '--quiet', f'https://github.com/{repository}', str(clone)])
+    run(['git', '-C', str(clone), 'checkout', '--quiet', commit])
+    what = [str(clone)] if kind == 'package' else ['-r', str(clone / 'requirements.txt')]
+    run([sys.executable, '-m', 'pip', 'install', '--quiet', *what])
+    return clone
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--force', action='store_true', help='regenerate even if the pinned commit is current')
@@ -73,30 +99,35 @@ def main():
     unknown = set(sources) - set(RECIPES)
     if unknown:
         raise SystemExit(f'No recipe for {sorted(unknown)}')
-    rows, changed = [], []
+    rows, changed, failed = [], [], []
     with tempfile.TemporaryDirectory() as tmp:
-        clones = {}
+        clones, heads = {}, {}
         for key, entry in sources.items():
             if args.only and key not in args.only:
                 continue
             repository, pinned = entry['repository'], entry['commit']
-            latest = latest_commit(repository)
+            try:
+                if repository not in heads:
+                    heads[repository] = latest_commit(repository)
+            except FAILURES as exc:
+                fail(rows, failed, key, repository, pinned, 'source unreachable', exc)
+                continue
+            latest = heads[repository]
             if latest == pinned and not args.force:
                 rows.append(f'| {key} | `{repository}` | `{pinned[:7]}` | unchanged |')
                 continue
-            if repository not in clones:
-                clone = Path(tmp) / repository.replace('/', '_')
-                run(['git', 'clone', '--quiet', f'https://github.com/{repository}', str(clone)])
-                run(['git', '-C', str(clone), 'checkout', '--quiet', latest])
-                recipe = RECIPES[key]
-                if recipe['install'] == 'package':
-                    run([sys.executable, '-m', 'pip', 'install', '--quiet', str(clone)])
-                else:
-                    run([sys.executable, '-m', 'pip', 'install', '--quiet', '-r', str(clone / 'requirements.txt')])
-                clones[repository] = clone
-            command = [sys.executable] + [part.format(clone=clones[repository]) for part in RECIPES[key]['generator']] + ['--commit', latest]
-            run(command, cwd=ROOT)
-            write_pin(key, latest)
+            data = ROOT / entry['data'].lstrip('/')
+            previous = data.read_bytes()
+            try:
+                if repository not in clones:
+                    clones[repository] = install(repository, latest, RECIPES[key]['install'], Path(tmp))
+                command = [sys.executable] + [part.format(clone=clones[repository]) for part in RECIPES[key]['generator']] + ['--commit', latest]
+                run(command, cwd=ROOT)
+                write_pin(key, latest)
+            except FAILURES as exc:
+                data.write_bytes(previous)  # never leave new data beside an old pin
+                fail(rows, failed, key, repository, pinned, 'generation failed', exc)
+                continue
             changed.append(key)
             rows.append(f'| {key} | `{repository}` | `{pinned[:7]}` → `{latest[:7]}` | regenerated |')
     report = ['| Figure | Source | Commit | Status |', '|---|---|---|---|', *rows]
@@ -105,7 +136,8 @@ def main():
         args.summary.write_text('\n'.join(report) + '\n', encoding='utf8')
     if changed:
         print('Regenerated:', ', '.join(changed))
+    return PARTIAL_FAILURE if failed else 0
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

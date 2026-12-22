@@ -42,12 +42,17 @@ jobs:
         with:
           python-version: '3.11'
 
+      # Exit code 3: some figures failed and kept their data. The others still go to the PR;
+      # the last step then fails the run so that the problem stays visible.
       - name: Regenerate changed figures
+        id: refresh
         env:
           FORCE: ${{ inputs.force && '--force' || '' }}
         run: |
           python -m venv "$RUNNER_TEMP/venv"
-          "$RUNNER_TEMP/venv/bin/python" scripts/refresh_figures.py $FORCE --summary "$RUNNER_TEMP/summary.md"
+          "$RUNNER_TEMP/venv/bin/python" scripts/refresh_figures.py $FORCE --summary "$RUNNER_TEMP/summary.md" || code=$?
+          if [ "${code:-0}" -ne 0 ] && [ "$code" -ne 3 ]; then exit "$code"; fi
+          echo "partial=${code:-0}" >> "$GITHUB_OUTPUT"
           cat "$RUNNER_TEMP/summary.md" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Source-level tests on the new data
@@ -83,3 +88,9 @@ jobs:
         run: |
           gh workflow run build.yml --ref "$BRANCH"
           gh workflow run preview.yml --ref "$BRANCH" -f pr_number="${{ steps.pr.outputs.number }}"
+
+      - name: Report figures that could not be refreshed
+        if: steps.refresh.outputs.partial == '3'
+        run: |
+          echo "::error::Some figures could not be refreshed; see the job summary."
+          exit 1
