@@ -40,14 +40,20 @@
       "Gkantou, Michaela"
     ],
     "year": "2026",
-    "date": "2026-10-21",
-    "doi": "10.5281/zenodo.23532147",
-    "url": "https://zenodo.org/records/23532147",
+    "date": "2026-12-21",
+    "doi": "10.5281/zenodo.25504464",
+    "url": "https://zenodo.org/records/25504464",
     "access_right": "open",
     "access_label": "Open files",
     "description": "Participant package for blind fatigue-life prediction of 42CrMo4+QT steel under multiaxial high-cycle loading. It includes rules, calibration data, load cases, specimen information and submission templates.",
     "related_publications": [],
     "earlier_versions": [
+      {
+        "record_id": "23532147",
+        "version": "v2.1.2",
+        "doi": "10.5281/zenodo.23532147",
+        "url": "https://zenodo.org/records/23532147"
+      },
       {
         "record_id": "23497306",
         "version": "v2.1.1",
@@ -81,13 +87,13 @@
     ],
     "source": "Zenodo",
     "zenodo_concept_id": "20934797",
-    "zenodo_record_id": "23532147",
+    "zenodo_record_id": "25504464",
     "concept_doi": "10.5281/zenodo.20934797",
     "display_title": "FABEST: blind fatigue-life prediction",
     "featured": true,
     "topic": "Fatigue benchmarking",
     "research_anchor": "international-collaborations",
-    "version": "v2.1.2"
+    "version": "v2.1.3"
   },
   {
     "id": "zenodo-23083493",
