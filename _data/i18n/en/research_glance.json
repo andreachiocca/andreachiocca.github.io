@@ -17,7 +17,7 @@
       "fig": "R03.1",
       "chapter": "Welded structures",
       "anchor": "sharcp-ecp",
-      "text": "One ECP master curve per criterion: with Findley and with Fatemi–Socie, all 55 validation tests fall within ±2σ."
+      "text": "One ECP master curve per criterion: with Fatemi–Socie all 55 validation tests fall within ±2σ, with Findley 49."
     },
     {
       "fig": "R04.1",

@@ -1,4 +1,4 @@
-// FIG. R03.1: ECP master curves for sharp notches, drawn from sharCP outputs
+// FIG. R03.1: ECP master curves for sharp notches, drawn from the published calibration and sharCP outputs
 // (assets/data/figures/sharcp-ecp-validation.json). No criterion is evaluated here.
 (function () {
   'use strict';
@@ -102,7 +102,7 @@
       else node.setAttribute('r', p.set === 'val' ? 3.6 : 3);
     });
     root.querySelector('[data-sf-rc]').textContent = current.rc_mm.toFixed(3) + ' mm';
-    root.querySelector('[data-sf-t]').textContent = current.T_ECP.toFixed(2);
+    root.querySelector('[data-sf-t]').textContent = current.T_10_90.toFixed(2);
     root.querySelector('[data-sf-in]').textContent = current.validation_inside_band + ' / ' + current.validation.length;
     root.querySelectorAll('[data-sf-key]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.sfKey === key)); });
     svg.setAttribute('aria-label', root.dataset.label.replace('%c', current.name).replace('%i', current.validation_inside_band).replace('%n', current.validation.length));
