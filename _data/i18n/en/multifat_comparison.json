@@ -19,7 +19,7 @@
   "within20": "Within ±20 %",
   "mean": "Mean e_L ± SD",
   "label": "Matrix of %m multiaxial fatigue criteria by %n materials, coloured by %v. Use the arrow keys to move between cells.",
-  "caption": "Open benchmark of the multifat library, regenerated whenever the library changes. Rows: criteria, by family; dots on the right mark those that need strains or use their own life law. Columns: materials with fatigue-life data. Colour: share of independent tests predicted within ±10 % of the load, or mean load error e_L. Select a cell for its statistics.",
+  "caption": "Open benchmark of the multifat library, checked weekly against the library. Rows: criteria, by family; dots on the right mark those that need strains or use their own life law. Columns: materials with fatigue-life data. Colour: share of tests not used for calibration predicted within ±10 % of the load, or mean load error e_L. Select a cell for its statistics.",
   "details": "How it is computed",
   "provenance": "Output of multifat-pipeline --all (multiaxial-fatigue, commit %commit%), which calibrates and runs every registered criterion on each workbook. e_L = ln(1/s*), where s* scales the load history until the calibrated criterion predicts the observed life; e_L > 0 is conservative. Only failures not used for calibration are counted; run-outs and fatigue-limit-only workbooks are excluded. Test data come from the published sources listed in the repository's PROVENANCE.md.",
   "data": "Data (JSON)",

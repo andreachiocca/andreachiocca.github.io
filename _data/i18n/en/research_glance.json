@@ -11,13 +11,13 @@
       "fig": "R02.2",
       "chapter": "Fatigue assessment",
       "anchor": "multifat-comparison",
-      "text": "Every multifat criterion on one load-equivalent error scale, across six materials."
+      "text": "Fatigue criteria of the multifat library on one load-equivalent error scale, material by material."
     },
     {
       "fig": "R03.1",
       "chapter": "Welded structures",
       "anchor": "sharcp-ecp",
-      "text": "One ECP master curve: with Findley and Fatemi–Socie, all 55 validation tests fall within ±2σ."
+      "text": "One ECP master curve per criterion: with Findley and with Fatemi–Socie, all 55 validation tests fall within ±2σ."
     },
     {
       "fig": "R04.1",
@@ -29,7 +29,7 @@
       "fig": "R05.1",
       "chapter": "Materials and component testing",
       "anchor": "spr-fatigue",
-      "text": "A structural stress at the rivet brings lap-shear and coach-peel joints onto one S–N curve, scatter band ×2."
+      "text": "A structural stress at rivet and adhesive brings lap-shear and coach-peel joints onto one S–N curve, scatter band ×2."
     }
   ]
 }
