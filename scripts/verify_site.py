@@ -114,6 +114,20 @@ if publication_page:
         if paper.get("identifier") and not re.fullmatch(r"10\.\d{4,9}/\S+", str(paper["identifier"]), re.I):
             errors.append("Missing or malformed publication DOI")
 
+# One page per bibliography entry, with the tags that Google Scholar needs to index it.
+keys = re.findall(r"^@\w+\s*\{\s*([^,\s]+)", Path("_bibliography/PersonalPub.bib").read_text(encoding="utf-8"), re.M)
+sitemap_text = (ROOT / "sitemap.xml").read_text(encoding="utf-8") if (ROOT / "sitemap.xml").is_file() else ""
+for key in keys:
+    path = ROOT / "publications" / key / "index.html"
+    text = path.read_text(encoding="utf-8") if path.is_file() else ""
+    for tag in ("citation_title", "citation_author", "citation_publication_date"):
+        if f'name="{tag}"' not in text:
+            errors.append(f"Publication page {key} lacks {tag}")
+    if f"{ORIGIN}/publications/{key}/" not in sitemap_text:
+        errors.append(f"Publication page {key} is absent from the sitemap")
+    if publication_page and f"/publications/{key}/" not in publication_page.links:
+        errors.append(f"Publication page {key} is not linked from the publications list")
+
 try:
     sitemap = ET.parse(ROOT / "sitemap.xml")
     locations = [node.text for node in sitemap.findall(".//{*}loc")]

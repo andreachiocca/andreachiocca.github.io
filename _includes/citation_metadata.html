@@ -1,0 +1,61 @@
+{% comment %} Highwire Press tags read by Google Scholar and Zotero, plus the article's schema.org record. {% endcomment %}
+{%- assign entry = page.entry -%}
+{%- comment -%} Two parts are a page range; more are a paper number (SAE 2025-32-0045); a thesis lists its page count. {%- endcomment -%}
+{%- assign pages = entry.pages | replace: '–', '-' | replace: '--', '-' | split: '-' -%}
+{%- if entry.type == 'phdthesis' -%}{%- assign pages = '' | split: '-' -%}{%- elsif pages.size > 2 -%}{%- assign pages = pages | join: '-' | split: '|' -%}{%- endif -%}
+{%- assign issn = entry.issn | remove: '-' -%}
+    <!-- Citation metadata -->
+    <meta name="citation_title" content="{{ page.title | escape }}" />
+    {%- for author in entry.author_array %}
+    <meta name="citation_author" content="{{ author.last | escape }}, {{ author.first | escape }}" />
+    {%- endfor %}
+    <meta name="citation_publication_date" content="{{ entry.year }}" />
+    {%- if entry.date %}
+    <meta name="citation_online_date" content="{{ entry.date | replace: '-', '/' }}" />
+    {%- endif %}
+    {%- if entry.journal %}
+    <meta name="citation_journal_title" content="{{ entry.journal | strip_html | escape }}" />
+    {%- elsif entry.booktitle %}
+    <meta name="citation_conference_title" content="{{ entry.booktitle | strip_html | escape }}" />
+    {%- elsif entry.school %}
+    <meta name="citation_dissertation_institution" content="{{ entry.school | strip_html | escape }}" />
+    {%- endif %}
+    {%- if entry.volume %}
+    <meta name="citation_volume" content="{{ entry.volume }}" />
+    {%- endif %}
+    {%- if entry.number %}
+    <meta name="citation_issue" content="{{ entry.number }}" />
+    {%- endif %}
+    {%- if pages[0] %}
+    <meta name="citation_firstpage" content="{{ pages[0] | strip }}" />
+    {%- endif %}
+    {%- if pages[1] %}
+    <meta name="citation_lastpage" content="{{ pages[1] | strip }}" />
+    {%- endif %}
+    {%- if entry.issn %}
+    <meta name="citation_issn" content="{{ issn | slice: 0, 4 }}-{{ issn | slice: 4, 4 }}" />
+    {%- endif %}
+    {%- if entry.publisher %}
+    <meta name="citation_publisher" content="{{ entry.publisher | strip_html | escape }}" />
+    {%- endif %}
+    {%- if entry.doi %}
+    <meta name="citation_doi" content="{{ entry.doi | escape }}" />
+    {%- endif %}
+    <meta name="citation_abstract_html_url" content="{{ page.url | absolute_url }}" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "{% if entry.type == 'phdthesis' %}Thesis{% else %}ScholarlyArticle{% endif %}",
+      "headline": {{ page.title | jsonify }},
+      "name": {{ page.title | jsonify }},
+      "datePublished": {{ entry.date | default: entry.year | jsonify }},
+      "author": [{% for author in entry.author_array %}
+        { "@type": "Person", "name": {{ author.first | append: ' ' | append: author.last | jsonify }}{% if author.last == 'Chiocca' %}, "@id": {{ '/#person' | absolute_url | jsonify }}{% endif %} }{% unless forloop.last %},{% endunless %}{% endfor %}
+      ],{% if entry.abstract %}
+      "abstract": {{ entry.abstract | strip_html | jsonify }},{% endif %}{% if entry.journal %}
+      "isPartOf": { "@type": "Periodical", "name": {{ entry.journal | strip_html | jsonify }} },{% endif %}{% if entry.doi %}
+      "identifier": {{ entry.doi | jsonify }},
+      "sameAs": {{ entry.doi | prepend: 'https://doi.org/' | jsonify }},{% endif %}
+      "url": {{ page.url | absolute_url | jsonify }}
+    }
+    </script>

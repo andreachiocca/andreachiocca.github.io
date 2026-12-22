@@ -1,7 +1,7 @@
 - title: Research
   url: /research/
   section: research
-  pages: [research, publications, repositories, laboratory]
+  pages: [research, publications, publication, repositories, laboratory]
   # Only separate pages: sections of the Research page are reached from its own quick links.
   children:
     - title: Research overview

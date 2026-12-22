@@ -47,7 +47,7 @@
         }
         </script>
         <!-- Title -->
-        <div class="title">{{entry.title}}</div>
+        <div class="title"><a href="{{ entry.key | prepend: '/publications/' | append: '/' | relative_url }}" hreflang="en">{{entry.title}}</a></div>
         <!-- Author -->
         <div class="author">
         {% assign author_array_size = entry.author_array | size %}

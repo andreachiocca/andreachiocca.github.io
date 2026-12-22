@@ -96,11 +96,9 @@ contact_note: >
   Please contact me via email, LinkedIn or ResearchGate profile.
 
 # -----------------------------------------------------------------------------
-# Analytics and search engine verification
+# Search engine verification
 # -----------------------------------------------------------------------------
 
-google_analytics:  G-6MKJSBCS25 # your Google Analytics measurement ID (format: G-XXXXXXXXXX)
-cronitor_analytics:  # cronitor RUM analytics site ID (format: XXXXXXXXX)
 
 google_site_verification:  dikp3r0xWTdcK6WuCXotGLrRHUfT4nx9GY42ImiMvyU # your google-site-verification ID (Google Search Console)
 bing_site_verification:  # out your bing-site-verification ID (Bing Webmaster)
@@ -366,8 +364,6 @@ jekyll-diagrams:
 # Optional Features
 # -----------------------------------------------------------------------------
 
-enable_google_analytics:    true   # enables Google Analytics (GA4) on the published site
-enable_cronitor_analytics: false  # enables cronitor RUM analytics
 enable_google_verification: true  # enables google site verification
 enable_bing_verification:   true  # enables bing site verification
 enable_masonry:             false   # enables automatic project cards arrangement

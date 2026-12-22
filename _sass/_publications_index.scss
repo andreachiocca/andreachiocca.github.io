@@ -212,3 +212,16 @@
   .publications-index .publications ol.bibliography > li { padding: 1rem 0 1.15rem; }
   .publications-index .publications .title { font-size: 1.04rem; }
 }
+
+/* Paper titles link to the paper's own page. */
+.publications .title a { color: inherit; text-decoration: none; }
+.publications .title a:hover,
+.publications .title a:focus-visible { color: var(--global-theme-color); text-decoration: underline; }
+
+/* One page per paper. */
+.publication-page { max-width: 72ch; }
+.publication-page .post-title { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.3rem); line-height: 1.2; overflow-wrap: anywhere; }
+.publication-page .publication-authors { margin: 1rem 0 .25rem; }
+.publication-page .publication-venue { margin: 0; }
+.publication-page h2 { margin: 2rem 0 .75rem; font-size: 1.25rem; }
+.publication-page pre { white-space: pre-wrap; overflow-wrap: anywhere; }

@@ -40,8 +40,8 @@ subdomain for the design review.
 ## Indexing and metadata
 
 The GitHub workflow builds with `_config_preview.yml` plus a dynamically
-created URL override for the PR-specific alias. Production analytics and Google
-site verification are disabled. Preview HTML emits
+created URL override for the PR-specific alias. Google site verification is
+disabled. Preview HTML emits
 `<meta name="robots" content="noindex, nofollow, noarchive">`. The build also
 creates `_site/_headers` with `X-Robots-Tag: noindex, nofollow, noarchive`
 for Cloudflare Pages static assets. Preview `robots.txt` leaves crawling

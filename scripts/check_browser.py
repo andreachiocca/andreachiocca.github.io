@@ -84,7 +84,7 @@ def check_browser(root):
 
             command('Page.enable')
             origin = 'http://127.0.0.1:' + str(server.server_port)
-            routes = ['/', '/publications/', '/research/', '/repositories/', '/teaching/', '/cv/', '/thesis/', '/laboratory/']
+            routes = ['/', '/publications/', '/research/', '/repositories/', '/teaching/', '/cv/', '/thesis/', '/laboratory/', '/publications/Chiocca2023b/', '/publications/Chiocca2026SharpECP/']
             routes += ['/' + p.relative_to(root).as_posix().removesuffix('index.html') for p in sorted((root / 'it').rglob('*.html'))]
             for path in sorted(root.rglob('*.html')):
                 if '/projects/' in '/' + path.relative_to(root).as_posix():

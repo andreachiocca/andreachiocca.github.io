@@ -50,7 +50,7 @@ GitHub Actions runs the build, generated-site checks, and Ruby/npm advisory chec
 2. Add `bibtex_show={true}` to expose a BibTeX export. The homepage automatically shows the five most recent published records; no `selected` flag is needed.
 3. Use `html={https://...}` for the publisher landing page. Use `pdf={filename.pdf}` for a file in `assets/pdf/`, or an absolute HTTPS URL for a public version. Verify that the PDF is the correct paper and that sharing it is permitted.
 4. Add an abstract only if it belongs to that record. Link a representative paper from the research page using its BibTeX key: `/publications/#KEY`.
-5. Preview publications and check the DOI and PDF. Year grouping, DOI links, structured data, and text filtering are generated from the bibliography.
+5. Preview publications and check the DOI and PDF. Year grouping, DOI links, structured data, text filtering and the paper's own page (`/publications/KEY/`, with the citation tags read by Google Scholar) are generated from the bibliography. Keep the key stable: it is part of the URL. Adding an abstract makes the page more useful in search results.
 
 The homepage uses `_plugins/recent-publications.rb` and `_includes/recent_papers.html` to select five records from the existing Scholar bibliography at build time, using the same publication layout and DOI links. ISO `date` takes precedence over separate `year`, `month` and `day` fields. Missing month/day sort as 1 January or the first day of the known month; no date is added to the bibliographic display. Undated, explicitly unpublished, accepted/in-press/preprint and future-dated records are excluded. Equal dates use the bibliography key for a stable order. Add a verified exact date when available; year-only ties do not imply a known within-year chronology. `scripts/check_recent_publications.rb` tests date formats, eligibility, ties and automatic selection of a newly added record.
 
@@ -68,7 +68,7 @@ Keep existing post dates and public URLs stable, even when a filename has a hist
 
 ## Optional integrations and privacy
 
-Google Analytics, Cronitor, publication badge widgets, and the decorative reading progress bar are disabled by default. Existing integration settings remain available in `_config.yml`. Review privacy requirements before enabling analytics or third-party widgets; this configuration is not a legal compliance certification. Fonts are self-hosted in `assets/fonts/` and declared in `_sass/_design_system.scss`. Some script libraries (jQuery, Bootstrap/MDB, MathJax, medium-zoom) still load from CDNs.
+The site has no visitor analytics (owner decision, December 2026), so it sets no tracking cookies; search performance is read in Google Search Console. Publication badge widgets and the decorative reading progress bar are disabled by default. Review privacy requirements before enabling third-party widgets. Fonts are self-hosted in `assets/fonts/` and declared in `_sass/_design_system.scss`. Some script libraries (jQuery, Bootstrap/MDB, MathJax, medium-zoom) still load from CDNs.
 
 Bootstrap Table loads only on pages with `table: true` in front matter. Native HTML tables do not need it. MathJax loads on research-note (Distill) pages or pages with `math: true`. Masonry is disabled because the teaching overview now uses a plain list.
 
