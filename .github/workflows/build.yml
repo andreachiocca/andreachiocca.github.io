@@ -78,9 +78,13 @@ jobs:
       - name: Build site
         id: jekyll_build
         run: bundle exec jekyll build --trace
+      - name: Install the browser-check dependency
+        run: python -m pip install websocket-client==1.9.0
       - name: Verify pages, local links, metadata and sitemap
         id: verify
         shell: bash
+        env:
+          REQUIRE_BROWSER_CHECKS: '1'
         run: python scripts/verify_site.py _site 2>&1 | tee verification.log
 
       - name: Verify bilingual page pairs

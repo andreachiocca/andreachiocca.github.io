@@ -11,13 +11,13 @@
       "fig": "R02.2",
       "chapter": "Analisi a fatica",
       "anchor": "multifat-comparison",
-      "text": "Tutti i criteri di multifat sulla stessa scala di errore in carico, su sei materiali."
+      "text": "I criteri di fatica della libreria multifat sulla stessa scala di errore in carico, materiale per materiale."
     },
     {
       "fig": "R03.1",
       "chapter": "Strutture saldate",
       "anchor": "sharcp-ecp",
-      "text": "Una sola master curve ECP: con Findley e Fatemi–Socie tutte le 55 prove di validazione cadono entro ±2σ."
+      "text": "Una master curve ECP per criterio: con Fatemi–Socie tutte le 55 prove di validazione cadono entro ±2σ, con Findley 49."
     },
     {
       "fig": "R04.1",
@@ -29,7 +29,7 @@
       "fig": "R05.1",
       "chapter": "Prove su materiali e componenti",
       "anchor": "spr-fatigue",
-      "text": "Una tensione strutturale al rivetto porta giunti lap-shear e coach-peel su un'unica curva S–N, con banda di dispersione ×2."
+      "text": "Una tensione strutturale su rivetto e adesivo porta giunti lap-shear e coach-peel su un'unica curva S–N, con banda di dispersione ×2."
     }
   ]
 }

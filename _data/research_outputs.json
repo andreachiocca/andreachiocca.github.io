@@ -20,7 +20,7 @@
     "fork": false,
     "archived": false,
     "mirror_url": null,
-    "last_code_update": "2026-11-03",
+    "last_code_update": "2026-12-22",
     "featured": true,
     "topic": "Multiaxial fatigue",
     "development_note": "In development; independent scientific validation remains outstanding.",
@@ -40,14 +40,20 @@
       "Gkantou, Michaela"
     ],
     "year": "2026",
-    "date": "2026-10-21",
-    "doi": "10.5281/zenodo.23532147",
-    "url": "https://zenodo.org/records/23532147",
+    "date": "2026-12-21",
+    "doi": "10.5281/zenodo.25504464",
+    "url": "https://zenodo.org/records/25504464",
     "access_right": "open",
     "access_label": "Open files",
     "description": "Participant package for blind fatigue-life prediction of 42CrMo4+QT steel under multiaxial high-cycle loading. It includes rules, calibration data, load cases, specimen information and submission templates.",
     "related_publications": [],
     "earlier_versions": [
+      {
+        "record_id": "23532147",
+        "version": "v2.1.2",
+        "doi": "10.5281/zenodo.23532147",
+        "url": "https://zenodo.org/records/23532147"
+      },
       {
         "record_id": "23497306",
         "version": "v2.1.1",
@@ -81,13 +87,41 @@
     ],
     "source": "Zenodo",
     "zenodo_concept_id": "20934797",
-    "zenodo_record_id": "23532147",
+    "zenodo_record_id": "25504464",
     "concept_doi": "10.5281/zenodo.20934797",
     "display_title": "FABEST: blind fatigue-life prediction",
     "featured": true,
     "topic": "Fatigue benchmarking",
     "research_anchor": "international-collaborations",
-    "version": "v2.1.2"
+    "version": "v2.1.3"
+  },
+  {
+    "id": "zenodo-24190059",
+    "kind": "data",
+    "title": "Dataset for: \"Static-strength scaling of temperature and mean-stress effects in short-glass-fibre thermoplastics: a master-curve assessment of Goodman-type and Epaarachchi–Clausen fatigue models\"",
+    "type_label": "Supporting research data",
+    "schema_type": "Dataset",
+    "registry_type": "Dataset",
+    "creators": [
+      "Chiocca, Andrea"
+    ],
+    "year": "2026",
+    "date": "2026-11-13",
+    "doi": "10.5281/zenodo.24190059",
+    "url": "https://zenodo.org/records/24190059",
+    "access_right": "open",
+    "access_label": "Open files",
+    "description": "Fatigue tests on PA66-GF and PPS-GF at −30, 22 and 120 °C under tension–tension loading: 64 failures and 11 run-outs, with static properties and the analysis script.",
+    "scope_note": "Stresses and strains are normalised by confidential reference values. Load ratios, material comparisons and cycle counts are preserved.",
+    "related_publications": [],
+    "source": "Zenodo",
+    "zenodo_concept_id": "24190058",
+    "zenodo_record_id": "24190059",
+    "concept_doi": "10.5281/zenodo.24190058",
+    "earlier_versions": [],
+    "display_title": "Short-glass-fibre thermoplastics in fatigue",
+    "topic": "Experimental mechanics",
+    "research_anchor": "component-testing-and-industrial-applications"
   },
   {
     "id": "zenodo-23083493",
@@ -124,7 +158,7 @@
     "type_label": "Software",
     "title": "sharCP",
     "description": "Python implementation of the Effective Critical Plane (ECP) approach for sharp weld toes and roots through a criterion-dependent equivalent notch radius. Calibration and independent fatigue-life prediction under Mode I and Mode III with Fatemi–Socie, Findley and Smith–Watson–Topper parameters.",
-    "scope_note": "Reduced finite element and experimental inputs are included. Complete meshes and the original calibration settings are not, so reproduction of every published result has not been independently verified. The associated article will be linked after publication; the related sharp-notch dataset is a restricted Zenodo record.",
+    "scope_note": "Reduced finite element and experimental inputs are included. Complete meshes and the original calibration settings are not, so reproduction of every published result has not been independently verified.",
     "creators": [],
     "github_name": "sharCP",
     "github_full_name": "andreachiocca/sharCP",
@@ -137,7 +171,9 @@
     "archived": false,
     "mirror_url": null,
     "last_code_update": "2026-10-27",
-    "related_publications": [],
+    "related_publications": [
+      "Chiocca2026SharpECP"
+    ],
     "topic": "Multiaxial fatigue",
     "research_anchor": "sharcp-ecp",
     "access_right": "public",
@@ -189,7 +225,9 @@
     "access_right": "open",
     "access_label": "Open files",
     "description": "Calibration results of the process-volume-based Effective Critical Plane approach for sharp notches in structural-steel welded joints under Mode I and Mode III loading, with the data behind the article's master curves.",
-    "related_publications": [],
+    "related_publications": [
+      "Chiocca2026SharpECP"
+    ],
     "source": "Zenodo",
     "zenodo_concept_id": "21875884",
     "zenodo_record_id": "23501052",

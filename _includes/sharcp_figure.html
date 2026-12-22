@@ -1,4 +1,4 @@
-{% comment %} FIG. R03.1: ECP master curves for sharp notches (data precomputed by running sharCP). {% endcomment %}
+{% comment %} FIG. R03.1: ECP master curves for sharp notches (published calibration, tests evaluated with sharCP). {% endcomment %}
 {% assign sf_lang = page.lang | default: 'en' %}
 {% assign sf = site.data.i18n[sf_lang].sharcp_figure | default: site.data.i18n.en.sharcp_figure %}
 {% assign sf_data = '/assets/data/figures/sharcp-ecp-validation.json' %}
@@ -33,6 +33,6 @@
   </div>
   <figcaption id="sf-caption">{{ sf.caption | replace: 'r_c', 'r<sub>c</sub>' }}
     <details><summary>{{ sf.details }}</summary><p>{{ sf.provenance | replace: '%commit%', sf_commit }}</p>
-    <p><a href="{{ sf_data | relative_url }}">{{ sf.data }}</a>, <a href="https://github.com/andreachiocca/andreachiocca.github.io/blob/master/scripts/generate_sharcp_figure.py">{{ sf.code }}</a>, <a href="https://github.com/{{ sf_source.repository }}/tree/{{ sf_source.commit }}">sharCP@{{ sf_commit }}</a></p></details></figcaption>
+    <p><a href="{{ sf_data | relative_url }}">{{ sf.data }}</a>, <a href="https://github.com/andreachiocca/andreachiocca.github.io/blob/master/scripts/generate_sharcp_figure.py">{{ sf.code }}</a>, <a href="https://doi.org/10.5281/zenodo.23501052">{{ sf.supplement }}</a>, <a href="https://github.com/{{ sf_source.repository }}/tree/{{ sf_source.commit }}">sharCP@{{ sf_commit }}</a></p></details></figcaption>
 </figure>
 <script defer src="{{ '/assets/js/sharcp-figure.js' | relative_url | bust_file_cache }}"></script>

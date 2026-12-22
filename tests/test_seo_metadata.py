@@ -50,10 +50,16 @@ class SEOMetadataTests(unittest.TestCase):
         preview = (ROOT / "_config_preview.yml").read_text(encoding="utf-8")
         robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
         self.assertIn("enable_google_verification: true", config)
-        self.assertIn("enable_google_analytics:    true", config)
         self.assertIn("Sitemap:", robots)
-        self.assertIn("enable_google_analytics: false", preview)
+        self.assertIn("preview_mode: true", preview)
         self.assertIn("noindex", (ROOT / "_includes/metadata.html").read_text(encoding="utf-8"))
+
+    def test_no_visitor_tracking(self):
+        # Owner decision (Dec 2026): no analytics, so no cookies and no consent banner.
+        for folder in ("_includes", "_layouts"):
+            for path in (ROOT / folder).rglob("*.html"):
+                self.assertNotRegex(path.read_text(encoding="utf-8"), r"googletagmanager|google-analytics|gtag\(", str(path))
+        self.assertNotIn("google_analytics", (ROOT / "_config.yml").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

@@ -40,10 +40,12 @@
     "23083493",
     "23497306",
     "23501052",
-    "23532147"
+    "23532147",
+    "24190059",
+    "25504464"
   ],
-  "zenodo_records": 14,
-  "zenodo_resources": 7,
+  "zenodo_records": 16,
+  "zenodo_resources": 8,
   "excluded_zenodo_ids": [
     "14302835",
     "14323405",
@@ -52,5 +54,5 @@
     "2608559",
     "8214402"
   ],
-  "total_cards": 16
+  "total_cards": 17
 }

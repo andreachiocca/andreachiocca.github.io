@@ -38,6 +38,18 @@ class MultifatComparisonDataTests(unittest.TestCase):
             self.assertIn(material, materials)
         self.assertEqual(methods, {c['method'] for c in DATA['cells']})
 
+    def test_sparse_materials_are_excluded_and_declared(self):
+        # Owner decision (Dec 2026): a column needs enough criteria to be a comparison.
+        for m in DATA['materials']:
+            self.assertGreaterEqual(sum(c['material'] == m['id'] for c in DATA['cells']), DATA['min_methods'], m['id'])
+        shown = {m['id'] for m in DATA['materials']}
+        for m in DATA['excluded_materials']:
+            self.assertLess(m['methods'], DATA['min_methods'])
+            self.assertNotIn(m['id'], shown)
+            for lang in ('en', 'it'):
+                text = json.loads((ROOT / f'_data/i18n/{lang}/multifat_comparison.json').read_text(encoding='utf8'))['provenance']
+                self.assertIn(m['id'].replace('_', ' '), text)
+
     def test_methods_are_grouped_by_family(self):
         order = [DATA['families'].index(m['family']) for m in DATA['methods']]
         self.assertEqual(order, sorted(order))

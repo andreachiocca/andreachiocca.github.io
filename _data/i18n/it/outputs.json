@@ -61,11 +61,16 @@
   },
   "github-andreachiocca-sharCP": {
     "description": "Implementazione Python dell’approccio Effective Critical Plane (ECP) per piedi e radici di saldatura a intaglio acuto, tramite un raggio di intaglio equivalente dipendente dal criterio. Calibrazione e previsione indipendente della vita a fatica in Modo I e Modo III con i parametri di Fatemi–Socie, Findley e Smith–Watson–Topper.",
-    "scope_note": "Sono inclusi input ridotti, numerici agli elementi finiti e sperimentali. Le mesh complete e le impostazioni di calibrazione originali non sono incluse: la riproduzione di tutti i risultati pubblicati non è stata quindi verificata in modo indipendente. L’articolo associato sarà collegato dopo la pubblicazione; il dataset relativo agli intagli acuti è un record Zenodo ad accesso limitato.",
+    "scope_note": "Sono inclusi input ridotti, numerici agli elementi finiti e sperimentali. Le mesh complete e le impostazioni di calibrazione originali non sono incluse: la riproduzione di tutti i risultati pubblicati non è stata quindi verificata in modo indipendente.",
     "topic": "Fatica multiassiale"
   },
   "zenodo-23083493": {
     "description": "Dati sperimentali di fatica multiassiale raccolti dalla letteratura e curati nell'ambito della COST Action CA23109 (FABER), Working Group 4.3, per il confronto e la verifica dei criteri di fatica multiassiale.",
     "topic": "Confronto di metodi di previsione a fatica"
+  },
+  "zenodo-24190059": {
+    "description": "Prove di fatica su PA66-GF e PPS-GF a −30, 22 e 120 °C con carico di trazione–trazione: 64 rotture e 11 run-out, con proprietà statiche e script di analisi.",
+    "topic": "Meccanica sperimentale",
+    "scope_note": "Tensioni e deformazioni sono normalizzate con valori di riferimento riservati. Restano invariati i rapporti di carico, i confronti tra materiali e il numero di cicli."
   }
 }
