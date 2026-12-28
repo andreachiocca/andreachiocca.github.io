@@ -2,11 +2,11 @@
 # Written by scripts/refresh_figures.py together with the matching data file; tests check they agree.
 damage_sphere:
   repository: andreachiocca/multiaxial-fatigue
-  commit: f8ff11f5c514b3afa1ced510abea11da273f2a10
+  commit: 2724a49733917e0943ac968d6b966ef9fbb41667
   data: /assets/data/figures/damage-sphere-findley.json
 sharcp_figure:
   repository: andreachiocca/sharCP
-  commit: e87d01d70aec5992720df584dae82d7d224bc616
+  commit: 8112884b68e30ac6cb23f91373c2a068fb238e88
   data: /assets/data/figures/sharcp-ecp-validation.json
 seancp_sphere:
   repository: andreachiocca/SeAn-CP
@@ -14,5 +14,5 @@ seancp_sphere:
   data: /assets/data/figures/seancp-paths-fs-ext.json
 multifat_comparison:
   repository: andreachiocca/multiaxial-fatigue
-  commit: f8ff11f5c514b3afa1ced510abea11da273f2a10
+  commit: 2724a49733917e0943ac968d6b966ef9fbb41667
   data: /assets/data/figures/multifat-comparison.json
