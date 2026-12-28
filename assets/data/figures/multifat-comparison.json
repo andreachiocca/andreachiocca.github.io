@@ -2,11 +2,11 @@
  "figure": "multifat_comparison",
  "source": {
   "repository": "andreachiocca/multiaxial-fatigue",
-  "commit": "f8ff11f5c514b3afa1ced510abea11da273f2a10",
+  "commit": "2724a49733917e0943ac968d6b966ef9fbb41667",
   "command": "multifat-pipeline --all",
   "table": "Results/current/Comparison/summary_error_stats_by_role.csv",
   "pipeline_exit_code": 1,
-  "generated": "2026-12-22"
+  "generated": "2026-12-28"
  },
  "metric": {
   "name": "Error_load",
@@ -22,15 +22,23 @@
  ],
  "materials": [
   {
+   "id": "18Ni300_LPBF_Karolczuk",
+   "assessment_tests": 277
+  },
+  {
+   "id": "Al7075_T651_Karolczuk",
+   "assessment_tests": 120
+  },
+  {
+   "id": "S355_Kluger",
+   "assessment_tests": 115
+  },
+  {
    "id": "Al7075_T6",
    "assessment_tests": 76
   },
   {
    "id": "42CrMo4_FABEST",
-   "assessment_tests": 59
-  },
-  {
-   "id": "Al7075_T651_Karolczuk",
    "assessment_tests": 59
   },
   {
@@ -56,6 +64,10 @@
   {
    "id": "Al6082_T6_Susmel",
    "assessment_tests": 36
+  },
+  {
+   "id": "S355_Dantas",
+   "assessment_tests": 21
   },
   {
    "id": "42CrMo4_Reis",
@@ -98,18 +110,6 @@
    "optional_constants": []
   },
   {
-   "id": "FIN",
-   "family": "cp_methods",
-   "citation": "Findley (1959), A theory for the effect of mean stress on fatigue of metals under combined torsion and axial load or bending",
-   "url": "https://doi.org/10.1115/1.4008327",
-   "inputs": "stress",
-   "life_law": "master_curve",
-   "constants": [
-    "k_FI"
-   ],
-   "optional_constants": []
-  },
-  {
    "id": "WANG2018",
    "family": "cp_methods",
    "citation": "Wang, Shang, Sun & Chen (2018), Multiaxial high-cycle fatigue life prediction model considering mean shear stress effect under constant and variable amplitude loading, Eqs. (2)-(9), (15)-(20)",
@@ -126,33 +126,6 @@
    ]
   },
   {
-   "id": "MSWT",
-   "family": "cp_methods",
-   "citation": "Modified SWT form reported by Zhu et al. (2018), Evaluation and comparison of critical plane criteria for multiaxial fatigue analysis of ductile and brittle materials",
-   "url": "https://doi.org/10.1016/j.ijfatigue.2018.03.028",
-   "inputs": "stress_strain",
-   "life_law": "master_curve",
-   "constants": [],
-   "optional_constants": [
-    "a_MSWT"
-   ]
-  },
-  {
-   "id": "MDC",
-   "family": "cp_methods",
-   "citation": "Margetin, Ďurka & Chmelko (2016), Multiaxial fatigue criterion based on parameters from torsion and axial S-N curve, Eqs. (4)-(8)",
-   "url": "https://doi.org/10.3221/IGF-ESIS.37.20",
-   "inputs": "stress",
-   "life_law": "native",
-   "constants": [
-    "b0",
-    "b_fat",
-    "sigma_f",
-    "tau_f"
-   ],
-   "optional_constants": []
-  },
-  {
    "id": "LIU2025",
    "family": "cp_methods",
    "citation": "Liu, Xie & Hao (2025), A multiaxial high-cycle fatigue life evaluation model based on the critical plane method, Eqs. (21)-(27)",
@@ -167,41 +140,26 @@
    ]
   },
   {
-   "id": "WANG2022",
+   "id": "MSWT",
    "family": "cp_methods",
-   "citation": "Wang, Sun, Liu, Liu & Shang (2022), Multiaxial high-cycle fatigue failure and life prediction based on critical plane method, Eqs. (10), (15), (18)-(24)",
-   "url": "https://doi.org/10.1177/10567895221091308",
+   "citation": "Modified SWT form reported by Zhu et al. (2018), Evaluation and comparison of critical plane criteria for multiaxial fatigue analysis of ductile and brittle materials",
+   "url": "https://doi.org/10.1016/j.ijfatigue.2018.03.028",
+   "inputs": "stress_strain",
+   "life_law": "master_curve",
+   "constants": [],
+   "optional_constants": [
+    "a_MSWT"
+   ]
+  },
+  {
+   "id": "FIN",
+   "family": "cp_methods",
+   "citation": "Findley (1959), A theory for the effect of mean stress on fatigue of metals under combined torsion and axial load or bending",
+   "url": "https://doi.org/10.1115/1.4008327",
    "inputs": "stress",
    "life_law": "master_curve",
    "constants": [
-    "Sigm1",
-    "Sy",
-    "Taum1"
-   ],
-   "optional_constants": []
-  },
-  {
-   "id": "MKBM",
-   "family": "cp_methods",
-   "citation": "Li et al. (2011), Multiaxial fatigue life prediction for various metallic materials based on the critical plane approach",
-   "url": "https://doi.org/10.1016/j.ijfatigue.2010.07.003",
-   "inputs": "stress_strain",
-   "life_law": "master_curve",
-   "constants": [
-    "Sy"
-   ],
-   "optional_constants": []
-  },
-  {
-   "id": "MWHS",
-   "family": "cp_methods",
-   "citation": "Wu, Li, Fang & Song (2017), Evaluation of multiaxial fatigue life prediction criteria for Ni-based superalloy GH4169, Eq. (19)",
-   "url": "https://doi.org/10.1177/0954406217708214",
-   "inputs": "stress_strain",
-   "life_law": "master_curve",
-   "constants": [
-    "E",
-    "Sy"
+    "k_FI"
    ],
    "optional_constants": []
   },
@@ -219,16 +177,59 @@
    "optional_constants": []
   },
   {
-   "id": "LI",
+   "id": "WANG2022",
    "family": "cp_methods",
-   "citation": "Li et al. (2021), Multiaxial fatigue life prediction for metals by means of an improved strain energy density-based critical plane criterion",
-   "url": "https://doi.org/10.1016/j.euromechsol.2021.104353",
+   "citation": "Wang, Sun, Liu, Liu & Shang (2022), Multiaxial high-cycle fatigue failure and life prediction based on critical plane method, Eqs. (10), (15), (18)-(24)",
+   "url": "https://doi.org/10.1177/10567895221091308",
+   "inputs": "stress",
+   "life_law": "master_curve",
+   "constants": [
+    "Sigm1",
+    "Sy",
+    "Taum1"
+   ],
+   "optional_constants": []
+  },
+  {
+   "id": "MWHS",
+   "family": "cp_methods",
+   "citation": "Wu, Li, Fang & Song (2017), Evaluation of multiaxial fatigue life prediction criteria for Ni-based superalloy GH4169, Eq. (19)",
+   "url": "https://doi.org/10.1177/0954406217708214",
    "inputs": "stress_strain",
    "life_law": "master_curve",
-   "constants": [],
-   "optional_constants": [
-    "L_LI"
-   ]
+   "constants": [
+    "E",
+    "Sy"
+   ],
+   "optional_constants": []
+  },
+  {
+   "id": "DANGVAN",
+   "family": "cp_methods",
+   "citation": "Dang Van (1973), Sur la résistance à la fatigue des métaux, Sciences et Technique de l'Armement 47, 647–722",
+   "url": "",
+   "inputs": "stress",
+   "life_law": "master_curve",
+   "constants": [
+    "Sigm1",
+    "Taum1"
+   ],
+   "optional_constants": []
+  },
+  {
+   "id": "MDC",
+   "family": "cp_methods",
+   "citation": "Margetin, Ďurka & Chmelko (2016), Multiaxial fatigue criterion based on parameters from torsion and axial S-N curve, Eqs. (4)-(8)",
+   "url": "https://doi.org/10.3221/IGF-ESIS.37.20",
+   "inputs": "stress",
+   "life_law": "native",
+   "constants": [
+    "b0",
+    "b_fat",
+    "sigma_f",
+    "tau_f"
+   ],
+   "optional_constants": []
   },
   {
    "id": "CARSPA",
@@ -246,6 +247,19 @@
     "c_CARSPA",
     "m_sigma"
    ]
+  },
+  {
+   "id": "MATAKE",
+   "family": "cp_methods",
+   "citation": "Matake (1977), An explanation on fatigue limit under combined stress",
+   "url": "https://doi.org/10.1299/jsme1958.20.257",
+   "inputs": "stress",
+   "life_law": "master_curve",
+   "constants": [
+    "Sigm1",
+    "Taum1"
+   ],
+   "optional_constants": []
   },
   {
    "id": "KUJAWSKI2021",
@@ -268,15 +282,14 @@
    "optional_constants": []
   },
   {
-   "id": "FS",
+   "id": "MKBM",
    "family": "cp_methods",
-   "citation": "Fatemi & Socie (1988), A critical plane approach to multiaxial fatigue damage including out-of-phase loading",
-   "url": "https://doi.org/10.1111/j.1460-2695.1988.tb01169.x",
+   "citation": "Li et al. (2011), Multiaxial fatigue life prediction for various metallic materials based on the critical plane approach",
+   "url": "https://doi.org/10.1016/j.ijfatigue.2010.07.003",
    "inputs": "stress_strain",
    "life_law": "master_curve",
    "constants": [
-    "Sy",
-    "k_FS"
+    "Sy"
    ],
    "optional_constants": []
   },
@@ -296,55 +309,16 @@
    ]
   },
   {
-   "id": "DANGVAN",
+   "id": "LI",
    "family": "cp_methods",
-   "citation": "Dang Van (1973), Sur la résistance à la fatigue des métaux, Sciences et Technique de l'Armement 47, 647–722",
-   "url": "",
-   "inputs": "stress",
-   "life_law": "master_curve",
-   "constants": [
-    "Sigm1",
-    "Taum1"
-   ],
-   "optional_constants": []
-  },
-  {
-   "id": "MATAKE",
-   "family": "cp_methods",
-   "citation": "Matake (1977), An explanation on fatigue limit under combined stress",
-   "url": "https://doi.org/10.1299/jsme1958.20.257",
-   "inputs": "stress",
-   "life_law": "master_curve",
-   "constants": [
-    "Sigm1",
-    "Taum1"
-   ],
-   "optional_constants": []
-  },
-  {
-   "id": "MGSE_ZHU",
-   "family": "cp_methods",
-   "citation": "Zhu et al. (2018), Evaluation and comparison of critical plane criteria for multiaxial fatigue analysis of ductile and brittle materials",
-   "url": "https://doi.org/10.1016/j.ijfatigue.2018.03.028",
+   "citation": "Li et al. (2021), Multiaxial fatigue life prediction for metals by means of an improved strain energy density-based critical plane criterion",
+   "url": "https://doi.org/10.1016/j.euromechsol.2021.104353",
    "inputs": "stress_strain",
    "life_law": "master_curve",
    "constants": [],
    "optional_constants": [
-    "k_MGSE"
+    "L_LI"
    ]
-  },
-  {
-   "id": "MWCM",
-   "family": "cp_methods",
-   "citation": "Susmel & Lazzarin (2002), A bi-parametric Wöhler curve for high cycle multiaxial fatigue assessment, Eqs. (5), (8)-(13)",
-   "url": "https://doi.org/10.1046/j.1460-2695.2002.00462.x",
-   "inputs": "stress",
-   "life_law": "master_curve",
-   "constants": [
-    "Sigm1",
-    "Taum1"
-   ],
-   "optional_constants": []
   },
   {
    "id": "NINIC",
@@ -362,14 +336,58 @@
    ]
   },
   {
-   "id": "MGSE_YU",
+   "id": "MWCM",
    "family": "cp_methods",
-   "citation": "Yu, Zhu, Liu & Liu (2017), Multiaxial fatigue damage parameter and life prediction without any additional material constants, Eq. (11)",
-   "url": "https://doi.org/10.3390/ma10080923",
+   "citation": "Susmel & Lazzarin (2002), A bi-parametric Wöhler curve for high cycle multiaxial fatigue assessment, Eqs. (5), (8)-(13)",
+   "url": "https://doi.org/10.1046/j.1460-2695.2002.00462.x",
+   "inputs": "stress",
+   "life_law": "master_curve",
+   "constants": [
+    "Sigm1",
+    "Taum1"
+   ],
+   "optional_constants": []
+  },
+  {
+   "id": "FS",
+   "family": "cp_methods",
+   "citation": "Fatemi & Socie (1988), A critical plane approach to multiaxial fatigue damage including out-of-phase loading",
+   "url": "https://doi.org/10.1111/j.1460-2695.1988.tb01169.x",
+   "inputs": "stress_strain",
+   "life_law": "master_curve",
+   "constants": [
+    "Sy",
+    "k_FS"
+   ],
+   "optional_constants": []
+  },
+  {
+   "id": "LIU2021",
+   "family": "cp_methods",
+   "citation": "Liu, Ran, Wei & Zhang (2021), A critical plane-based multiaxial fatigue life prediction method considering the material sensitivity and the shear stress",
+   "url": "https://doi.org/10.1016/j.ijpvp.2021.104532",
+   "inputs": "stress_strain",
+   "life_law": "master_curve",
+   "constants": [
+    "E",
+    "Su",
+    "nu"
+   ],
+   "optional_constants": [
+    "tau_f"
+   ]
+  },
+  {
+   "id": "MGSE_ZHU",
+   "family": "cp_methods",
+   "citation": "Zhu et al. (2018), Evaluation and comparison of critical plane criteria for multiaxial fatigue analysis of ductile and brittle materials",
+   "url": "https://doi.org/10.1016/j.ijfatigue.2018.03.028",
    "inputs": "stress_strain",
    "life_law": "master_curve",
    "constants": [],
-   "optional_constants": []
+   "optional_constants": [
+    "k_MGSE"
+   ]
   },
   {
    "id": "VSE",
@@ -382,6 +400,29 @@
    "optional_constants": [
     "vse_mode"
    ]
+  },
+  {
+   "id": "MGSE_YU",
+   "family": "cp_methods",
+   "citation": "Yu, Zhu, Liu & Liu (2017), Multiaxial fatigue damage parameter and life prediction without any additional material constants, Eq. (11)",
+   "url": "https://doi.org/10.3390/ma10080923",
+   "inputs": "stress_strain",
+   "life_law": "master_curve",
+   "constants": [],
+   "optional_constants": []
+  },
+  {
+   "id": "MCD",
+   "family": "cp_methods",
+   "citation": "McDiarmid (1991), A general criterion for high cycle multiaxial fatigue failure",
+   "url": "https://doi.org/10.1111/j.1460-2695.1991.tb00673.x",
+   "inputs": "stress",
+   "life_law": "master_curve",
+   "constants": [
+    "Su",
+    "Taum1"
+   ],
+   "optional_constants": []
   },
   {
    "id": "MMCCM",
@@ -407,19 +448,6 @@
    ]
   },
   {
-   "id": "MCD",
-   "family": "cp_methods",
-   "citation": "McDiarmid (1991), A general criterion for high cycle multiaxial fatigue failure",
-   "url": "https://doi.org/10.1111/j.1460-2695.1991.tb00673.x",
-   "inputs": "stress",
-   "life_law": "master_curve",
-   "constants": [
-    "Su",
-    "Taum1"
-   ],
-   "optional_constants": []
-  },
-  {
    "id": "GSA",
    "family": "cp_methods",
    "citation": "Ince & Glinka (2014), A generalized fatigue damage parameter for multiaxial fatigue life prediction under proportional and non-proportional loadings",
@@ -437,26 +465,10 @@
    ]
   },
   {
-   "id": "LIU2021",
-   "family": "cp_methods",
-   "citation": "Liu, Ran, Wei & Zhang (2021), A critical plane-based multiaxial fatigue life prediction method considering the material sensitivity and the shear stress",
-   "url": "https://doi.org/10.1016/j.ijpvp.2021.104532",
-   "inputs": "stress_strain",
-   "life_law": "master_curve",
-   "constants": [
-    "E",
-    "Su",
-    "nu"
-   ],
-   "optional_constants": [
-    "tau_f"
-   ]
-  },
-  {
-   "id": "PBP",
+   "id": "KHALIJ",
    "family": "invariant_methods",
-   "citation": "Cristofori, Susmel & Tovo (2008), A stress invariant based criterion to estimate fatigue damage under multiaxial loading, Eqs. (4)-(13)",
-   "url": "https://doi.org/10.1016/j.ijfatigue.2007.11.006",
+   "citation": "Khalij, Pagnacco & Troian (2017), Fatigue criterion improvement of Gough and Nishihara & Kawamoto to predict the fatigue damage of a wide range of metallic materials, Eqs. (12), (22), (23), (26)",
+   "url": "https://doi.org/10.1016/j.ijfatigue.2017.02.016",
    "inputs": "stress",
    "life_law": "master_curve",
    "constants": [
@@ -479,20 +491,29 @@
    "optional_constants": []
   },
   {
-   "id": "MMMH",
+   "id": "PBP",
    "family": "invariant_methods",
-   "citation": "Mertens & Liebich (2017), A time dependent equivalent stress function for proportional and non-proportional transient loaded and notched metallic components, Eqs. (1), (4), (20)-(25), smooth surface; endurance-limit Haigh line with M of Dubbel (2004) E1",
-   "url": "https://doi.org/10.1016/j.ijfatigue.2017.06.003",
+   "citation": "Cristofori, Susmel & Tovo (2008), A stress invariant based criterion to estimate fatigue damage under multiaxial loading, Eqs. (4)-(13)",
+   "url": "https://doi.org/10.1016/j.ijfatigue.2007.11.006",
    "inputs": "stress",
    "life_law": "master_curve",
    "constants": [
     "Sigm1",
     "Taum1"
    ],
+   "optional_constants": []
+  },
+  {
+   "id": "MATSUBARA",
+   "family": "invariant_methods",
+   "citation": "Matsubara, Hayashida & Kano (2018), Predicting the multiaxial fatigue limit and the multiaxial high-cycle fatigue life based on the unified equivalent shear stress from axial strength characteristics with various waveforms, Eqs. (9), (13)-(15)",
+   "url": "https://doi.org/10.1016/j.ijfatigue.2017.12.001",
+   "inputs": "stress",
+   "life_law": "master_curve",
+   "constants": [],
    "optional_constants": [
-    "M_MMMH",
-    "Sig0",
-    "Su"
+    "Su",
+    "sigma_T"
    ]
   },
   {
@@ -513,16 +534,20 @@
    ]
   },
   {
-   "id": "MATSUBARA",
+   "id": "MMMH",
    "family": "invariant_methods",
-   "citation": "Matsubara, Hayashida & Kano (2018), Predicting the multiaxial fatigue limit and the multiaxial high-cycle fatigue life based on the unified equivalent shear stress from axial strength characteristics with various waveforms, Eqs. (9), (13)-(15)",
-   "url": "https://doi.org/10.1016/j.ijfatigue.2017.12.001",
+   "citation": "Mertens & Liebich (2017), A time dependent equivalent stress function for proportional and non-proportional transient loaded and notched metallic components, Eqs. (1), (4), (20)-(25), smooth surface; endurance-limit Haigh line with M of Dubbel (2004) E1",
+   "url": "https://doi.org/10.1016/j.ijfatigue.2017.06.003",
    "inputs": "stress",
    "life_law": "master_curve",
-   "constants": [],
+   "constants": [
+    "Sigm1",
+    "Taum1"
+   ],
    "optional_constants": [
-    "Su",
-    "sigma_T"
+    "M_MMMH",
+    "Sig0",
+    "Su"
    ]
   },
   {
@@ -530,46 +555,6 @@
    "family": "invariant_methods",
    "citation": "Vu, Halm & Nadot (2010), Multiaxial fatigue criterion for complex loading based on stress invariants, Eqs. (6)-(21)",
    "url": "https://doi.org/10.1016/j.ijfatigue.2009.11.006",
-   "inputs": "stress",
-   "life_law": "master_curve",
-   "constants": [
-    "Sigm1",
-    "Su",
-    "Taum1"
-   ],
-   "optional_constants": []
-  },
-  {
-   "id": "GOLOS",
-   "family": "invariant_methods",
-   "citation": "Golos, Debski & Debski (2014), A stress-based fatigue criterion to assess high-cycle fatigue under in-phase multiaxial loading conditions, Eqs. (29)-(32)",
-   "url": "https://doi.org/10.1016/j.tafmec.2014.07.005",
-   "inputs": "stress",
-   "life_law": "master_curve",
-   "constants": [
-    "Sigm1",
-    "Taum1"
-   ],
-   "optional_constants": []
-  },
-  {
-   "id": "KHALIJ",
-   "family": "invariant_methods",
-   "citation": "Khalij, Pagnacco & Troian (2017), Fatigue criterion improvement of Gough and Nishihara & Kawamoto to predict the fatigue damage of a wide range of metallic materials, Eqs. (12), (22), (23), (26)",
-   "url": "https://doi.org/10.1016/j.ijfatigue.2017.02.016",
-   "inputs": "stress",
-   "life_law": "master_curve",
-   "constants": [
-    "Sigm1",
-    "Taum1"
-   ],
-   "optional_constants": []
-  },
-  {
-   "id": "SINES",
-   "family": "invariant_methods",
-   "citation": "Sines (1959), Behavior of metals under complex static and alternating stresses; as restated by Papadopoulos et al. (1997), A comparative study of multiaxial high-cycle fatigue criteria for metals, Eqs. (44), (62)-(64)",
-   "url": "https://doi.org/10.1016/S0142-1123(96)00064-3",
    "inputs": "stress",
    "life_law": "master_curve",
    "constants": [
@@ -588,6 +573,20 @@
    "life_law": "master_curve",
    "constants": [
     "Sigm1",
+    "Taum1"
+   ],
+   "optional_constants": []
+  },
+  {
+   "id": "SINES",
+   "family": "invariant_methods",
+   "citation": "Sines (1959), Behavior of metals under complex static and alternating stresses; as restated by Papadopoulos et al. (1997), A comparative study of multiaxial high-cycle fatigue criteria for metals, Eqs. (44), (62)-(64)",
+   "url": "https://doi.org/10.1016/S0142-1123(96)00064-3",
+   "inputs": "stress",
+   "life_law": "master_curve",
+   "constants": [
+    "Sigm1",
+    "Su",
     "Taum1"
    ],
    "optional_constants": []
@@ -676,19 +675,6 @@
    ]
   },
   {
-   "id": "PI",
-   "family": "integral_methods",
-   "citation": "Papuga & Růžička (2008), Two new multiaxial criteria for high cycle fatigue computation, Eq. (16), Appendix A",
-   "url": "https://doi.org/10.1016/j.ijfatigue.2007.02.015",
-   "inputs": "stress",
-   "life_law": "master_curve",
-   "constants": [
-    "Sigm1",
-    "Taum1"
-   ],
-   "optional_constants": []
-  },
-  {
    "id": "CAIM",
    "family": "integral_methods",
    "citation": "Boehme, Papuga & Lange (2026), Decoupling amplitude and mean stress effects in multiaxial fatigue: A critical–integral approach",
@@ -704,6 +690,19 @@
     "Su",
     "Tau0"
    ]
+  },
+  {
+   "id": "PI",
+   "family": "integral_methods",
+   "citation": "Papuga & Růžička (2008), Two new multiaxial criteria for high cycle fatigue computation, Eq. (16), Appendix A",
+   "url": "https://doi.org/10.1016/j.ijfatigue.2007.02.015",
+   "inputs": "stress",
+   "life_law": "master_curve",
+   "constants": [
+    "Sigm1",
+    "Taum1"
+   ],
+   "optional_constants": []
   },
   {
    "id": "BP",
@@ -749,15 +748,15 @@
    ]
   },
   {
-   "id": "PDS_FS",
+   "id": "PAPADOPOULOS",
    "family": "integral_methods",
-   "citation": "Albinmousa & Al Hussain (2021), Polar damage sum concept for constant amplitude proportional and nonproportional multiaxial fatigue analysis, Eqs. (9), (12), (14), (17), (19)",
-   "url": "https://doi.org/10.1016/j.finmec.2021.100025",
-   "inputs": "stress_strain",
+   "citation": "Papadopoulos (2001), Long life fatigue under multiaxial loading, Eqs. (10), (25), (41)",
+   "url": "https://doi.org/10.1016/S0142-1123(01)00059-7",
+   "inputs": "stress",
    "life_law": "master_curve",
    "constants": [
-    "Sy",
-    "k_PDS"
+    "Sigm1",
+    "Taum1"
    ],
    "optional_constants": []
   },
@@ -775,26 +774,16 @@
    "optional_constants": []
   },
   {
-   "id": "PAPADOPOULOS",
+   "id": "PDS_FS",
    "family": "integral_methods",
-   "citation": "Papadopoulos (2001), Long life fatigue under multiaxial loading, Eqs. (10), (25), (41)",
-   "url": "https://doi.org/10.1016/S0142-1123(01)00059-7",
-   "inputs": "stress",
-   "life_law": "master_curve",
-   "constants": [
-    "Sigm1",
-    "Taum1"
-   ],
-   "optional_constants": []
-  },
-  {
-   "id": "SWTD",
-   "family": "energy_based_methods",
-   "citation": "Kujawski (2014), A deviatoric version of the SWT parameter",
-   "url": "https://doi.org/10.1016/j.ijfatigue.2013.12.002",
+   "citation": "Albinmousa & Al Hussain (2021), Polar damage sum concept for constant amplitude proportional and nonproportional multiaxial fatigue analysis, Eqs. (9), (12), (14), (17), (19)",
+   "url": "https://doi.org/10.1016/j.finmec.2021.100025",
    "inputs": "stress_strain",
    "life_law": "master_curve",
-   "constants": [],
+   "constants": [
+    "Sy",
+    "k_PDS"
+   ],
    "optional_constants": []
   },
   {
@@ -814,95 +803,969 @@
     "n_EK",
     "n_prime"
    ]
+  },
+  {
+   "id": "SWTD",
+   "family": "energy_based_methods",
+   "citation": "Kujawski (2014), A deviatoric version of the SWT parameter",
+   "url": "https://doi.org/10.1016/j.ijfatigue.2013.12.002",
+   "inputs": "stress_strain",
+   "life_law": "master_curve",
+   "constants": [],
+   "optional_constants": []
   }
  ],
  "cells": [
   {
+   "material": "18Ni300_LPBF_Karolczuk",
+   "method": "LIU2025",
+   "n": 277,
+   "mean": 0.09434381503499324,
+   "sd": 0.23303439270331702,
+   "within10": 0.26714801444043323,
+   "within20": 0.6028880866425993
+  },
+  {
+   "material": "18Ni300_LPBF_Karolczuk",
+   "method": "MSWT",
+   "n": 247,
+   "mean": 0.010472538546009345,
+   "sd": 0.17190916650163623,
+   "within10": 0.5748987854251012,
+   "within20": 0.8623481781376519
+  },
+  {
+   "material": "18Ni300_LPBF_Karolczuk",
+   "method": "FIN",
+   "n": 247,
+   "mean": 0.08307427770432294,
+   "sd": 0.17373811379668422,
+   "within10": 0.4898785425101215,
+   "within20": 0.7935222672064778
+  },
+  {
+   "material": "18Ni300_LPBF_Karolczuk",
+   "method": "GSE",
+   "n": 277,
+   "mean": 0.12325357950670832,
+   "sd": 0.20201322892141305,
+   "within10": 0.36823104693140796,
+   "within20": 0.6570397111913358
+  },
+  {
+   "material": "18Ni300_LPBF_Karolczuk",
+   "method": "MWHS",
+   "n": 274,
+   "mean": -0.09850868856005006,
+   "sd": 0.22207211644081182,
+   "within10": 0.42700729927007297,
+   "within20": 0.7116788321167883
+  },
+  {
+   "material": "18Ni300_LPBF_Karolczuk",
+   "method": "KUJAWSKI2021",
+   "n": 277,
+   "mean": -0.07764109070807804,
+   "sd": 0.19093877662917827,
+   "within10": 0.4007220216606498,
+   "within20": 0.703971119133574
+  },
+  {
+   "material": "18Ni300_LPBF_Karolczuk",
+   "method": "SWT",
+   "n": 277,
+   "mean": -0.07764109070807804,
+   "sd": 0.19093877662917827,
+   "within10": 0.4007220216606498,
+   "within20": 0.703971119133574
+  },
+  {
+   "material": "18Ni300_LPBF_Karolczuk",
+   "method": "MKBM",
+   "n": 277,
+   "mean": 0.05906809551334338,
+   "sd": 0.2537093530319862,
+   "within10": 0.35018050541516244,
+   "within20": 0.6750902527075813
+  },
+  {
+   "material": "18Ni300_LPBF_Karolczuk",
+   "method": "LI",
+   "n": 247,
+   "mean": 0.1156002249100339,
+   "sd": 0.23333332827220918,
+   "within10": 0.3562753036437247,
+   "within20": 0.5991902834008097
+  },
+  {
+   "material": "18Ni300_LPBF_Karolczuk",
+   "method": "FS",
+   "n": 247,
+   "mean": 0.04237185510271662,
+   "sd": 0.2487230066676807,
+   "within10": 0.3481781376518219,
+   "within20": 0.6761133603238867
+  },
+  {
+   "material": "18Ni300_LPBF_Karolczuk",
+   "method": "LIU2021",
+   "n": 277,
+   "mean": 0.10738009268437446,
+   "sd": 0.26461148580712285,
+   "within10": 0.23826714801444043,
+   "within20": 0.5306859205776173
+  },
+  {
+   "material": "18Ni300_LPBF_Karolczuk",
+   "method": "MGSE_ZHU",
+   "n": 247,
+   "mean": 0.1154194505727293,
+   "sd": 0.21390892770919984,
+   "within10": 0.3724696356275304,
+   "within20": 0.6275303643724697
+  },
+  {
+   "material": "18Ni300_LPBF_Karolczuk",
+   "method": "VSE",
+   "n": 277,
+   "mean": -0.13557148903471586,
+   "sd": 0.2178658637813845,
+   "within10": 0.3104693140794224,
+   "within20": 0.6209386281588448
+  },
+  {
+   "material": "18Ni300_LPBF_Karolczuk",
+   "method": "MGSE_YU",
+   "n": 277,
+   "mean": 0.1677292117997705,
+   "sd": 0.23137053742660493,
+   "within10": 0.2490974729241877,
+   "within20": 0.49458483754512633
+  },
+  {
+   "material": "18Ni300_LPBF_Karolczuk",
+   "method": "GSA",
+   "n": 277,
+   "mean": 0.181399668057214,
+   "sd": 0.2277107537701688,
+   "within10": 0.26714801444043323,
+   "within20": 0.48736462093862815
+  },
+  {
+   "material": "18Ni300_LPBF_Karolczuk",
+   "method": "PDS_SWT",
+   "n": 277,
+   "mean": -0.03927130731439178,
+   "sd": 0.1675655138327343,
+   "within10": 0.5451263537906137,
+   "within20": 0.8411552346570397
+  },
+  {
+   "material": "18Ni300_LPBF_Karolczuk",
+   "method": "EK",
+   "n": 277,
+   "mean": -0.012048853893885622,
+   "sd": 0.2095053573211135,
+   "within10": 0.4007220216606498,
+   "within20": 0.740072202166065
+  },
+  {
+   "material": "18Ni300_LPBF_Karolczuk",
+   "method": "SWTD",
+   "n": 277,
+   "mean": 0.04701798491888656,
+   "sd": 0.21385355959753685,
+   "within10": 0.37184115523465705,
+   "within20": 0.6606498194945848
+  },
+  {
+   "material": "Al7075_T651_Karolczuk",
+   "method": "WANG2018",
+   "n": 120,
+   "mean": -0.06575010168543627,
+   "sd": 0.09257348547510726,
+   "within10": 0.6666666666666666,
+   "within20": 0.9333333333333333
+  },
+  {
+   "material": "Al7075_T651_Karolczuk",
+   "method": "LIU2025",
+   "n": 120,
+   "mean": -0.03219130421318386,
+   "sd": 0.1324664650040465,
+   "within10": 0.5583333333333333,
+   "within20": 0.9
+  },
+  {
+   "material": "Al7075_T651_Karolczuk",
+   "method": "MSWT",
+   "n": 101,
+   "mean": -0.044217721841024876,
+   "sd": 0.12145947909236983,
+   "within10": 0.693069306930693,
+   "within20": 0.8811881188118812
+  },
+  {
+   "material": "Al7075_T651_Karolczuk",
+   "method": "FIN",
+   "n": 101,
+   "mean": -0.03803094081944428,
+   "sd": 0.12432123637624871,
+   "within10": 0.594059405940594,
+   "within20": 0.8910891089108911
+  },
+  {
+   "material": "Al7075_T651_Karolczuk",
+   "method": "GSE",
+   "n": 120,
+   "mean": -0.0043050558638224245,
+   "sd": 0.10566861776762548,
+   "within10": 0.6833333333333333,
+   "within20": 0.9416666666666667
+  },
+  {
+   "material": "Al7075_T651_Karolczuk",
+   "method": "MWHS",
+   "n": 120,
+   "mean": -0.03911717004984564,
+   "sd": 0.11345673924810278,
+   "within10": 0.625,
+   "within20": 0.925
+  },
+  {
+   "material": "Al7075_T651_Karolczuk",
+   "method": "DANGVAN",
+   "n": 120,
+   "mean": -0.017606624223093965,
+   "sd": 0.1673773106910612,
+   "within10": 0.3416666666666667,
+   "within20": 0.8166666666666667
+  },
+  {
+   "material": "Al7075_T651_Karolczuk",
+   "method": "MATAKE",
+   "n": 120,
+   "mean": -0.01760662411809428,
+   "sd": 0.16737731050340643,
+   "within10": 0.3416666666666667,
+   "within20": 0.8166666666666667
+  },
+  {
+   "material": "Al7075_T651_Karolczuk",
+   "method": "KUJAWSKI2021",
+   "n": 120,
+   "mean": -0.13057706478916142,
+   "sd": 0.17466041196072613,
+   "within10": 0.5166666666666667,
+   "within20": 0.7
+  },
+  {
+   "material": "Al7075_T651_Karolczuk",
+   "method": "SWT",
+   "n": 120,
+   "mean": -0.13057706478916142,
+   "sd": 0.17466041196072613,
+   "within10": 0.5166666666666667,
+   "within20": 0.7
+  },
+  {
+   "material": "Al7075_T651_Karolczuk",
+   "method": "MKBM",
+   "n": 120,
+   "mean": -0.12537696457488948,
+   "sd": 0.16025415984749714,
+   "within10": 0.5083333333333333,
+   "within20": 0.7333333333333333
+  },
+  {
+   "material": "Al7075_T651_Karolczuk",
+   "method": "ZHANGYAO",
+   "n": 120,
+   "mean": -0.016848218619002837,
+   "sd": 0.19563901317227847,
+   "within10": 0.26666666666666666,
+   "within20": 0.6416666666666667
+  },
+  {
+   "material": "Al7075_T651_Karolczuk",
+   "method": "LI",
+   "n": 101,
+   "mean": -0.0019579382546845965,
+   "sd": 0.09758490587628463,
+   "within10": 0.7326732673267327,
+   "within20": 0.9702970297029703
+  },
+  {
+   "material": "Al7075_T651_Karolczuk",
+   "method": "NINIC",
+   "n": 120,
+   "mean": 0.017950510506983937,
+   "sd": 0.13363357942841939,
+   "within10": 0.45,
+   "within20": 0.8833333333333333
+  },
+  {
+   "material": "Al7075_T651_Karolczuk",
+   "method": "MWCM",
+   "n": 120,
+   "mean": -0.0166306743627213,
+   "sd": 0.16524444068398425,
+   "within10": 0.35,
+   "within20": 0.825
+  },
+  {
+   "material": "Al7075_T651_Karolczuk",
+   "method": "FS",
+   "n": 101,
+   "mean": -0.0674461629613391,
+   "sd": 0.14126384130729733,
+   "within10": 0.504950495049505,
+   "within20": 0.8415841584158416
+  },
+  {
+   "material": "Al7075_T651_Karolczuk",
+   "method": "MGSE_ZHU",
+   "n": 101,
+   "mean": 0.06599099692133144,
+   "sd": 0.1005815381787532,
+   "within10": 0.5148514851485149,
+   "within20": 0.9108910891089109
+  },
+  {
+   "material": "Al7075_T651_Karolczuk",
+   "method": "VSE",
+   "n": 120,
+   "mean": -0.24931108286615752,
+   "sd": 0.1976925243803449,
+   "within10": 0.325,
+   "within20": 0.4583333333333333
+  },
+  {
+   "material": "Al7075_T651_Karolczuk",
+   "method": "MGSE_YU",
+   "n": 120,
+   "mean": 0.056451290203875654,
+   "sd": 0.10553408263800808,
+   "within10": 0.475,
+   "within20": 0.9166666666666666
+  },
+  {
+   "material": "Al7075_T651_Karolczuk",
+   "method": "MCD",
+   "n": 120,
+   "mean": -0.02531267924590662,
+   "sd": 0.16017629659731197,
+   "within10": 0.35833333333333334,
+   "within20": 0.8333333333333334
+  },
+  {
+   "material": "Al7075_T651_Karolczuk",
+   "method": "MATSUBARA",
+   "n": 120,
+   "mean": -0.0676131949340757,
+   "sd": 0.11895849779142055,
+   "within10": 0.6666666666666666,
+   "within20": 0.8666666666666667
+  },
+  {
+   "material": "Al7075_T651_Karolczuk",
+   "method": "MMP",
+   "n": 120,
+   "mean": 0.005535082464821924,
+   "sd": 0.13725706849580635,
+   "within10": 0.4583333333333333,
+   "within20": 0.875
+  },
+  {
+   "material": "Al7075_T651_Karolczuk",
+   "method": "MMMH",
+   "n": 120,
+   "mean": 0.008455149058472533,
+   "sd": 0.13497592270840364,
+   "within10": 0.4666666666666667,
+   "within20": 0.8833333333333333
+  },
+  {
+   "material": "Al7075_T651_Karolczuk",
+   "method": "SINES",
+   "n": 120,
+   "mean": -0.00345052761103604,
+   "sd": 0.12203631754440852,
+   "within10": 0.6,
+   "within20": 0.925
+  },
+  {
+   "material": "Al7075_T651_Karolczuk",
+   "method": "COIN",
+   "n": 120,
+   "mean": -0.044302996545528724,
+   "sd": 0.18454350729052318,
+   "within10": 0.3333333333333333,
+   "within20": 0.7416666666666667
+  },
+  {
+   "material": "Al7075_T651_Karolczuk",
+   "method": "OTT",
+   "n": 120,
+   "mean": -0.005616558153007675,
+   "sd": 0.143419858801754,
+   "within10": 0.4583333333333333,
+   "within20": 0.875
+  },
+  {
+   "material": "Al7075_T651_Karolczuk",
+   "method": "CAIM",
+   "n": 120,
+   "mean": 0.007387140709812738,
+   "sd": 0.13616767608621647,
+   "within10": 0.4583333333333333,
+   "within20": 0.875
+  },
+  {
+   "material": "Al7075_T651_Karolczuk",
+   "method": "BP",
+   "n": 120,
+   "mean": 0.007387140708505022,
+   "sd": 0.13616767608607303,
+   "within10": 0.4583333333333333,
+   "within20": 0.875
+  },
+  {
+   "material": "Al7075_T651_Karolczuk",
+   "method": "PDS_SWT",
+   "n": 120,
+   "mean": -0.13069063603677863,
+   "sd": 0.15593121038571706,
+   "within10": 0.49166666666666664,
+   "within20": 0.7583333333333333
+  },
+  {
+   "material": "Al7075_T651_Karolczuk",
+   "method": "PAPADOPOULOS",
+   "n": 120,
+   "mean": -0.015932203633873168,
+   "sd": 0.16612101538140647,
+   "within10": 0.35833333333333334,
+   "within20": 0.8166666666666667
+  },
+  {
+   "material": "Al7075_T651_Karolczuk",
+   "method": "MOREL",
+   "n": 120,
+   "mean": 0.003604110889964814,
+   "sd": 0.176420067788202,
+   "within10": 0.4,
+   "within20": 0.7083333333333334
+  },
+  {
+   "material": "Al7075_T651_Karolczuk",
+   "method": "PDS_FS",
+   "n": 101,
+   "mean": -0.06251395287817352,
+   "sd": 0.11777715199692752,
+   "within10": 0.6831683168316832,
+   "within20": 0.8910891089108911
+  },
+  {
+   "material": "Al7075_T651_Karolczuk",
+   "method": "EK",
+   "n": 120,
+   "mean": -0.09793292765229795,
+   "sd": 0.14060443221132493,
+   "within10": 0.5833333333333334,
+   "within20": 0.8
+  },
+  {
+   "material": "Al7075_T651_Karolczuk",
+   "method": "SWTD",
+   "n": 120,
+   "mean": -0.013188658749484616,
+   "sd": 0.11359988244556866,
+   "within10": 0.7166666666666667,
+   "within20": 0.9166666666666666
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "LIUMAHADEVAN",
+   "n": 82,
+   "mean": 0.017314695563785926,
+   "sd": 0.07782612970775216,
+   "within10": 0.8658536585365854,
+   "within20": 0.9878048780487805
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "WANG2018",
+   "n": 114,
+   "mean": 0.039996740005035364,
+   "sd": 0.10061975224110349,
+   "within10": 0.7456140350877193,
+   "within20": 0.9035087719298246
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "LIU2025",
+   "n": 115,
+   "mean": 0.07879520998136744,
+   "sd": 0.059806647577515575,
+   "within10": 0.591304347826087,
+   "within20": 0.9739130434782609
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "MSWT",
+   "n": 90,
+   "mean": 0.0707818317625398,
+   "sd": 0.0710766932474406,
+   "within10": 0.6666666666666666,
+   "within20": 0.9222222222222223
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "FIN",
+   "n": 90,
+   "mean": 0.0644310960612531,
+   "sd": 0.06516177955464912,
+   "within10": 0.6555555555555556,
+   "within20": 0.9444444444444444
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "GSE",
+   "n": 115,
+   "mean": 0.07535839856383837,
+   "sd": 0.10021664815110858,
+   "within10": 0.5565217391304348,
+   "within20": 0.8869565217391304
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "MWHS",
+   "n": 114,
+   "mean": 0.06677446083065952,
+   "sd": 0.08642853788306927,
+   "within10": 0.631578947368421,
+   "within20": 0.8859649122807017
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "DANGVAN",
+   "n": 115,
+   "mean": -0.0018591500316208545,
+   "sd": 0.10297859768633799,
+   "within10": 0.6782608695652174,
+   "within20": 0.9565217391304348
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "MATAKE",
+   "n": 115,
+   "mean": -0.0018164804193020845,
+   "sd": 0.10300112400454775,
+   "within10": 0.6782608695652174,
+   "within20": 0.9565217391304348
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "KUJAWSKI2021",
+   "n": 115,
+   "mean": -0.05450907952879411,
+   "sd": 0.20843837711818086,
+   "within10": 0.41739130434782606,
+   "within20": 0.6521739130434783
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "SWT",
+   "n": 115,
+   "mean": -0.05450907952879411,
+   "sd": 0.20843837711818086,
+   "within10": 0.41739130434782606,
+   "within20": 0.6521739130434783
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "MKBM",
+   "n": 115,
+   "mean": -0.07005470491930935,
+   "sd": 0.10733765743507438,
+   "within10": 0.5739130434782609,
+   "within20": 0.9304347826086956
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "ZHANGYAO",
+   "n": 115,
+   "mean": -0.019146155416681746,
+   "sd": 0.08021539761408514,
+   "within10": 0.7913043478260869,
+   "within20": 1.0
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "LI",
+   "n": 90,
+   "mean": 0.12560555846370225,
+   "sd": 0.08023162988507504,
+   "within10": 0.4111111111111111,
+   "within20": 0.7888888888888889
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "NINIC",
+   "n": 115,
+   "mean": 0.1092060787967639,
+   "sd": 0.23699362683370417,
+   "within10": 0.4260869565217391,
+   "within20": 0.6
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "MWCM",
+   "n": 115,
+   "mean": 0.017749403906073463,
+   "sd": 0.13594917919741417,
+   "within10": 0.6086956521739131,
+   "within20": 0.8608695652173913
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "FS",
+   "n": 90,
+   "mean": 0.0485178234834019,
+   "sd": 0.0851307678322658,
+   "within10": 0.6555555555555556,
+   "within20": 0.9333333333333333
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "LIU2021",
+   "n": 115,
+   "mean": 0.05106490362051263,
+   "sd": 0.08255950333413578,
+   "within10": 0.6695652173913044,
+   "within20": 0.9478260869565217
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "MGSE_ZHU",
+   "n": 90,
+   "mean": 0.1772258176898845,
+   "sd": 0.0822557735548852,
+   "within10": 0.16666666666666666,
+   "within20": 0.5333333333333333
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "VSE",
+   "n": 115,
+   "mean": -0.17283036243332892,
+   "sd": 0.16305407269167135,
+   "within10": 0.46956521739130436,
+   "within20": 0.6173913043478261
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "MGSE_YU",
+   "n": 115,
+   "mean": 0.13671742618132854,
+   "sd": 0.08634776050155972,
+   "within10": 0.3391304347826087,
+   "within20": 0.7043478260869566
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "MCD",
+   "n": 115,
+   "mean": 0.03889262467353063,
+   "sd": 0.07551407418015432,
+   "within10": 0.7304347826086957,
+   "within20": 0.9652173913043478
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "MMCCM",
+   "n": 90,
+   "mean": 0.17499663103935154,
+   "sd": 0.7164258648556809,
+   "within10": 0.1,
+   "within20": 0.4666666666666667
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "GSA",
+   "n": 115,
+   "mean": 0.14742079930588672,
+   "sd": 0.08535220439439524,
+   "within10": 0.2782608695652174,
+   "within20": 0.6782608695652174
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "GAM",
+   "n": 115,
+   "mean": 0.024268272796755825,
+   "sd": 0.11088344920038551,
+   "within10": 0.6347826086956522,
+   "within20": 0.9130434782608695
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "PBP",
+   "n": 115,
+   "mean": -0.03349369779661924,
+   "sd": 0.09308161373409557,
+   "within10": 0.6869565217391305,
+   "within20": 0.9739130434782609
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "MATSUBARA",
+   "n": 115,
+   "mean": 0.01857997644156545,
+   "sd": 0.12312912338461628,
+   "within10": 0.5826086956521739,
+   "within20": 0.8956521739130435
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "MMP",
+   "n": 115,
+   "mean": -0.022519205660591058,
+   "sd": 0.09169434461002758,
+   "within10": 0.7391304347826086,
+   "within20": 0.9652173913043478
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "MMMH",
+   "n": 115,
+   "mean": -0.013244107231558163,
+   "sd": 0.09415926098885341,
+   "within10": 0.7565217391304347,
+   "within20": 0.9652173913043478
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "VHN",
+   "n": 115,
+   "mean": -0.02901498132584669,
+   "sd": 0.08287578533141177,
+   "within10": 0.7478260869565218,
+   "within20": 0.991304347826087
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "CROSSLAND",
+   "n": 115,
+   "mean": -0.03938816854022151,
+   "sd": 0.09081837009584677,
+   "within10": 0.7217391304347827,
+   "within20": 0.9739130434782609
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "SINES",
+   "n": 115,
+   "mean": 0.11588402785053459,
+   "sd": 0.0997414880968116,
+   "within10": 0.4608695652173913,
+   "within20": 0.7652173913043478
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "COIN",
+   "n": 115,
+   "mean": -0.09136148392932239,
+   "sd": 0.09674309430387504,
+   "within10": 0.6173913043478261,
+   "within20": 0.8782608695652174
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "OTT",
+   "n": 115,
+   "mean": 0.05794120437287725,
+   "sd": 0.06649375487260495,
+   "within10": 0.7652173913043478,
+   "within20": 0.9391304347826087
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "CAIM",
+   "n": 115,
+   "mean": -0.014388871767273981,
+   "sd": 0.09561994876447079,
+   "within10": 0.7391304347826086,
+   "within20": 0.9565217391304348
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "PI",
+   "n": 115,
+   "mean": 0.02881012098640086,
+   "sd": 0.07091833524321464,
+   "within10": 0.8,
+   "within20": 0.9826086956521739
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "BP",
+   "n": 115,
+   "mean": -0.014388871766382275,
+   "sd": 0.09561994876465134,
+   "within10": 0.7391304347826086,
+   "within20": 0.9565217391304348
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "PDS_SWT",
+   "n": 115,
+   "mean": -0.046628118574126076,
+   "sd": 0.1742846421353812,
+   "within10": 0.4,
+   "within20": 0.6956521739130435
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "RFB",
+   "n": 115,
+   "mean": -0.024091233715919504,
+   "sd": 0.09692969703523915,
+   "within10": 0.7043478260869566,
+   "within20": 0.9565217391304348
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "PAPADOPOULOS",
+   "n": 115,
+   "mean": 0.007515562639491761,
+   "sd": 0.10606121383987674,
+   "within10": 0.6347826086956522,
+   "within20": 0.9565217391304348
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "MOREL",
+   "n": 115,
+   "mean": 0.02621622071821746,
+   "sd": 0.07744669133962706,
+   "within10": 0.7478260869565218,
+   "within20": 1.0
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "PDS_FS",
+   "n": 90,
+   "mean": 0.05509485604138437,
+   "sd": 0.06615118747459775,
+   "within10": 0.7111111111111111,
+   "within20": 0.9444444444444444
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "EK",
+   "n": 115,
+   "mean": -0.004261083825228271,
+   "sd": 0.08694342262656146,
+   "within10": 0.7652173913043478,
+   "within20": 0.9826086956521739
+  },
+  {
+   "material": "S355_Kluger",
+   "method": "SWTD",
+   "n": 115,
+   "mean": 0.06951317911688046,
+   "sd": 0.12176955772487044,
+   "within10": 0.4956521739130435,
+   "within20": 0.8347826086956521
+  },
+  {
    "material": "Al7075_T6",
    "method": "LIUMAHADEVAN",
    "n": 64,
-   "mean": -0.10459495709229927,
-   "sd": 0.09755869259095157,
+   "mean": -0.10459495718540027,
+   "sd": 0.09755869244375291,
    "within10": 0.546875,
    "within20": 0.859375
   },
   {
    "material": "Al7075_T6",
-   "method": "FIN",
-   "n": 64,
-   "mean": 0.019904480788437044,
-   "sd": 0.07559602574366558,
-   "within10": 0.796875,
-   "within20": 0.984375
-  },
-  {
-   "material": "Al7075_T6",
    "method": "WANG2018",
    "n": 75,
-   "mean": -0.04974063324967921,
-   "sd": 0.12101466384336682,
+   "mean": -0.04974063324967766,
+   "sd": 0.12101466384336686,
    "within10": 0.4666666666666667,
    "within20": 0.9466666666666667
   },
   {
    "material": "Al7075_T6",
-   "method": "MSWT",
-   "n": 64,
-   "mean": -0.030617629609279377,
-   "sd": 0.0911262513913131,
-   "within10": 0.78125,
-   "within20": 0.953125
-  },
-  {
-   "material": "Al7075_T6",
    "method": "LIU2025",
    "n": 76,
-   "mean": 0.018212273674661956,
-   "sd": 0.15196650593143626,
+   "mean": 0.018212275288391016,
+   "sd": 0.1519665057264528,
    "within10": 0.34210526315789475,
    "within20": 0.8157894736842105
   },
   {
    "material": "Al7075_T6",
-   "method": "MKBM",
-   "n": 76,
-   "mean": -0.05143085931396956,
-   "sd": 0.1919793259153013,
-   "within10": 0.47368421052631576,
-   "within20": 0.7105263157894737
+   "method": "MSWT",
+   "n": 64,
+   "mean": -0.030617629609278788,
+   "sd": 0.09112625139131311,
+   "within10": 0.78125,
+   "within20": 0.953125
   },
   {
    "material": "Al7075_T6",
-   "method": "MWHS",
-   "n": 75,
-   "mean": -0.11737869450025544,
-   "sd": 0.12979140406146228,
-   "within10": 0.4266666666666667,
-   "within20": 0.7866666666666666
+   "method": "FIN",
+   "n": 64,
+   "mean": 0.01990448078843788,
+   "sd": 0.07559602574366557,
+   "within10": 0.796875,
+   "within20": 0.984375
   },
   {
    "material": "Al7075_T6",
    "method": "GSE",
    "n": 76,
-   "mean": 0.08048057939534504,
-   "sd": 0.1468659944814601,
+   "mean": 0.08048057939534518,
+   "sd": 0.14686599448146007,
    "within10": 0.631578947368421,
    "within20": 0.8289473684210527
   },
   {
    "material": "Al7075_T6",
-   "method": "LI",
-   "n": 64,
-   "mean": 0.11272619716246252,
-   "sd": 0.19207818644814337,
-   "within10": 0.46875,
-   "within20": 0.578125
+   "method": "MWHS",
+   "n": 75,
+   "mean": -0.11737869450790386,
+   "sd": 0.12979140408644524,
+   "within10": 0.4266666666666667,
+   "within20": 0.7866666666666666
+  },
+  {
+   "material": "Al7075_T6",
+   "method": "DANGVAN",
+   "n": 76,
+   "mean": -0.101784512119042,
+   "sd": 0.0985893297325489,
+   "within10": 0.5,
+   "within20": 0.881578947368421
+  },
+  {
+   "material": "Al7075_T6",
+   "method": "MATAKE",
+   "n": 76,
+   "mean": -0.04414846259056413,
+   "sd": 0.1012831517419752,
+   "within10": 0.5921052631578947,
+   "within20": 0.9605263157894737
   },
   {
    "material": "Al7075_T6",
    "method": "KUJAWSKI2021",
    "n": 76,
-   "mean": -0.11857690130801939,
+   "mean": -0.11857690130801934,
    "sd": 0.1356162444332297,
    "within10": 0.4868421052631579,
    "within20": 0.7631578947368421
@@ -911,64 +1774,37 @@
    "material": "Al7075_T6",
    "method": "SWT",
    "n": 76,
-   "mean": -0.11857690130801939,
+   "mean": -0.11857690130801934,
    "sd": 0.1356162444332297,
    "within10": 0.4868421052631579,
    "within20": 0.7631578947368421
   },
   {
    "material": "Al7075_T6",
-   "method": "FS",
-   "n": 64,
-   "mean": -0.06837586899809103,
-   "sd": 0.10607934856950349,
-   "within10": 0.484375,
-   "within20": 0.9375
+   "method": "MKBM",
+   "n": 76,
+   "mean": -0.05143085942625151,
+   "sd": 0.19197932606985027,
+   "within10": 0.47368421052631576,
+   "within20": 0.7105263157894737
   },
   {
    "material": "Al7075_T6",
    "method": "ZHANGYAO",
    "n": 76,
-   "mean": -0.08851465226586451,
-   "sd": 0.16490529725840536,
+   "mean": -0.08851465072678762,
+   "sd": 0.1649052973336058,
    "within10": 0.5394736842105263,
    "within20": 0.6973684210526315
   },
   {
    "material": "Al7075_T6",
-   "method": "DANGVAN",
-   "n": 76,
-   "mean": -0.10178451211904219,
-   "sd": 0.09858932973254891,
-   "within10": 0.5,
-   "within20": 0.881578947368421
-  },
-  {
-   "material": "Al7075_T6",
-   "method": "MATAKE",
-   "n": 76,
-   "mean": -0.044148462590565936,
-   "sd": 0.10128315174197519,
-   "within10": 0.5921052631578947,
-   "within20": 0.9605263157894737
-  },
-  {
-   "material": "Al7075_T6",
-   "method": "MGSE_ZHU",
+   "method": "LI",
    "n": 64,
-   "mean": 0.10664015190068049,
-   "sd": 0.19652528236893266,
-   "within10": 0.5,
-   "within20": 0.78125
-  },
-  {
-   "material": "Al7075_T6",
-   "method": "MWCM",
-   "n": 76,
-   "mean": 0.0587692780230958,
-   "sd": 0.19789219592849655,
-   "within10": 0.35526315789473684,
-   "within20": 0.6842105263157895
+   "mean": 0.11272619841724216,
+   "sd": 0.1920781864729755,
+   "within10": 0.46875,
+   "within20": 0.578125
   },
   {
    "material": "Al7075_T6",
@@ -981,21 +1817,57 @@
   },
   {
    "material": "Al7075_T6",
-   "method": "MGSE_YU",
+   "method": "MWCM",
    "n": 76,
-   "mean": 0.12023539945679194,
-   "sd": 0.1849097923208429,
-   "within10": 0.4342105263157895,
-   "within20": 0.7236842105263158
+   "mean": 0.0587692780230958,
+   "sd": 0.19789219592849655,
+   "within10": 0.35526315789473684,
+   "within20": 0.6842105263157895
+  },
+  {
+   "material": "Al7075_T6",
+   "method": "FS",
+   "n": 64,
+   "mean": -0.0683758689017479,
+   "sd": 0.10607934849813211,
+   "within10": 0.484375,
+   "within20": 0.9375
+  },
+  {
+   "material": "Al7075_T6",
+   "method": "MGSE_ZHU",
+   "n": 64,
+   "mean": 0.10664015201027388,
+   "sd": 0.19652528232487707,
+   "within10": 0.5,
+   "within20": 0.78125
   },
   {
    "material": "Al7075_T6",
    "method": "VSE",
    "n": 76,
-   "mean": -0.2614751386054899,
-   "sd": 0.18933048855583362,
+   "mean": -0.26147513860549004,
+   "sd": 0.1893304885558336,
    "within10": 0.23684210526315788,
    "within20": 0.47368421052631576
+  },
+  {
+   "material": "Al7075_T6",
+   "method": "MGSE_YU",
+   "n": 76,
+   "mean": 0.12023539954999655,
+   "sd": 0.18490979227417575,
+   "within10": 0.4342105263157895,
+   "within20": 0.7236842105263158
+  },
+  {
+   "material": "Al7075_T6",
+   "method": "MCD",
+   "n": 76,
+   "mean": -0.00970955675805478,
+   "sd": 0.18850524518310974,
+   "within10": 0.2894736842105263,
+   "within20": 0.6842105263157895
   },
   {
    "material": "Al7075_T6",
@@ -1008,39 +1880,30 @@
   },
   {
    "material": "Al7075_T6",
-   "method": "MCD",
-   "n": 76,
-   "mean": -0.009709556758054304,
-   "sd": 0.18850524518310965,
-   "within10": 0.2894736842105263,
-   "within20": 0.6842105263157895
-  },
-  {
-   "material": "Al7075_T6",
-   "method": "PBP",
-   "n": 76,
-   "mean": -0.08797331945947003,
-   "sd": 0.1116730667742681,
-   "within10": 0.5526315789473685,
-   "within20": 0.881578947368421
-  },
-  {
-   "material": "Al7075_T6",
    "method": "GAM",
    "n": 76,
-   "mean": -0.0024029678387686207,
-   "sd": 0.09903222493676286,
+   "mean": -0.0024029678387687977,
+   "sd": 0.09903222493676282,
    "within10": 0.6710526315789473,
    "within20": 0.9736842105263158
   },
   {
    "material": "Al7075_T6",
-   "method": "MMMH",
+   "method": "PBP",
    "n": 76,
-   "mean": -0.16945764358221563,
-   "sd": 0.15006564368448513,
-   "within10": 0.4342105263157895,
-   "within20": 0.6447368421052632
+   "mean": -0.08797331945947055,
+   "sd": 0.11167306677426808,
+   "within10": 0.5526315789473685,
+   "within20": 0.881578947368421
+  },
+  {
+   "material": "Al7075_T6",
+   "method": "MATSUBARA",
+   "n": 76,
+   "mean": -0.0213699550417899,
+   "sd": 0.13275878803565075,
+   "within10": 0.5131578947368421,
+   "within20": 0.881578947368421
   },
   {
    "material": "Al7075_T6",
@@ -1053,46 +1916,46 @@
   },
   {
    "material": "Al7075_T6",
-   "method": "MATSUBARA",
+   "method": "MMMH",
    "n": 76,
-   "mean": -0.021369955040531026,
-   "sd": 0.132758788033391,
-   "within10": 0.5131578947368421,
-   "within20": 0.881578947368421
+   "mean": -0.16945764358221568,
+   "sd": 0.15006564368448513,
+   "within10": 0.4342105263157895,
+   "within20": 0.6447368421052632
   },
   {
    "material": "Al7075_T6",
    "method": "VHN",
    "n": 76,
-   "mean": -0.11397262401806063,
-   "sd": 0.1208207456249433,
+   "mean": -0.1139726240180607,
+   "sd": 0.12082074562494334,
    "within10": 0.4605263157894737,
    "within20": 0.8026315789473685
   },
   {
    "material": "Al7075_T6",
-   "method": "SINES",
-   "n": 76,
-   "mean": -0.054517259631374035,
-   "sd": 0.16421388383846536,
-   "within10": 0.42105263157894735,
-   "within20": 0.7631578947368421
-  },
-  {
-   "material": "Al7075_T6",
    "method": "CROSSLAND",
    "n": 76,
-   "mean": -0.15644903869543195,
-   "sd": 0.12917570550637802,
+   "mean": -0.15644903869543175,
+   "sd": 0.12917570550637805,
    "within10": 0.3684210526315789,
    "within20": 0.7368421052631579
   },
   {
    "material": "Al7075_T6",
+   "method": "SINES",
+   "n": 76,
+   "mean": -0.05451725963137388,
+   "sd": 0.16421388383846539,
+   "within10": 0.42105263157894735,
+   "within20": 0.7631578947368421
+  },
+  {
+   "material": "Al7075_T6",
    "method": "COIN",
    "n": 76,
-   "mean": -0.16772951855908821,
-   "sd": 0.17834423389289458,
+   "mean": -0.16772951855908824,
+   "sd": 0.1783442338928946,
    "within10": 0.40789473684210525,
    "within20": 0.6973684210526315
   },
@@ -1107,21 +1970,21 @@
   },
   {
    "material": "Al7075_T6",
-   "method": "PI",
-   "n": 76,
-   "mean": -0.03194925798356268,
-   "sd": 0.12572582672353147,
-   "within10": 0.6052631578947368,
-   "within20": 0.868421052631579
-  },
-  {
-   "material": "Al7075_T6",
    "method": "CAIM",
    "n": 76,
    "mean": -0.1220304978274097,
    "sd": 0.13331629536816428,
    "within10": 0.5263157894736842,
    "within20": 0.75
+  },
+  {
+   "material": "Al7075_T6",
+   "method": "PI",
+   "n": 76,
+   "mean": -0.031949257983562546,
+   "sd": 0.1257258267235315,
+   "within10": 0.6052631578947368,
+   "within20": 0.868421052631579
   },
   {
    "material": "Al7075_T6",
@@ -1145,19 +2008,10 @@
    "material": "Al7075_T6",
    "method": "RFB",
    "n": 76,
-   "mean": -0.13625918065928516,
-   "sd": 0.1346251553038955,
+   "mean": -0.1362591806592851,
+   "sd": 0.13462515530389546,
    "within10": 0.40789473684210525,
    "within20": 0.7368421052631579
-  },
-  {
-   "material": "Al7075_T6",
-   "method": "MOREL",
-   "n": 76,
-   "mean": -0.045544942837811,
-   "sd": 0.09556807352222155,
-   "within10": 0.618421052631579,
-   "within20": 0.9605263157894737
   },
   {
    "material": "Al7075_T6",
@@ -1170,12 +2024,12 @@
   },
   {
    "material": "Al7075_T6",
-   "method": "SWTD",
+   "method": "MOREL",
    "n": 76,
-   "mean": 0.002337277127347942,
-   "sd": 0.17323803364270102,
-   "within10": 0.5789473684210527,
-   "within20": 0.7631578947368421
+   "mean": -0.045544942837811,
+   "sd": 0.09556807352222155,
+   "within10": 0.618421052631579,
+   "within20": 0.9605263157894737
   },
   {
    "material": "Al7075_T6",
@@ -1187,85 +2041,58 @@
    "within20": 0.7763157894736842
   },
   {
+   "material": "Al7075_T6",
+   "method": "SWTD",
+   "n": 76,
+   "mean": 0.002337277127347942,
+   "sd": 0.17323803364270102,
+   "within10": 0.5789473684210527,
+   "within20": 0.7631578947368421
+  },
+  {
    "material": "42CrMo4_FABEST",
    "method": "LIUMAHADEVAN",
    "n": 39,
-   "mean": 0.05236738186782904,
-   "sd": 0.05976585876731158,
+   "mean": 0.05236738146618453,
+   "sd": 0.05976585908219273,
    "within10": 0.7435897435897436,
    "within20": 1.0
   },
   {
    "material": "42CrMo4_FABEST",
-   "method": "FIN",
-   "n": 39,
-   "mean": 0.05556459345728422,
-   "sd": 0.06127546048307011,
-   "within10": 0.7948717948717948,
-   "within20": 0.9487179487179487
-  },
-  {
-   "material": "42CrMo4_FABEST",
    "method": "WANG2018",
    "n": 59,
-   "mean": -0.08389071276313262,
-   "sd": 0.06204113333109371,
+   "mean": -0.08389071276313129,
+   "sd": 0.06204113333109361,
    "within10": 0.6271186440677966,
    "within20": 0.9830508474576272
   },
   {
    "material": "42CrMo4_FABEST",
-   "method": "MSWT",
-   "n": 39,
-   "mean": 0.0366437316432796,
-   "sd": 0.060889630875680806,
-   "within10": 0.8461538461538461,
-   "within20": 0.9743589743589743
-  },
-  {
-   "material": "42CrMo4_FABEST",
-   "method": "MDC",
-   "n": 39,
-   "mean": 0.09146194178816493,
-   "sd": 0.0523315710971169,
-   "within10": 0.5641025641025641,
-   "within20": 0.9487179487179487
-  },
-  {
-   "material": "42CrMo4_FABEST",
    "method": "LIU2025",
    "n": 59,
-   "mean": 0.09422027088063939,
-   "sd": 0.06013721910020704,
+   "mean": 0.09422027106916324,
+   "sd": 0.06013721932400409,
    "within10": 0.5423728813559322,
    "within20": 0.8813559322033898
   },
   {
    "material": "42CrMo4_FABEST",
-   "method": "WANG2022",
-   "n": 59,
-   "mean": 0.12758339101996966,
-   "sd": 0.10608945252133982,
-   "within10": 0.559322033898305,
-   "within20": 0.711864406779661
+   "method": "MSWT",
+   "n": 39,
+   "mean": 0.03664373164327923,
+   "sd": 0.06088963087568082,
+   "within10": 0.8461538461538461,
+   "within20": 0.9743589743589743
   },
   {
    "material": "42CrMo4_FABEST",
-   "method": "MKBM",
-   "n": 59,
-   "mean": 0.08008409310504902,
-   "sd": 0.14581169705653985,
-   "within10": 0.4576271186440678,
-   "within20": 0.711864406779661
-  },
-  {
-   "material": "42CrMo4_FABEST",
-   "method": "MWHS",
-   "n": 59,
-   "mean": 0.05503806052789333,
-   "sd": 0.07972465110018707,
-   "within10": 0.7457627118644068,
-   "within20": 0.9491525423728814
+   "method": "FIN",
+   "n": 39,
+   "mean": 0.055564593457281986,
+   "sd": 0.06127546048307014,
+   "within10": 0.7948717948717948,
+   "within20": 0.9487179487179487
   },
   {
    "material": "42CrMo4_FABEST",
@@ -1278,21 +2105,57 @@
   },
   {
    "material": "42CrMo4_FABEST",
-   "method": "LI",
+   "method": "WANG2022",
+   "n": 59,
+   "mean": 0.12758339100527039,
+   "sd": 0.10608945251514783,
+   "within10": 0.559322033898305,
+   "within20": 0.711864406779661
+  },
+  {
+   "material": "42CrMo4_FABEST",
+   "method": "MWHS",
+   "n": 59,
+   "mean": 0.05503806057471051,
+   "sd": 0.07972465104541242,
+   "within10": 0.7457627118644068,
+   "within20": 0.9491525423728814
+  },
+  {
+   "material": "42CrMo4_FABEST",
+   "method": "DANGVAN",
+   "n": 59,
+   "mean": -0.0708840441208997,
+   "sd": 0.09839419062791277,
+   "within10": 0.5084745762711864,
+   "within20": 0.9830508474576272
+  },
+  {
+   "material": "42CrMo4_FABEST",
+   "method": "MDC",
    "n": 39,
-   "mean": 0.1794602215864551,
-   "sd": 0.15850384486980254,
-   "within10": 0.41025641025641024,
-   "within20": 0.46153846153846156
+   "mean": 0.09146194178816493,
+   "sd": 0.0523315710971169,
+   "within10": 0.5641025641025641,
+   "within20": 0.9487179487179487
   },
   {
    "material": "42CrMo4_FABEST",
    "method": "CARSPA",
    "n": 59,
-   "mean": -0.02512946309762483,
-   "sd": 0.07490482902014382,
+   "mean": -0.025129463097625412,
+   "sd": 0.07490482902014377,
    "within10": 0.7796610169491526,
    "within20": 1.0
+  },
+  {
+   "material": "42CrMo4_FABEST",
+   "method": "MATAKE",
+   "n": 59,
+   "mean": 0.0129141602557425,
+   "sd": 0.10233418708466395,
+   "within10": 0.6271186440677966,
+   "within20": 0.9661016949152542
   },
   {
    "material": "42CrMo4_FABEST",
@@ -1314,84 +2177,102 @@
   },
   {
    "material": "42CrMo4_FABEST",
-   "method": "FS",
-   "n": 39,
-   "mean": 0.04346937295658689,
-   "sd": 0.07347335555199645,
-   "within10": 0.7948717948717948,
-   "within20": 0.9743589743589743
+   "method": "MKBM",
+   "n": 59,
+   "mean": 0.08008409269043182,
+   "sd": 0.14581169691697596,
+   "within10": 0.4576271186440678,
+   "within20": 0.711864406779661
   },
   {
    "material": "42CrMo4_FABEST",
    "method": "ZHANGYAO",
    "n": 59,
-   "mean": 0.04275121217667863,
-   "sd": 0.07757299781358294,
+   "mean": 0.042751212432777096,
+   "sd": 0.07757299813113361,
    "within10": 0.7457627118644068,
    "within20": 0.9661016949152542
   },
   {
    "material": "42CrMo4_FABEST",
-   "method": "DANGVAN",
-   "n": 59,
-   "mean": -0.07088404412089934,
-   "sd": 0.09839419062791276,
-   "within10": 0.5084745762711864,
-   "within20": 0.9830508474576272
-  },
-  {
-   "material": "42CrMo4_FABEST",
-   "method": "MATAKE",
-   "n": 59,
-   "mean": 0.012914160255744657,
-   "sd": 0.10233418708466409,
-   "within10": 0.6271186440677966,
-   "within20": 0.9661016949152542
-  },
-  {
-   "material": "42CrMo4_FABEST",
-   "method": "MGSE_ZHU",
+   "method": "LI",
    "n": 39,
-   "mean": 0.007940389752668878,
-   "sd": 0.0833203409325323,
-   "within10": 0.7435897435897436,
-   "within20": 0.9743589743589743
-  },
-  {
-   "material": "42CrMo4_FABEST",
-   "method": "MWCM",
-   "n": 59,
-   "mean": 0.06490984299033743,
-   "sd": 0.16644896000020357,
-   "within10": 0.4745762711864407,
-   "within20": 0.6779661016949152
+   "mean": 0.17946022183753915,
+   "sd": 0.15850384496101008,
+   "within10": 0.41025641025641024,
+   "within20": 0.46153846153846156
   },
   {
    "material": "42CrMo4_FABEST",
    "method": "NINIC",
    "n": 59,
-   "mean": -0.03592053999238998,
+   "mean": -0.03592053999239008,
    "sd": 0.07541669248159293,
    "within10": 0.7966101694915254,
    "within20": 1.0
   },
   {
    "material": "42CrMo4_FABEST",
-   "method": "MGSE_YU",
+   "method": "MWCM",
    "n": 59,
-   "mean": 0.048464885494598674,
-   "sd": 0.1018629843617,
-   "within10": 0.5932203389830508,
-   "within20": 0.8983050847457628
+   "mean": 0.0649098429903373,
+   "sd": 0.1664489600002036,
+   "within10": 0.4745762711864407,
+   "within20": 0.6779661016949152
+  },
+  {
+   "material": "42CrMo4_FABEST",
+   "method": "FS",
+   "n": 39,
+   "mean": 0.043469372956588315,
+   "sd": 0.07347335555199648,
+   "within10": 0.7948717948717948,
+   "within20": 0.9743589743589743
+  },
+  {
+   "material": "42CrMo4_FABEST",
+   "method": "LIU2021",
+   "n": 59,
+   "mean": 0.10047008526103425,
+   "sd": 0.06515839661664971,
+   "within10": 0.4915254237288136,
+   "within20": 0.864406779661017
+  },
+  {
+   "material": "42CrMo4_FABEST",
+   "method": "MGSE_ZHU",
+   "n": 39,
+   "mean": 0.007940389520230821,
+   "sd": 0.08332034071816126,
+   "within10": 0.7435897435897436,
+   "within20": 0.9743589743589743
   },
   {
    "material": "42CrMo4_FABEST",
    "method": "VSE",
    "n": 59,
-   "mean": -0.13265089324085125,
+   "mean": -0.13265089324085166,
    "sd": 0.14600784302228534,
    "within10": 0.5254237288135594,
    "within20": 0.6779661016949152
+  },
+  {
+   "material": "42CrMo4_FABEST",
+   "method": "MGSE_YU",
+   "n": 59,
+   "mean": 0.04846488530530922,
+   "sd": 0.1018629842552542,
+   "within10": 0.5932203389830508,
+   "within20": 0.8983050847457628
+  },
+  {
+   "material": "42CrMo4_FABEST",
+   "method": "MCD",
+   "n": 59,
+   "mean": 0.062322783409921687,
+   "sd": 0.07654056032151595,
+   "within10": 0.6440677966101694,
+   "within20": 0.9661016949152542
   },
   {
    "material": "42CrMo4_FABEST",
@@ -1404,38 +2285,20 @@
   },
   {
    "material": "42CrMo4_FABEST",
-   "method": "MCD",
-   "n": 59,
-   "mean": 0.06232278340992217,
-   "sd": 0.0765405603215161,
-   "within10": 0.6440677966101694,
-   "within20": 0.9661016949152542
-  },
-  {
-   "material": "42CrMo4_FABEST",
    "method": "GSA",
    "n": 59,
-   "mean": 0.09738978197314914,
-   "sd": 0.07084716380478982,
+   "mean": 0.09738978197315055,
+   "sd": 0.07084716380478974,
    "within10": 0.5423728813559322,
    "within20": 0.8813559322033898
   },
   {
    "material": "42CrMo4_FABEST",
-   "method": "LIU2021",
+   "method": "KHALIJ",
    "n": 59,
-   "mean": 0.10047008545377416,
-   "sd": 0.06515839669664174,
-   "within10": 0.4915254237288136,
-   "within20": 0.864406779661017
-  },
-  {
-   "material": "42CrMo4_FABEST",
-   "method": "PBP",
-   "n": 59,
-   "mean": -0.017735396596071516,
-   "sd": 0.08410389784678868,
-   "within10": 0.7796610169491526,
+   "mean": 0.008038038590696975,
+   "sd": 0.07028572406733007,
+   "within10": 0.864406779661017,
    "within20": 0.9830508474576272
   },
   {
@@ -1449,12 +2312,12 @@
   },
   {
    "material": "42CrMo4_FABEST",
-   "method": "MMMH",
+   "method": "PBP",
    "n": 59,
-   "mean": -0.1264659474253066,
-   "sd": 0.11169230645255367,
-   "within10": 0.4915254237288136,
-   "within20": 0.7627118644067796
+   "mean": -0.017735396596071516,
+   "sd": 0.08410389784678868,
+   "within10": 0.7796610169491526,
+   "within20": 0.9830508474576272
   },
   {
    "material": "42CrMo4_FABEST",
@@ -1467,46 +2330,46 @@
   },
   {
    "material": "42CrMo4_FABEST",
+   "method": "MMMH",
+   "n": 59,
+   "mean": -0.12646594742530695,
+   "sd": 0.11169230645255368,
+   "within10": 0.4915254237288136,
+   "within20": 0.7627118644067796
+  },
+  {
+   "material": "42CrMo4_FABEST",
    "method": "VHN",
    "n": 59,
-   "mean": 0.010165254756732441,
+   "mean": 0.010165254756732587,
    "sd": 0.07164968197103226,
    "within10": 0.847457627118644,
    "within20": 0.9830508474576272
   },
   {
    "material": "42CrMo4_FABEST",
-   "method": "KHALIJ",
-   "n": 59,
-   "mean": 0.008038038590697214,
-   "sd": 0.07028572406733007,
-   "within10": 0.864406779661017,
-   "within20": 0.9830508474576272
-  },
-  {
-   "material": "42CrMo4_FABEST",
-   "method": "SINES",
-   "n": 59,
-   "mean": -0.029028461037460762,
-   "sd": 0.17282188672829485,
-   "within10": 0.4067796610169492,
-   "within20": 0.6779661016949152
-  },
-  {
-   "material": "42CrMo4_FABEST",
    "method": "CROSSLAND",
    "n": 59,
-   "mean": -0.11542487358249934,
-   "sd": 0.12331031821193027,
+   "mean": -0.11542487358249924,
+   "sd": 0.12331031821193028,
    "within10": 0.4915254237288136,
    "within20": 0.7627118644067796
   },
   {
    "material": "42CrMo4_FABEST",
+   "method": "SINES",
+   "n": 59,
+   "mean": -0.02902846103746046,
+   "sd": 0.17282188672829488,
+   "within10": 0.4067796610169492,
+   "within20": 0.6779661016949152
+  },
+  {
+   "material": "42CrMo4_FABEST",
    "method": "COIN",
    "n": 59,
-   "mean": -0.03592679985114963,
-   "sd": 0.07541772852959402,
+   "mean": -0.03592679985114999,
+   "sd": 0.07541772852959405,
    "within10": 0.7966101694915254,
    "within20": 1.0
   },
@@ -1514,8 +2377,8 @@
    "material": "42CrMo4_FABEST",
    "method": "OTT",
    "n": 59,
-   "mean": -0.03474252822642378,
-   "sd": 0.16856482396329112,
+   "mean": -0.03474252822642396,
+   "sd": 0.1685648239632911,
    "within10": 0.4406779661016949,
    "within20": 0.7288135593220338
   },
@@ -1533,27 +2396,27 @@
    "method": "SIH",
    "n": 59,
    "mean": -0.04892052728878943,
-   "sd": 0.06933396859995028,
+   "sd": 0.06933396859995027,
    "within10": 0.7627118644067796,
+   "within20": 1.0
+  },
+  {
+   "material": "42CrMo4_FABEST",
+   "method": "CAIM",
+   "n": 59,
+   "mean": -0.03592532721788266,
+   "sd": 0.07541809467480019,
+   "within10": 0.7966101694915254,
    "within20": 1.0
   },
   {
    "material": "42CrMo4_FABEST",
    "method": "PI",
    "n": 59,
-   "mean": 0.045262156671044045,
-   "sd": 0.059390483054180966,
+   "mean": 0.045262156671043864,
+   "sd": 0.059390483054180945,
    "within10": 0.8135593220338984,
    "within20": 0.9830508474576272
-  },
-  {
-   "material": "42CrMo4_FABEST",
-   "method": "CAIM",
-   "n": 59,
-   "mean": -0.0359253272178823,
-   "sd": 0.07541809467480017,
-   "within10": 0.7966101694915254,
-   "within20": 1.0
   },
   {
    "material": "42CrMo4_FABEST",
@@ -1568,8 +2431,8 @@
    "material": "42CrMo4_FABEST",
    "method": "PDS_SWT",
    "n": 59,
-   "mean": -0.11802033704669875,
-   "sd": 0.09668348554058219,
+   "mean": -0.1180203370466988,
+   "sd": 0.0966834855405822,
    "within10": 0.423728813559322,
    "within20": 0.847457627118644
   },
@@ -1577,37 +2440,46 @@
    "material": "42CrMo4_FABEST",
    "method": "RFB",
    "n": 59,
-   "mean": -0.03951690633993313,
-   "sd": 0.07342036398767268,
+   "mean": -0.03951690633993284,
+   "sd": 0.07342036398767271,
    "within10": 0.7796610169491526,
    "within20": 1.0
   },
   {
    "material": "42CrMo4_FABEST",
-   "method": "PDS_FS",
-   "n": 39,
-   "mean": 0.09067861431729583,
-   "sd": 0.07625971739475804,
-   "within10": 0.5128205128205128,
-   "within20": 0.8974358974358975
+   "method": "PAPADOPOULOS",
+   "n": 59,
+   "mean": -0.032493202128175525,
+   "sd": 0.08267372109767081,
+   "within10": 0.6949152542372882,
+   "within20": 1.0
   },
   {
    "material": "42CrMo4_FABEST",
    "method": "MOREL",
    "n": 59,
-   "mean": -0.14142647330450794,
-   "sd": 0.31603145235276175,
+   "mean": -0.1414264733044956,
+   "sd": 0.3160314523527693,
    "within10": 0.4067796610169492,
    "within20": 0.6949152542372882
   },
   {
    "material": "42CrMo4_FABEST",
-   "method": "PAPADOPOULOS",
+   "method": "PDS_FS",
+   "n": 39,
+   "mean": 0.09067861431729664,
+   "sd": 0.07625971739475806,
+   "within10": 0.5128205128205128,
+   "within20": 0.8974358974358975
+  },
+  {
+   "material": "42CrMo4_FABEST",
+   "method": "EK",
    "n": 59,
-   "mean": -0.032493202128175705,
-   "sd": 0.08267372109767075,
-   "within10": 0.6949152542372882,
-   "within20": 1.0
+   "mean": -0.08207166999636467,
+   "sd": 0.13850660679942173,
+   "within10": 0.576271186440678,
+   "within20": 0.7627118644067796
   },
   {
    "material": "42CrMo4_FABEST",
@@ -1619,479 +2491,74 @@
    "within20": 0.7457627118644068
   },
   {
-   "material": "42CrMo4_FABEST",
-   "method": "EK",
-   "n": 59,
-   "mean": -0.08207166999636488,
-   "sd": 0.13850660679942173,
-   "within10": 0.576271186440678,
-   "within20": 0.7627118644067796
-  },
-  {
-   "material": "Al7075_T651_Karolczuk",
-   "method": "FIN",
-   "n": 40,
-   "mean": 0.05321974089013504,
-   "sd": 0.07265813693814957,
-   "within10": 0.625,
-   "within20": 1.0
-  },
-  {
-   "material": "Al7075_T651_Karolczuk",
-   "method": "WANG2018",
-   "n": 59,
-   "mean": -0.0776219373222565,
-   "sd": 0.0961611024635038,
-   "within10": 0.6101694915254238,
-   "within20": 0.8983050847457628
-  },
-  {
-   "material": "Al7075_T651_Karolczuk",
-   "method": "MSWT",
-   "n": 40,
-   "mean": 0.006206991511318367,
-   "sd": 0.07274928872869801,
-   "within10": 0.875,
-   "within20": 1.0
-  },
-  {
-   "material": "Al7075_T651_Karolczuk",
-   "method": "MDC",
-   "n": 40,
-   "mean": -0.08990363984027454,
-   "sd": 0.06177699874931894,
-   "within10": 0.7,
-   "within20": 0.95
-  },
-  {
-   "material": "Al7075_T651_Karolczuk",
-   "method": "LIU2025",
-   "n": 59,
-   "mean": 0.04310665635526222,
-   "sd": 0.0983307724381426,
-   "within10": 0.576271186440678,
-   "within20": 1.0
-  },
-  {
-   "material": "Al7075_T651_Karolczuk",
-   "method": "WANG2022",
-   "n": 59,
-   "mean": -0.11675099865520971,
-   "sd": 0.10647050556871956,
-   "within10": 0.4745762711864407,
-   "within20": 0.8305084745762712
-  },
-  {
-   "material": "Al7075_T651_Karolczuk",
-   "method": "MKBM",
-   "n": 59,
-   "mean": -0.022661359976536143,
-   "sd": 0.11118999018574548,
-   "within10": 0.7627118644067796,
-   "within20": 0.9322033898305084
-  },
-  {
-   "material": "Al7075_T651_Karolczuk",
-   "method": "MWHS",
-   "n": 59,
-   "mean": 0.013659179163200608,
-   "sd": 0.08853776281292342,
-   "within10": 0.7457627118644068,
-   "within20": 0.9661016949152542
-  },
-  {
-   "material": "Al7075_T651_Karolczuk",
-   "method": "GSE",
-   "n": 59,
-   "mean": -0.007104646866633566,
-   "sd": 0.1012182390063002,
-   "within10": 0.7457627118644068,
-   "within20": 0.9322033898305084
-  },
-  {
-   "material": "Al7075_T651_Karolczuk",
-   "method": "LI",
-   "n": 40,
-   "mean": 0.006209334053794964,
-   "sd": 0.07274924193922028,
-   "within10": 0.875,
-   "within20": 1.0
-  },
-  {
-   "material": "Al7075_T651_Karolczuk",
-   "method": "KUJAWSKI2021",
-   "n": 59,
-   "mean": -0.16256902979658178,
-   "sd": 0.18559906859147024,
-   "within10": 0.559322033898305,
-   "within20": 0.6440677966101694
-  },
-  {
-   "material": "Al7075_T651_Karolczuk",
-   "method": "SWT",
-   "n": 59,
-   "mean": -0.16256902979658178,
-   "sd": 0.18559906859147024,
-   "within10": 0.559322033898305,
-   "within20": 0.6440677966101694
-  },
-  {
-   "material": "Al7075_T651_Karolczuk",
-   "method": "FS",
-   "n": 40,
-   "mean": 0.05381230654253527,
-   "sd": 0.06786988916813619,
-   "within10": 0.625,
-   "within20": 1.0
-  },
-  {
-   "material": "Al7075_T651_Karolczuk",
-   "method": "ZHANGYAO",
-   "n": 59,
-   "mean": 0.1215449157225121,
-   "sd": 0.11668400109695751,
-   "within10": 0.23728813559322035,
-   "within20": 0.6610169491525424
-  },
-  {
-   "material": "Al7075_T651_Karolczuk",
-   "method": "DANGVAN",
-   "n": 59,
-   "mean": 0.10004433648941771,
-   "sd": 0.0992076949067304,
-   "within10": 0.3050847457627119,
-   "within20": 0.8135593220338984
-  },
-  {
-   "material": "Al7075_T651_Karolczuk",
-   "method": "MATAKE",
-   "n": 59,
-   "mean": 0.10004433644836308,
-   "sd": 0.09920769486935473,
-   "within10": 0.3050847457627119,
-   "within20": 0.8135593220338984
-  },
-  {
-   "material": "Al7075_T651_Karolczuk",
-   "method": "MGSE_ZHU",
-   "n": 40,
-   "mean": 0.08260648861362983,
-   "sd": 0.07461407711349513,
-   "within10": 0.45,
-   "within20": 0.95
-  },
-  {
-   "material": "Al7075_T651_Karolczuk",
-   "method": "MWCM",
-   "n": 59,
-   "mean": 0.09898536101642035,
-   "sd": 0.09909461165320432,
-   "within10": 0.3050847457627119,
-   "within20": 0.8305084745762712
-  },
-  {
-   "material": "Al7075_T651_Karolczuk",
-   "method": "NINIC",
-   "n": 59,
-   "mean": 0.08771718826275013,
-   "sd": 0.09817412334323052,
-   "within10": 0.3728813559322034,
-   "within20": 0.8813559322033898
-  },
-  {
-   "material": "Al7075_T651_Karolczuk",
-   "method": "MGSE_YU",
-   "n": 59,
-   "mean": 0.06609283099917464,
-   "sd": 0.09799568160960315,
-   "within10": 0.4067796610169492,
-   "within20": 0.9491525423728814
-  },
-  {
-   "material": "Al7075_T651_Karolczuk",
-   "method": "VSE",
-   "n": 59,
-   "mean": -0.16256902979658158,
-   "sd": 0.18559906859147024,
-   "within10": 0.559322033898305,
-   "within20": 0.6440677966101694
-  },
-  {
-   "material": "Al7075_T651_Karolczuk",
-   "method": "MCD",
-   "n": 59,
-   "mean": 0.08528761039359939,
-   "sd": 0.09990466885221844,
-   "within10": 0.3220338983050847,
-   "within20": 0.8983050847457628
-  },
-  {
-   "material": "Al7075_T651_Karolczuk",
-   "method": "MMMH",
-   "n": 59,
-   "mean": 0.08771718826274982,
-   "sd": 0.09817412334323049,
-   "within10": 0.3728813559322034,
-   "within20": 0.8813559322033898
-  },
-  {
-   "material": "Al7075_T651_Karolczuk",
-   "method": "MMP",
-   "n": 59,
-   "mean": 0.0877171882627499,
-   "sd": 0.09817412334323052,
-   "within10": 0.3728813559322034,
-   "within20": 0.8813559322033898
-  },
-  {
-   "material": "Al7075_T651_Karolczuk",
-   "method": "MATSUBARA",
-   "n": 59,
-   "mean": -0.022173359111785106,
-   "sd": 0.1021640866529599,
-   "within10": 0.7796610169491526,
-   "within20": 0.9322033898305084
-  },
-  {
-   "material": "Al7075_T651_Karolczuk",
-   "method": "GOLOS",
-   "n": 59,
-   "mean": 0.06852419683894724,
-   "sd": 0.09308856934707457,
-   "within10": 0.4406779661016949,
-   "within20": 0.9152542372881356
-  },
-  {
-   "material": "Al7075_T651_Karolczuk",
-   "method": "KHALIJ",
-   "n": 59,
-   "mean": 0.0732754057440331,
-   "sd": 0.09426261025314939,
-   "within10": 0.423728813559322,
-   "within20": 0.8983050847457628
-  },
-  {
-   "material": "Al7075_T651_Karolczuk",
-   "method": "SINES",
-   "n": 59,
-   "mean": 0.04310665642440242,
-   "sd": 0.09833077249318453,
-   "within10": 0.576271186440678,
-   "within20": 1.0
-  },
-  {
-   "material": "Al7075_T651_Karolczuk",
-   "method": "COIN",
-   "n": 59,
-   "mean": 0.08771718826274982,
-   "sd": 0.09817412334323049,
-   "within10": 0.3728813559322034,
-   "within20": 0.8813559322033898
-  },
-  {
-   "material": "Al7075_T651_Karolczuk",
-   "method": "OTT",
-   "n": 59,
-   "mean": 0.0853553320260066,
-   "sd": 0.09825622247894,
-   "within10": 0.3728813559322034,
-   "within20": 0.8813559322033898
-  },
-  {
-   "material": "Al7075_T651_Karolczuk",
-   "method": "CAIM",
-   "n": 59,
-   "mean": 0.08771718826420767,
-   "sd": 0.09817412334327577,
-   "within10": 0.3728813559322034,
-   "within20": 0.8813559322033898
-  },
-  {
-   "material": "Al7075_T651_Karolczuk",
-   "method": "BP",
-   "n": 59,
-   "mean": 0.08771718826275016,
-   "sd": 0.09817412334323049,
-   "within10": 0.3728813559322034,
-   "within20": 0.8813559322033898
-  },
-  {
-   "material": "Al7075_T651_Karolczuk",
-   "method": "PDS_SWT",
-   "n": 59,
-   "mean": -0.14400993630197925,
-   "sd": 0.14187525042277876,
-   "within10": 0.5254237288135594,
-   "within20": 0.7966101694915254
-  },
-  {
-   "material": "Al7075_T651_Karolczuk",
-   "method": "PDS_FS",
-   "n": 40,
-   "mean": 0.012939755154676744,
-   "sd": 0.06870291739570354,
-   "within10": 0.85,
-   "within20": 1.0
-  },
-  {
-   "material": "Al7075_T651_Karolczuk",
-   "method": "MOREL",
-   "n": 59,
-   "mean": 0.10817761282187656,
-   "sd": 0.12702804807696938,
-   "within10": 0.3389830508474576,
-   "within20": 0.6610169491525424
-  },
-  {
-   "material": "Al7075_T651_Karolczuk",
-   "method": "PAPADOPOULOS",
-   "n": 59,
-   "mean": 0.10004433648941731,
-   "sd": 0.0992076949067304,
-   "within10": 0.3050847457627119,
-   "within20": 0.8135593220338984
-  },
-  {
-   "material": "Al7075_T651_Karolczuk",
-   "method": "SWTD",
-   "n": 59,
-   "mean": -0.019419766622031813,
-   "sd": 0.12079868339442476,
-   "within10": 0.7627118644067796,
-   "within20": 0.9152542372881356
-  },
-  {
-   "material": "Al7075_T651_Karolczuk",
-   "method": "EK",
-   "n": 59,
-   "mean": -0.032698676598169024,
-   "sd": 0.11512333352479405,
-   "within10": 0.7457627118644068,
-   "within20": 0.9152542372881356
-  },
-  {
    "material": "Al7075_T651_Wang",
    "method": "LIUMAHADEVAN",
    "n": 39,
-   "mean": -0.21855564324380863,
-   "sd": 0.06491431633312818,
+   "mean": -0.2185556429324233,
+   "sd": 0.06491431608490097,
    "within10": 0.05128205128205128,
    "within20": 0.5641025641025641
   },
   {
    "material": "Al7075_T651_Wang",
-   "method": "FIN",
-   "n": 39,
-   "mean": -0.12771469763309495,
-   "sd": 0.06149660240061938,
-   "within10": 0.3333333333333333,
+   "method": "WANG2018",
+   "n": 44,
+   "mean": -0.0111651016505405,
+   "sd": 0.08266069449426068,
+   "within10": 0.7045454545454546,
    "within20": 1.0
   },
   {
    "material": "Al7075_T651_Wang",
-   "method": "WANG2018",
-   "n": 44,
-   "mean": -0.011165101650539489,
-   "sd": 0.08266069449426085,
-   "within10": 0.7045454545454546,
+   "method": "LIU2025",
+   "n": 47,
+   "mean": -0.048220292174367706,
+   "sd": 0.09060887589713604,
+   "within10": 0.5531914893617021,
    "within20": 1.0
   },
   {
    "material": "Al7075_T651_Wang",
    "method": "MSWT",
    "n": 39,
-   "mean": -0.0792314033730183,
-   "sd": 0.08326133364835393,
+   "mean": -0.079231403373018,
+   "sd": 0.08326133364835399,
    "within10": 0.5384615384615384,
    "within20": 0.9487179487179487
   },
   {
    "material": "Al7075_T651_Wang",
-   "method": "LIU2025",
-   "n": 47,
-   "mean": -0.048220291926255904,
-   "sd": 0.09060887587149817,
-   "within10": 0.5531914893617021,
+   "method": "FIN",
+   "n": 39,
+   "mean": -0.12771469763309395,
+   "sd": 0.061496602400619264,
+   "within10": 0.3333333333333333,
    "within20": 1.0
-  },
-  {
-   "material": "Al7075_T651_Wang",
-   "method": "MKBM",
-   "n": 47,
-   "mean": -0.21856678759442577,
-   "sd": 0.1057234197780743,
-   "within10": 0.23404255319148937,
-   "within20": 0.46808510638297873
-  },
-  {
-   "material": "Al7075_T651_Wang",
-   "method": "MWHS",
-   "n": 44,
-   "mean": -0.08283264258193004,
-   "sd": 0.11203714880718006,
-   "within10": 0.4772727272727273,
-   "within20": 0.9318181818181818
   },
   {
    "material": "Al7075_T651_Wang",
    "method": "GSE",
    "n": 47,
-   "mean": 0.041091248979919705,
-   "sd": 0.08640523897748825,
+   "mean": 0.04109124897991961,
+   "sd": 0.08640523897748827,
    "within10": 0.723404255319149,
    "within20": 0.8936170212765957
   },
   {
    "material": "Al7075_T651_Wang",
-   "method": "LI",
-   "n": 39,
-   "mean": 0.10711609685229642,
-   "sd": 0.09130900735596363,
-   "within10": 0.48717948717948717,
-   "within20": 0.7948717948717948
-  },
-  {
-   "material": "Al7075_T651_Wang",
-   "method": "KUJAWSKI2021",
-   "n": 47,
-   "mean": -0.14252651140393474,
-   "sd": 0.1632558555902803,
-   "within10": 0.425531914893617,
-   "within20": 0.6382978723404256
-  },
-  {
-   "material": "Al7075_T651_Wang",
-   "method": "SWT",
-   "n": 47,
-   "mean": -0.14252651140393474,
-   "sd": 0.1632558555902803,
-   "within10": 0.425531914893617,
-   "within20": 0.6382978723404256
-  },
-  {
-   "material": "Al7075_T651_Wang",
-   "method": "FS",
-   "n": 39,
-   "mean": -0.19217806220584505,
-   "sd": 0.06251113081409065,
-   "within10": 0.1282051282051282,
-   "within20": 0.5641025641025641
-  },
-  {
-   "material": "Al7075_T651_Wang",
-   "method": "ZHANGYAO",
-   "n": 47,
-   "mean": -0.1826248522196665,
-   "sd": 0.14982454583890792,
-   "within10": 0.2127659574468085,
-   "within20": 0.44680851063829785
+   "method": "MWHS",
+   "n": 44,
+   "mean": -0.082832642124876,
+   "sd": 0.11203714893686795,
+   "within10": 0.4772727272727273,
+   "within20": 0.9318181818181818
   },
   {
    "material": "Al7075_T651_Wang",
    "method": "DANGVAN",
    "n": 47,
-   "mean": -0.17474875218218916,
-   "sd": 0.13198319934542355,
+   "mean": -0.17474875218218905,
+   "sd": 0.13198319934542357,
    "within10": 0.2553191489361702,
    "within20": 0.6595744680851063
   },
@@ -2099,97 +2566,151 @@
    "material": "Al7075_T651_Wang",
    "method": "MATAKE",
    "n": 47,
-   "mean": -0.14265349638793454,
-   "sd": 0.10466708126891874,
+   "mean": -0.14265349638793098,
+   "sd": 0.1046670812689188,
    "within10": 0.3191489361702128,
    "within20": 0.723404255319149
   },
   {
    "material": "Al7075_T651_Wang",
-   "method": "MGSE_ZHU",
-   "n": 39,
-   "mean": 0.10285516238262293,
-   "sd": 0.13607209506831994,
-   "within10": 0.5384615384615384,
-   "within20": 0.717948717948718
+   "method": "KUJAWSKI2021",
+   "n": 47,
+   "mean": -0.14252651140393455,
+   "sd": 0.16325585559028027,
+   "within10": 0.425531914893617,
+   "within20": 0.6382978723404256
   },
   {
    "material": "Al7075_T651_Wang",
-   "method": "MWCM",
+   "method": "SWT",
    "n": 47,
-   "mean": -0.10415483309958111,
-   "sd": 0.10336451004371516,
-   "within10": 0.48936170212765956,
-   "within20": 0.8723404255319149
+   "mean": -0.14252651140393455,
+   "sd": 0.16325585559028027,
+   "within10": 0.425531914893617,
+   "within20": 0.6382978723404256
+  },
+  {
+   "material": "Al7075_T651_Wang",
+   "method": "MKBM",
+   "n": 47,
+   "mean": -0.2185667871455371,
+   "sd": 0.10572342004774168,
+   "within10": 0.23404255319148937,
+   "within20": 0.46808510638297873
+  },
+  {
+   "material": "Al7075_T651_Wang",
+   "method": "ZHANGYAO",
+   "n": 47,
+   "mean": -0.18262485216702878,
+   "sd": 0.14982454580199478,
+   "within10": 0.2127659574468085,
+   "within20": 0.44680851063829785
+  },
+  {
+   "material": "Al7075_T651_Wang",
+   "method": "LI",
+   "n": 39,
+   "mean": 0.107116096787474,
+   "sd": 0.0913090073202379,
+   "within10": 0.48717948717948717,
+   "within20": 0.7948717948717948
   },
   {
    "material": "Al7075_T651_Wang",
    "method": "NINIC",
    "n": 47,
-   "mean": 0.11350693901713726,
+   "mean": 0.11350693901713745,
    "sd": 0.1338436148490659,
    "within10": 0.2978723404255319,
    "within20": 0.7021276595744681
   },
   {
    "material": "Al7075_T651_Wang",
-   "method": "MGSE_YU",
+   "method": "MWCM",
    "n": 47,
-   "mean": 0.08471617977676812,
-   "sd": 0.11181189232612584,
-   "within10": 0.6170212765957447,
-   "within20": 0.8297872340425532
+   "mean": -0.1041548330995808,
+   "sd": 0.10336451004371518,
+   "within10": 0.48936170212765956,
+   "within20": 0.8723404255319149
+  },
+  {
+   "material": "Al7075_T651_Wang",
+   "method": "FS",
+   "n": 39,
+   "mean": -0.19217806221263767,
+   "sd": 0.06251113078595459,
+   "within10": 0.1282051282051282,
+   "within20": 0.5641025641025641
+  },
+  {
+   "material": "Al7075_T651_Wang",
+   "method": "MGSE_ZHU",
+   "n": 39,
+   "mean": 0.10285516261641901,
+   "sd": 0.13607209521600414,
+   "within10": 0.5384615384615384,
+   "within20": 0.717948717948718
   },
   {
    "material": "Al7075_T651_Wang",
    "method": "VSE",
    "n": 47,
-   "mean": -0.4236815561367227,
+   "mean": -0.4236815561367221,
    "sd": 0.09329447398915809,
    "within10": 0.0,
    "within20": 0.0
   },
   {
    "material": "Al7075_T651_Wang",
+   "method": "MGSE_YU",
+   "n": 47,
+   "mean": 0.08471618015929026,
+   "sd": 0.11181189250812724,
+   "within10": 0.6170212765957447,
+   "within20": 0.8297872340425532
+  },
+  {
+   "material": "Al7075_T651_Wang",
    "method": "MCD",
    "n": 47,
-   "mean": -0.14896382066097116,
-   "sd": 0.1225271911850854,
+   "mean": -0.14896382066096836,
+   "sd": 0.12252719118508545,
    "within10": 0.23404255319148937,
    "within20": 0.6595744680851063
   },
   {
    "material": "Al7075_T651_Wang",
-   "method": "MMMH",
+   "method": "MATSUBARA",
    "n": 47,
-   "mean": -0.12295059565652848,
-   "sd": 0.13689739531335293,
-   "within10": 0.44680851063829785,
-   "within20": 0.851063829787234
+   "mean": -0.108012553534989,
+   "sd": 0.0653001678041024,
+   "within10": 0.48936170212765956,
+   "within20": 0.9574468085106383
   },
   {
    "material": "Al7075_T651_Wang",
    "method": "MMP",
    "n": 47,
-   "mean": -0.09323069433770294,
+   "mean": -0.09323069433770267,
    "sd": 0.09434251235470996,
    "within10": 0.44680851063829785,
    "within20": 0.9787234042553191
   },
   {
    "material": "Al7075_T651_Wang",
-   "method": "MATSUBARA",
+   "method": "MMMH",
    "n": 47,
-   "mean": -0.10801255348865978,
-   "sd": 0.06530016770195614,
-   "within10": 0.48936170212765956,
-   "within20": 0.9574468085106383
+   "mean": -0.1229505956565283,
+   "sd": 0.13689739531335293,
+   "within10": 0.44680851063829785,
+   "within20": 0.851063829787234
   },
   {
    "material": "Al7075_T651_Wang",
    "method": "SINES",
    "n": 47,
-   "mean": -0.06670978928211829,
+   "mean": -0.06670978928211763,
    "sd": 0.11312605975936087,
    "within10": 0.6170212765957447,
    "within20": 0.8723404255319149
@@ -2198,7 +2719,7 @@
    "material": "Al7075_T651_Wang",
    "method": "COIN",
    "n": 47,
-   "mean": -0.22105882228453644,
+   "mean": -0.22105882228453613,
    "sd": 0.14713728177634156,
    "within10": 0.23404255319148937,
    "within20": 0.425531914893617
@@ -2207,8 +2728,8 @@
    "material": "Al7075_T651_Wang",
    "method": "OTT",
    "n": 47,
-   "mean": -0.15896675293900195,
-   "sd": 0.1382569724833167,
+   "mean": -0.15896675293899887,
+   "sd": 0.13825697248331675,
    "within10": 0.3404255319148936,
    "within20": 0.7446808510638298
   },
@@ -2216,8 +2737,8 @@
    "material": "Al7075_T651_Wang",
    "method": "CAIM",
    "n": 47,
-   "mean": -0.09975019261710603,
-   "sd": 0.09906771513562279,
+   "mean": -0.09975019261710565,
+   "sd": 0.09906771513562276,
    "within10": 0.40425531914893614,
    "within20": 0.9787234042553191
   },
@@ -2225,7 +2746,7 @@
    "material": "Al7075_T651_Wang",
    "method": "BP",
    "n": 47,
-   "mean": -0.10166447653014762,
+   "mean": -0.10166447653014732,
    "sd": 0.10019231640147136,
    "within10": 0.40425531914893614,
    "within20": 0.9361702127659575
@@ -2234,19 +2755,19 @@
    "material": "Al7075_T651_Wang",
    "method": "PDS_SWT",
    "n": 47,
-   "mean": -0.1271051990647781,
+   "mean": -0.12710519906477785,
    "sd": 0.1372605104763712,
    "within10": 0.425531914893617,
    "within20": 0.723404255319149
   },
   {
    "material": "Al7075_T651_Wang",
-   "method": "PDS_FS",
-   "n": 39,
-   "mean": -0.11927472850342685,
-   "sd": 0.06118713396096901,
-   "within10": 0.38461538461538464,
-   "within20": 0.9743589743589743
+   "method": "PAPADOPOULOS",
+   "n": 47,
+   "mean": -0.148609363198098,
+   "sd": 0.10399335301950402,
+   "within10": 0.2553191489361702,
+   "within20": 0.8085106382978723
   },
   {
    "material": "Al7075_T651_Wang",
@@ -2259,21 +2780,12 @@
   },
   {
    "material": "Al7075_T651_Wang",
-   "method": "PAPADOPOULOS",
-   "n": 47,
-   "mean": -0.14860936319809814,
-   "sd": 0.10399335301950399,
-   "within10": 0.2553191489361702,
-   "within20": 0.8085106382978723
-  },
-  {
-   "material": "Al7075_T651_Wang",
-   "method": "SWTD",
-   "n": 47,
-   "mean": -0.019404598059860577,
-   "sd": 0.12283153289819264,
-   "within10": 0.574468085106383,
-   "within20": 0.9361702127659575
+   "method": "PDS_FS",
+   "n": 39,
+   "mean": -0.11927472850342795,
+   "sd": 0.061187133960968976,
+   "within10": 0.38461538461538464,
+   "within20": 0.9743589743589743
   },
   {
    "material": "Al7075_T651_Wang",
@@ -2285,6 +2797,15 @@
    "within20": 0.6170212765957447
   },
   {
+   "material": "Al7075_T651_Wang",
+   "method": "SWTD",
+   "n": 47,
+   "mean": -0.019404598059860577,
+   "sd": 0.12283153289819264,
+   "within10": 0.574468085106383,
+   "within20": 0.9361702127659575
+  },
+  {
    "material": "Ti6Al4V_Berto",
    "method": "LIUMAHADEVAN",
    "n": 14,
@@ -2292,15 +2813,6 @@
    "sd": 0.24484084161996386,
    "within10": 0.6428571428571429,
    "within20": 0.6428571428571429
-  },
-  {
-   "material": "Ti6Al4V_Berto",
-   "method": "FIN",
-   "n": 31,
-   "mean": -0.038938468627399594,
-   "sd": 0.12825906826666564,
-   "within10": 0.5806451612903226,
-   "within20": 0.8064516129032258
   },
   {
    "material": "Ti6Al4V_Berto",
@@ -2315,10 +2827,55 @@
    "material": "Ti6Al4V_Berto",
    "method": "MSWT",
    "n": 31,
-   "mean": -0.13829404900378228,
-   "sd": 0.14942422808629893,
+   "mean": -0.13829404900378173,
+   "sd": 0.14942422808629888,
    "within10": 0.3225806451612903,
    "within20": 0.7096774193548387
+  },
+  {
+   "material": "Ti6Al4V_Berto",
+   "method": "FIN",
+   "n": 31,
+   "mean": -0.03893846862739867,
+   "sd": 0.1282590682666656,
+   "within10": 0.5806451612903226,
+   "within20": 0.8064516129032258
+  },
+  {
+   "material": "Ti6Al4V_Berto",
+   "method": "GSE",
+   "n": 39,
+   "mean": 0.17090809519287178,
+   "sd": 0.13348071617211416,
+   "within10": 0.2564102564102564,
+   "within20": 0.5641025641025641
+  },
+  {
+   "material": "Ti6Al4V_Berto",
+   "method": "WANG2022",
+   "n": 40,
+   "mean": -0.22847714227773866,
+   "sd": 0.3298869557743401,
+   "within10": 0.4,
+   "within20": 0.475
+  },
+  {
+   "material": "Ti6Al4V_Berto",
+   "method": "MWHS",
+   "n": 40,
+   "mean": -0.2736774907286953,
+   "sd": 0.2921790712250889,
+   "within10": 0.35,
+   "within20": 0.525
+  },
+  {
+   "material": "Ti6Al4V_Berto",
+   "method": "DANGVAN",
+   "n": 39,
+   "mean": -0.4141179909733114,
+   "sd": 0.3196244514247224,
+   "within10": 0.1794871794871795,
+   "within20": 0.3333333333333333
   },
   {
    "material": "Ti6Al4V_Berto",
@@ -2331,64 +2888,28 @@
   },
   {
    "material": "Ti6Al4V_Berto",
-   "method": "WANG2022",
-   "n": 40,
-   "mean": -0.22847714210318845,
-   "sd": 0.32988695587867845,
-   "within10": 0.4,
-   "within20": 0.475
-  },
-  {
-   "material": "Ti6Al4V_Berto",
-   "method": "MKBM",
-   "n": 39,
-   "mean": -0.23730569095515625,
-   "sd": 0.3232286229500785,
-   "within10": 0.3076923076923077,
-   "within20": 0.48717948717948717
-  },
-  {
-   "material": "Ti6Al4V_Berto",
-   "method": "MWHS",
-   "n": 40,
-   "mean": -0.2736774908055029,
-   "sd": 0.2921790711219109,
-   "within10": 0.35,
-   "within20": 0.525
-  },
-  {
-   "material": "Ti6Al4V_Berto",
-   "method": "GSE",
-   "n": 39,
-   "mean": 0.1709080951928719,
-   "sd": 0.13348071617211404,
-   "within10": 0.2564102564102564,
-   "within20": 0.5641025641025641
-  },
-  {
-   "material": "Ti6Al4V_Berto",
-   "method": "LI",
-   "n": 31,
-   "mean": 0.06067437137663215,
-   "sd": 0.13482218365113258,
-   "within10": 0.5483870967741935,
-   "within20": 0.8064516129032258
-  },
-  {
-   "material": "Ti6Al4V_Berto",
    "method": "CARSPA",
    "n": 39,
-   "mean": -0.05999903035389357,
-   "sd": 0.12423848922847051,
+   "mean": -0.05999903035389137,
+   "sd": 0.12423848922847046,
    "within10": 0.5641025641025641,
    "within20": 0.9230769230769231
   },
   {
    "material": "Ti6Al4V_Berto",
+   "method": "MATAKE",
+   "n": 39,
+   "mean": -0.41411799210160294,
+   "sd": 0.31962445116465504,
+   "within10": 0.1794871794871795,
+   "within20": 0.3333333333333333
+  },
+  {
+   "material": "Ti6Al4V_Berto",
    "method": "KUJAWSKI2021",
    "n": 39,
-   "mean": -0.1670856849456874,
-   "sd": 0.1334807161721141,
+   "mean": -0.16708568494568632,
+   "sd": 0.13348071617211407,
    "within10": 0.3076923076923077,
    "within20": 0.6923076923076923
   },
@@ -2396,179 +2917,179 @@
    "material": "Ti6Al4V_Berto",
    "method": "SWT",
    "n": 39,
-   "mean": -0.1670856849456874,
-   "sd": 0.1334807161721141,
+   "mean": -0.16708568494568632,
+   "sd": 0.13348071617211407,
    "within10": 0.3076923076923077,
    "within20": 0.6923076923076923
   },
   {
    "material": "Ti6Al4V_Berto",
-   "method": "FS",
-   "n": 31,
-   "mean": -0.3412366051614249,
-   "sd": 0.3346196755886281,
-   "within10": 0.16129032258064516,
-   "within20": 0.3870967741935484
+   "method": "MKBM",
+   "n": 39,
+   "mean": -0.23730569095515724,
+   "sd": 0.32322862295007876,
+   "within10": 0.3076923076923077,
+   "within20": 0.48717948717948717
   },
   {
    "material": "Ti6Al4V_Berto",
    "method": "ZHANGYAO",
    "n": 30,
-   "mean": -0.20060059984218434,
-   "sd": 0.17504448056785796,
+   "mean": -0.2006005998421836,
+   "sd": 0.17504448056785799,
    "within10": 0.36666666666666664,
    "within20": 0.6
   },
   {
    "material": "Ti6Al4V_Berto",
-   "method": "DANGVAN",
-   "n": 39,
-   "mean": -0.414117990973312,
-   "sd": 0.31962445142472246,
-   "within10": 0.1794871794871795,
-   "within20": 0.3333333333333333
-  },
-  {
-   "material": "Ti6Al4V_Berto",
-   "method": "MATAKE",
-   "n": 39,
-   "mean": -0.41411799210160427,
-   "sd": 0.31962445116465493,
-   "within10": 0.1794871794871795,
-   "within20": 0.3333333333333333
-  },
-  {
-   "material": "Ti6Al4V_Berto",
-   "method": "MGSE_ZHU",
+   "method": "LI",
    "n": 31,
-   "mean": 0.24163128687063698,
-   "sd": 0.13482218268368912,
-   "within10": 0.12903225806451613,
-   "within20": 0.3548387096774194
-  },
-  {
-   "material": "Ti6Al4V_Berto",
-   "method": "MWCM",
-   "n": 39,
-   "mean": -0.4141179928149052,
-   "sd": 0.319624451000242,
-   "within10": 0.1794871794871795,
-   "within20": 0.3333333333333333
+   "mean": 0.060674371376633056,
+   "sd": 0.13482218365113258,
+   "within10": 0.5483870967741935,
+   "within20": 0.8064516129032258
   },
   {
    "material": "Ti6Al4V_Berto",
    "method": "NINIC",
    "n": 39,
-   "mean": 0.06907017126085133,
-   "sd": 0.1749738830577383,
+   "mean": 0.06907017126085185,
+   "sd": 0.17497388305773837,
    "within10": 0.46153846153846156,
    "within20": 0.6410256410256411
   },
   {
    "material": "Ti6Al4V_Berto",
-   "method": "MGSE_YU",
+   "method": "MWCM",
    "n": 39,
-   "mean": 0.27567385091573504,
-   "sd": 0.13348071634443995,
-   "within10": 0.10256410256410256,
-   "within20": 0.20512820512820512
+   "mean": -0.41411799281490447,
+   "sd": 0.3196244510002421,
+   "within10": 0.1794871794871795,
+   "within20": 0.3333333333333333
+  },
+  {
+   "material": "Ti6Al4V_Berto",
+   "method": "FS",
+   "n": 31,
+   "mean": -0.34123660516142407,
+   "sd": 0.33461967558862815,
+   "within10": 0.16129032258064516,
+   "within20": 0.3870967741935484
+  },
+  {
+   "material": "Ti6Al4V_Berto",
+   "method": "MGSE_ZHU",
+   "n": 31,
+   "mean": 0.24163128687063734,
+   "sd": 0.13482218268368923,
+   "within10": 0.12903225806451613,
+   "within20": 0.3548387096774194
   },
   {
    "material": "Ti6Al4V_Berto",
    "method": "VSE",
    "n": 39,
-   "mean": -0.4861578832231318,
+   "mean": -0.4861578832231307,
    "sd": 0.3196244514247224,
    "within10": 0.07692307692307693,
    "within20": 0.2564102564102564
   },
   {
    "material": "Ti6Al4V_Berto",
-   "method": "MCD",
+   "method": "MGSE_YU",
    "n": 39,
-   "mean": -0.10525678508435277,
-   "sd": 0.31962445131351985,
-   "within10": 0.2564102564102564,
-   "within20": 0.48717948717948717
+   "mean": 0.27567385091573576,
+   "sd": 0.13348071634444006,
+   "within10": 0.10256410256410256,
+   "within20": 0.20512820512820512
   },
   {
    "material": "Ti6Al4V_Berto",
-   "method": "PBP",
+   "method": "MCD",
    "n": 39,
-   "mean": -0.4141179909733114,
-   "sd": 0.3196244514247224,
-   "within10": 0.1794871794871795,
-   "within20": 0.3333333333333333
+   "mean": -0.10525678508434975,
+   "sd": 0.31962445131351974,
+   "within10": 0.2564102564102564,
+   "within20": 0.48717948717948717
   },
   {
    "material": "Ti6Al4V_Berto",
    "method": "GAM",
    "n": 39,
-   "mean": 0.018614943950365774,
-   "sd": 0.13273092902718078,
+   "mean": 0.018614943950366714,
+   "sd": 0.13273092902718087,
    "within10": 0.5384615384615384,
    "within20": 0.8461538461538461
   },
   {
    "material": "Ti6Al4V_Berto",
-   "method": "MMMH",
+   "method": "PBP",
    "n": 39,
-   "mean": -0.22447560482555262,
-   "sd": 0.17036015220329545,
-   "within10": 0.2564102564102564,
-   "within20": 0.5384615384615384
-  },
-  {
-   "material": "Ti6Al4V_Berto",
-   "method": "MMP",
-   "n": 39,
-   "mean": -0.30086873329191177,
-   "sd": 0.23265059317772455,
-   "within10": 0.20512820512820512,
-   "within20": 0.48717948717948717
-  },
-  {
-   "material": "Ti6Al4V_Berto",
-   "method": "MATSUBARA",
-   "n": 39,
-   "mean": -0.006377237039132725,
-   "sd": 0.1490331645593985,
-   "within10": 0.4358974358974359,
-   "within20": 0.8461538461538461
-  },
-  {
-   "material": "Ti6Al4V_Berto",
-   "method": "VHN",
-   "n": 39,
-   "mean": -0.3447139438709315,
-   "sd": 0.3111187633613817,
-   "within10": 0.28205128205128205,
-   "within20": 0.46153846153846156
-  },
-  {
-   "material": "Ti6Al4V_Berto",
-   "method": "SINES",
-   "n": 39,
-   "mean": -0.06803387112282297,
-   "sd": 0.3196244514247224,
-   "within10": 0.23076923076923078,
-   "within20": 0.4358974358974359
-  },
-  {
-   "material": "Ti6Al4V_Berto",
-   "method": "CROSSLAND",
-   "n": 39,
-   "mean": -0.4141179909733114,
-   "sd": 0.3196244514247224,
+   "mean": -0.4141179909733111,
+   "sd": 0.31962445142472246,
    "within10": 0.1794871794871795,
    "within20": 0.3333333333333333
   },
   {
    "material": "Ti6Al4V_Berto",
+   "method": "MATSUBARA",
+   "n": 39,
+   "mean": -0.006377237039131668,
+   "sd": 0.14903316455939888,
+   "within10": 0.4358974358974359,
+   "within20": 0.8461538461538461
+  },
+  {
+   "material": "Ti6Al4V_Berto",
+   "method": "MMP",
+   "n": 39,
+   "mean": -0.30086873329191116,
+   "sd": 0.23265059317772457,
+   "within10": 0.20512820512820512,
+   "within20": 0.48717948717948717
+  },
+  {
+   "material": "Ti6Al4V_Berto",
+   "method": "MMMH",
+   "n": 39,
+   "mean": -0.22447560482555162,
+   "sd": 0.1703601522032955,
+   "within10": 0.2564102564102564,
+   "within20": 0.5384615384615384
+  },
+  {
+   "material": "Ti6Al4V_Berto",
+   "method": "VHN",
+   "n": 39,
+   "mean": -0.344713943870931,
+   "sd": 0.3111187633613818,
+   "within10": 0.28205128205128205,
+   "within20": 0.46153846153846156
+  },
+  {
+   "material": "Ti6Al4V_Berto",
+   "method": "CROSSLAND",
+   "n": 39,
+   "mean": -0.4141179909733107,
+   "sd": 0.31962445142472246,
+   "within10": 0.1794871794871795,
+   "within20": 0.3333333333333333
+  },
+  {
+   "material": "Ti6Al4V_Berto",
+   "method": "SINES",
+   "n": 39,
+   "mean": -0.0680338711228225,
+   "sd": 0.31962445142472246,
+   "within10": 0.23076923076923078,
+   "within20": 0.4358974358974359
+  },
+  {
+   "material": "Ti6Al4V_Berto",
    "method": "COIN",
    "n": 39,
-   "mean": -0.41411799097331153,
-   "sd": 0.31962445142472234,
+   "mean": -0.4141179909733108,
+   "sd": 0.3196244514247224,
    "within10": 0.1794871794871795,
    "within20": 0.3333333333333333
   },
@@ -2576,8 +3097,8 @@
    "material": "Ti6Al4V_Berto",
    "method": "OTT",
    "n": 39,
-   "mean": -0.08160114973533718,
-   "sd": 0.31962445142472246,
+   "mean": -0.08160114973533399,
+   "sd": 0.31962445142472223,
    "within10": 0.20512820512820512,
    "within20": 0.4358974358974359
   },
@@ -2585,34 +3106,34 @@
    "material": "Ti6Al4V_Berto",
    "method": "KAKUNO",
    "n": 39,
-   "mean": -0.4141179909733116,
+   "mean": -0.41411799097331087,
    "sd": 0.31962445142472234,
    "within10": 0.1794871794871795,
    "within20": 0.3333333333333333
   },
   {
    "material": "Ti6Al4V_Berto",
+   "method": "CAIM",
+   "n": 39,
+   "mean": -0.29602771399918826,
+   "sd": 0.2248591191053838,
+   "within10": 0.20512820512820512,
+   "within20": 0.48717948717948717
+  },
+  {
+   "material": "Ti6Al4V_Berto",
    "method": "PI",
    "n": 39,
-   "mean": -0.14007329787779257,
+   "mean": -0.14007329787779194,
    "sd": 0.31710880772688266,
    "within10": 0.23076923076923078,
    "within20": 0.5384615384615384
   },
   {
    "material": "Ti6Al4V_Berto",
-   "method": "CAIM",
-   "n": 39,
-   "mean": -0.29602771399918926,
-   "sd": 0.2248591191053837,
-   "within10": 0.20512820512820512,
-   "within20": 0.48717948717948717
-  },
-  {
-   "material": "Ti6Al4V_Berto",
    "method": "BP",
    "n": 39,
-   "mean": -0.2960277139991893,
+   "mean": -0.29602771399918876,
    "sd": 0.2248591191053838,
    "within10": 0.20512820512820512,
    "within20": 0.48717948717948717
@@ -2621,7 +3142,7 @@
    "material": "Ti6Al4V_Berto",
    "method": "PDS_SWT",
    "n": 39,
-   "mean": -0.19360133572945132,
+   "mean": -0.19360133572945037,
    "sd": 0.1466352524711804,
    "within10": 0.28205128205128205,
    "within20": 0.5897435897435898
@@ -2630,19 +3151,19 @@
    "material": "Ti6Al4V_Berto",
    "method": "RFB",
    "n": 39,
-   "mean": -0.35832443775724776,
+   "mean": -0.3583244377572471,
    "sd": 0.2520217151332466,
    "within10": 0.1794871794871795,
    "within20": 0.3333333333333333
   },
   {
    "material": "Ti6Al4V_Berto",
-   "method": "PDS_FS",
-   "n": 31,
-   "mean": -0.15786415986876465,
-   "sd": 0.17430013071116576,
-   "within10": 0.25806451612903225,
-   "within20": 0.6451612903225806
+   "method": "PAPADOPOULOS",
+   "n": 39,
+   "mean": -0.41411799097331137,
+   "sd": 0.3196244514247224,
+   "within10": 0.1794871794871795,
+   "within20": 0.3333333333333333
   },
   {
    "material": "Ti6Al4V_Berto",
@@ -2655,126 +3176,126 @@
   },
   {
    "material": "Ti6Al4V_Berto",
-   "method": "PAPADOPOULOS",
-   "n": 39,
-   "mean": -0.41411799097331153,
-   "sd": 0.3196244514247224,
-   "within10": 0.1794871794871795,
-   "within20": 0.3333333333333333
-  },
-  {
-   "material": "Ti6Al4V_Berto",
-   "method": "SWTD",
-   "n": 39,
-   "mean": 0.10719729092873112,
-   "sd": 0.1334807161721141,
-   "within10": 0.38461538461538464,
-   "within20": 0.717948717948718
+   "method": "PDS_FS",
+   "n": 31,
+   "mean": -0.15786415986876343,
+   "sd": 0.17430013071116573,
+   "within10": 0.25806451612903225,
+   "within20": 0.6451612903225806
   },
   {
    "material": "Ti6Al4V_Berto",
    "method": "EK",
    "n": 39,
-   "mean": -0.19921600335656825,
-   "sd": 0.3196244514247225,
+   "mean": -0.19921600335656722,
+   "sd": 0.3196244514247224,
    "within10": 0.28205128205128205,
    "within20": 0.48717948717948717
+  },
+  {
+   "material": "Ti6Al4V_Berto",
+   "method": "SWTD",
+   "n": 39,
+   "mean": 0.10719729092873176,
+   "sd": 0.13348071617211416,
+   "within10": 0.38461538461538464,
+   "within20": 0.717948717948718
   },
   {
    "material": "Al2024_T3_Gates",
    "method": "LIUMAHADEVAN",
    "n": 32,
-   "mean": -0.0023331747594838217,
-   "sd": 0.08056642433047163,
+   "mean": -0.002333174787314358,
+   "sd": 0.0805664243624483,
    "within10": 0.84375,
    "within20": 0.96875
   },
   {
    "material": "Al2024_T3_Gates",
-   "method": "FIN",
-   "n": 24,
-   "mean": 0.010223708917158708,
-   "sd": 0.1442511826145065,
-   "within10": 0.625,
-   "within20": 0.8333333333333334
-  },
-  {
-   "material": "Al2024_T3_Gates",
    "method": "WANG2018",
    "n": 30,
-   "mean": -0.001960938398854253,
-   "sd": 0.18922429040440428,
+   "mean": -0.001960938398854814,
+   "sd": 0.18922429040440425,
    "within10": 0.36666666666666664,
    "within20": 0.6666666666666666
   },
   {
    "material": "Al2024_T3_Gates",
+   "method": "LIU2025",
+   "n": 39,
+   "mean": 0.09517343400671799,
+   "sd": 0.21458391242110597,
+   "within10": 0.41025641025641024,
+   "within20": 0.5641025641025641
+  },
+  {
+   "material": "Al2024_T3_Gates",
    "method": "MSWT",
    "n": 24,
-   "mean": -0.038424557074943466,
+   "mean": -0.03842455707494391,
    "sd": 0.15012146511790364,
    "within10": 0.5,
    "within20": 0.7916666666666666
   },
   {
    "material": "Al2024_T3_Gates",
-   "method": "LIU2025",
-   "n": 39,
-   "mean": 0.095173433252053,
-   "sd": 0.21458391304083363,
-   "within10": 0.41025641025641024,
-   "within20": 0.5641025641025641
-  },
-  {
-   "material": "Al2024_T3_Gates",
-   "method": "MKBM",
-   "n": 39,
-   "mean": 0.035280800431722104,
-   "sd": 0.25274944857524734,
-   "within10": 0.23076923076923078,
-   "within20": 0.48717948717948717
-  },
-  {
-   "material": "Al2024_T3_Gates",
-   "method": "MWHS",
-   "n": 30,
-   "mean": 0.020901566755304597,
-   "sd": 0.16798515620431184,
-   "within10": 0.5,
-   "within20": 0.7333333333333333
+   "method": "FIN",
+   "n": 24,
+   "mean": 0.010223708917156682,
+   "sd": 0.14425118261450645,
+   "within10": 0.625,
+   "within20": 0.8333333333333334
   },
   {
    "material": "Al2024_T3_Gates",
    "method": "GSE",
    "n": 39,
-   "mean": 0.05802554877257771,
-   "sd": 0.20555148022986386,
+   "mean": 0.05802554877257703,
+   "sd": 0.20555148022986378,
    "within10": 0.4358974358974359,
    "within20": 0.6153846153846154
   },
   {
    "material": "Al2024_T3_Gates",
-   "method": "LI",
-   "n": 24,
-   "mean": 0.07787143995747785,
-   "sd": 0.2515518004688073,
-   "within10": 0.25,
-   "within20": 0.5
+   "method": "MWHS",
+   "n": 30,
+   "mean": 0.020901566756208245,
+   "sd": 0.16798515620349533,
+   "within10": 0.5,
+   "within20": 0.7333333333333333
+  },
+  {
+   "material": "Al2024_T3_Gates",
+   "method": "DANGVAN",
+   "n": 39,
+   "mean": -0.17367651811357848,
+   "sd": 0.22075618989787463,
+   "within10": 0.358974358974359,
+   "within20": 0.6153846153846154
   },
   {
    "material": "Al2024_T3_Gates",
    "method": "CARSPA",
    "n": 39,
-   "mean": -0.20370383450303664,
+   "mean": -0.2037038345030396,
    "sd": 0.30819622736641644,
    "within10": 0.41025641025641024,
    "within20": 0.6666666666666666
   },
   {
    "material": "Al2024_T3_Gates",
+   "method": "MATAKE",
+   "n": 39,
+   "mean": -0.07176075241135371,
+   "sd": 0.2299348101684556,
+   "within10": 0.46153846153846156,
+   "within20": 0.6923076923076923
+  },
+  {
+   "material": "Al2024_T3_Gates",
    "method": "KUJAWSKI2021",
    "n": 39,
-   "mean": -0.2175404943661446,
+   "mean": -0.2175404943661455,
    "sd": 0.21784346189757264,
    "within10": 0.2564102564102564,
    "within20": 0.46153846153846156
@@ -2783,10 +3304,55 @@
    "material": "Al2024_T3_Gates",
    "method": "SWT",
    "n": 39,
-   "mean": -0.22887040157685257,
-   "sd": 0.22663666482266126,
+   "mean": -0.22887040157685348,
+   "sd": 0.2266366648226613,
    "within10": 0.2564102564102564,
    "within20": 0.46153846153846156
+  },
+  {
+   "material": "Al2024_T3_Gates",
+   "method": "MKBM",
+   "n": 39,
+   "mean": 0.0352808044675049,
+   "sd": 0.2527494471377005,
+   "within10": 0.23076923076923078,
+   "within20": 0.48717948717948717
+  },
+  {
+   "material": "Al2024_T3_Gates",
+   "method": "ZHANGYAO",
+   "n": 39,
+   "mean": -0.05586330498498757,
+   "sd": 0.18436880529100805,
+   "within10": 0.5641025641025641,
+   "within20": 0.717948717948718
+  },
+  {
+   "material": "Al2024_T3_Gates",
+   "method": "LI",
+   "n": 24,
+   "mean": 0.07787143393169392,
+   "sd": 0.2515518038538153,
+   "within10": 0.25,
+   "within20": 0.5
+  },
+  {
+   "material": "Al2024_T3_Gates",
+   "method": "NINIC",
+   "n": 39,
+   "mean": -0.10725200574076976,
+   "sd": 0.19920072926611782,
+   "within10": 0.5641025641025641,
+   "within20": 0.717948717948718
+  },
+  {
+   "material": "Al2024_T3_Gates",
+   "method": "MWCM",
+   "n": 39,
+   "mean": -0.01917164614915145,
+   "sd": 0.31655149952745204,
+   "within10": 0.38461538461538464,
+   "within20": 0.5384615384615384
   },
   {
    "material": "Al2024_T3_Gates",
@@ -2799,75 +3365,48 @@
   },
   {
    "material": "Al2024_T3_Gates",
-   "method": "ZHANGYAO",
+   "method": "LIU2021",
    "n": 39,
-   "mean": -0.05586330601515304,
-   "sd": 0.18436880571188974,
-   "within10": 0.5641025641025641,
-   "within20": 0.717948717948718
-  },
-  {
-   "material": "Al2024_T3_Gates",
-   "method": "DANGVAN",
-   "n": 39,
-   "mean": -0.1736765181135778,
-   "sd": 0.22075618989787485,
+   "mean": 0.1323413784315854,
+   "sd": 0.2405354451661993,
    "within10": 0.358974358974359,
-   "within20": 0.6153846153846154
-  },
-  {
-   "material": "Al2024_T3_Gates",
-   "method": "MATAKE",
-   "n": 39,
-   "mean": -0.07176075241135257,
-   "sd": 0.22993481016845582,
-   "within10": 0.46153846153846156,
-   "within20": 0.6923076923076923
+   "within20": 0.5384615384615384
   },
   {
    "material": "Al2024_T3_Gates",
    "method": "MGSE_ZHU",
    "n": 39,
-   "mean": 0.059290924809767956,
-   "sd": 0.21719429742748414,
+   "mean": 0.05929092768510541,
+   "sd": 0.21719429680758398,
    "within10": 0.38461538461538464,
    "within20": 0.5641025641025641
   },
   {
    "material": "Al2024_T3_Gates",
-   "method": "MWCM",
+   "method": "VSE",
    "n": 39,
-   "mean": -0.01917164614915078,
-   "sd": 0.31655149952745204,
-   "within10": 0.38461538461538464,
-   "within20": 0.5384615384615384
-  },
-  {
-   "material": "Al2024_T3_Gates",
-   "method": "NINIC",
-   "n": 39,
-   "mean": -0.10725200574076915,
-   "sd": 0.19920072926611782,
-   "within10": 0.5641025641025641,
-   "within20": 0.717948717948718
+   "mean": -0.1835131085104708,
+   "sd": 0.23350159949367633,
+   "within10": 0.3076923076923077,
+   "within20": 0.6410256410256411
   },
   {
    "material": "Al2024_T3_Gates",
    "method": "MGSE_YU",
    "n": 39,
-   "mean": 0.09115318024801279,
-   "sd": 0.22937432031623822,
+   "mean": 0.09115318226852945,
+   "sd": 0.22937431989031726,
    "within10": 0.358974358974359,
    "within20": 0.6153846153846154
   },
   {
    "material": "Al2024_T3_Gates",
-   "method": "VSE",
+   "method": "MCD",
    "n": 39,
-   "mean": -0.18351310851046995,
-   "sd": 0.2335015994936764,
-   "within10": 0.3076923076923077,
-   "within20": 0.6410256410256411
+   "mean": 0.09707341216888964,
+   "sd": 0.2168933354772789,
+   "within10": 0.3333333333333333,
+   "within20": 0.5641025641025641
   },
   {
    "material": "Al2024_T3_Gates",
@@ -2880,15 +3419,6 @@
   },
   {
    "material": "Al2024_T3_Gates",
-   "method": "MCD",
-   "n": 39,
-   "mean": 0.09707341216888972,
-   "sd": 0.21689333547728046,
-   "within10": 0.3333333333333333,
-   "within20": 0.5641025641025641
-  },
-  {
-   "material": "Al2024_T3_Gates",
    "method": "GSA",
    "n": 39,
    "mean": 0.14890636248286304,
@@ -2898,82 +3428,73 @@
   },
   {
    "material": "Al2024_T3_Gates",
-   "method": "LIU2021",
-   "n": 39,
-   "mean": 0.13234137694479453,
-   "sd": 0.24053544619913222,
-   "within10": 0.358974358974359,
-   "within20": 0.5384615384615384
-  },
-  {
-   "material": "Al2024_T3_Gates",
-   "method": "PBP",
-   "n": 39,
-   "mean": -0.14689841744340654,
-   "sd": 0.20972271893222683,
-   "within10": 0.4358974358974359,
-   "within20": 0.6410256410256411
-  },
-  {
-   "material": "Al2024_T3_Gates",
    "method": "GAM",
    "n": 39,
-   "mean": -0.16024090465555707,
-   "sd": 0.20996740630592198,
+   "mean": -0.1602409046555577,
+   "sd": 0.20996740630592206,
    "within10": 0.38461538461538464,
    "within20": 0.6666666666666666
   },
   {
    "material": "Al2024_T3_Gates",
-   "method": "MMMH",
+   "method": "PBP",
    "n": 39,
-   "mean": -0.19367524040971323,
-   "sd": 0.20560166855615955,
-   "within10": 0.358974358974359,
-   "within20": 0.5384615384615384
-  },
-  {
-   "material": "Al2024_T3_Gates",
-   "method": "MMP",
-   "n": 39,
-   "mean": -0.16550546210442071,
-   "sd": 0.20851198471709015,
-   "within10": 0.41025641025641024,
+   "mean": -0.14689841744340754,
+   "sd": 0.20972271893222685,
+   "within10": 0.4358974358974359,
    "within20": 0.6410256410256411
   },
   {
    "material": "Al2024_T3_Gates",
    "method": "MATSUBARA",
    "n": 39,
-   "mean": -0.014963900499580404,
-   "sd": 0.25217558527661654,
+   "mean": -0.014963900503902287,
+   "sd": 0.25217558528293316,
    "within10": 0.3333333333333333,
    "within20": 0.6410256410256411
   },
   {
    "material": "Al2024_T3_Gates",
+   "method": "MMP",
+   "n": 39,
+   "mean": -0.16550546210442132,
+   "sd": 0.20851198471709023,
+   "within10": 0.41025641025641024,
+   "within20": 0.6410256410256411
+  },
+  {
+   "material": "Al2024_T3_Gates",
+   "method": "MMMH",
+   "n": 39,
+   "mean": -0.19367524040971437,
+   "sd": 0.20560166855615966,
+   "within10": 0.358974358974359,
+   "within20": 0.5384615384615384
+  },
+  {
+   "material": "Al2024_T3_Gates",
    "method": "VHN",
    "n": 39,
-   "mean": -0.09925640698999774,
-   "sd": 0.15109814576333383,
+   "mean": -0.09925640698999823,
+   "sd": 0.15109814576333377,
    "within10": 0.48717948717948717,
    "within20": 0.7435897435897436
   },
   {
    "material": "Al2024_T3_Gates",
-   "method": "SINES",
+   "method": "CROSSLAND",
    "n": 39,
-   "mean": 0.030935879961610846,
-   "sd": 0.24360440893464302,
+   "mean": -0.18965246508220807,
+   "sd": 0.21152996422083087,
    "within10": 0.3333333333333333,
    "within20": 0.5128205128205128
   },
   {
    "material": "Al2024_T3_Gates",
-   "method": "CROSSLAND",
+   "method": "SINES",
    "n": 39,
-   "mean": -0.1896524650822072,
-   "sd": 0.21152996422083079,
+   "mean": 0.03093587996161042,
+   "sd": 0.24360440893464302,
    "within10": 0.3333333333333333,
    "within20": 0.5128205128205128
   },
@@ -2981,8 +3502,8 @@
    "material": "Al2024_T3_Gates",
    "method": "COIN",
    "n": 39,
-   "mean": -0.15810193056243663,
-   "sd": 0.21589650396352536,
+   "mean": -0.15810193056243774,
+   "sd": 0.2158965039635255,
    "within10": 0.46153846153846156,
    "within20": 0.6666666666666666
   },
@@ -2990,35 +3511,35 @@
    "material": "Al2024_T3_Gates",
    "method": "OTT",
    "n": 39,
-   "mean": 0.024196465638724487,
-   "sd": 0.24303703280453098,
+   "mean": 0.024196465638723363,
+   "sd": 0.2430370328045308,
    "within10": 0.358974358974359,
    "within20": 0.48717948717948717
   },
   {
    "material": "Al2024_T3_Gates",
-   "method": "PI",
-   "n": 39,
-   "mean": 0.03903333303543768,
-   "sd": 0.18231789780087526,
-   "within10": 0.5384615384615384,
-   "within20": 0.6923076923076923
-  },
-  {
-   "material": "Al2024_T3_Gates",
    "method": "CAIM",
    "n": 39,
-   "mean": -0.1476409438141157,
-   "sd": 0.20884094031374612,
+   "mean": -0.14764094381411683,
+   "sd": 0.20884094031374623,
    "within10": 0.4358974358974359,
    "within20": 0.6410256410256411
   },
   {
    "material": "Al2024_T3_Gates",
+   "method": "PI",
+   "n": 39,
+   "mean": 0.039033333035437184,
+   "sd": 0.18231789780087504,
+   "within10": 0.5384615384615384,
+   "within20": 0.6923076923076923
+  },
+  {
+   "material": "Al2024_T3_Gates",
    "method": "BP",
    "n": 39,
-   "mean": -0.15431530268705687,
-   "sd": 0.20495851668238446,
+   "mean": -0.15431530268705745,
+   "sd": 0.20495851668238438,
    "within10": 0.4358974358974359,
    "within20": 0.6666666666666666
   },
@@ -3026,7 +3547,7 @@
    "material": "Al2024_T3_Gates",
    "method": "PDS_SWT",
    "n": 39,
-   "mean": -0.14063752903003682,
+   "mean": -0.14063752903003726,
    "sd": 0.2068804833123497,
    "within10": 0.46153846153846156,
    "within20": 0.6410256410256411
@@ -3035,27 +3556,9 @@
    "material": "Al2024_T3_Gates",
    "method": "RFB",
    "n": 39,
-   "mean": -0.15770584882489153,
-   "sd": 0.2071323892313713,
+   "mean": -0.1577058488248919,
+   "sd": 0.2071323892313711,
    "within10": 0.4358974358974359,
-   "within20": 0.6666666666666666
-  },
-  {
-   "material": "Al2024_T3_Gates",
-   "method": "PDS_FS",
-   "n": 24,
-   "mean": -0.014634257423246491,
-   "sd": 0.17074962491257337,
-   "within10": 0.5833333333333334,
-   "within20": 0.7916666666666666
-  },
-  {
-   "material": "Al2024_T3_Gates",
-   "method": "MOREL",
-   "n": 39,
-   "mean": -0.223661385699842,
-   "sd": 0.7401137726203704,
-   "within10": 0.48717948717948717,
    "within20": 0.6666666666666666
   },
   {
@@ -3069,84 +3572,102 @@
   },
   {
    "material": "Al2024_T3_Gates",
-   "method": "SWTD",
+   "method": "MOREL",
    "n": 39,
-   "mean": -0.056501113778097856,
-   "sd": 0.22383029143914865,
-   "within10": 0.28205128205128205,
+   "mean": -0.223661385699842,
+   "sd": 0.7401137726203704,
+   "within10": 0.48717948717948717,
    "within20": 0.6666666666666666
+  },
+  {
+   "material": "Al2024_T3_Gates",
+   "method": "PDS_FS",
+   "n": 24,
+   "mean": -0.014634257423247421,
+   "sd": 0.1707496249125736,
+   "within10": 0.5833333333333334,
+   "within20": 0.7916666666666666
   },
   {
    "material": "Al2024_T3_Gates",
    "method": "EK",
    "n": 39,
-   "mean": -0.06141899046362887,
-   "sd": 0.21629296018532612,
+   "mean": -0.06141899046362868,
+   "sd": 0.2162929601853261,
    "within10": 0.358974358974359,
    "within20": 0.6666666666666666
   },
   {
-   "material": "42CrMo4_FABEST_bar",
-   "method": "FIN",
-   "n": 38,
-   "mean": -0.10816022610703328,
-   "sd": 0.21740612269874612,
-   "within10": 0.34210526315789475,
-   "within20": 0.6842105263157895
-  },
-  {
-   "material": "42CrMo4_FABEST_bar",
-   "method": "MSWT",
-   "n": 38,
-   "mean": -0.10816022610703253,
-   "sd": 0.2174061226987458,
-   "within10": 0.34210526315789475,
-   "within20": 0.6842105263157895
+   "material": "Al2024_T3_Gates",
+   "method": "SWTD",
+   "n": 39,
+   "mean": -0.056501113778098515,
+   "sd": 0.22383029143914865,
+   "within10": 0.28205128205128205,
+   "within20": 0.6666666666666666
   },
   {
    "material": "42CrMo4_FABEST_bar",
    "method": "LIU2025",
    "n": 38,
-   "mean": 0.02957197365743548,
-   "sd": 0.0915237495868977,
+   "mean": 0.02957197475504474,
+   "sd": 0.09152374978170141,
    "within10": 0.6842105263157895,
    "within20": 0.9736842105263158
   },
   {
    "material": "42CrMo4_FABEST_bar",
-   "method": "MKBM",
+   "method": "MSWT",
    "n": 38,
-   "mean": -0.0919569212632562,
-   "sd": 0.17391663580281824,
-   "within10": 0.5,
-   "within20": 0.868421052631579
+   "mean": -0.10816022610703228,
+   "sd": 0.21740612269874587,
+   "within10": 0.34210526315789475,
+   "within20": 0.6842105263157895
+  },
+  {
+   "material": "42CrMo4_FABEST_bar",
+   "method": "FIN",
+   "n": 38,
+   "mean": -0.10816022610703185,
+   "sd": 0.2174061226987461,
+   "within10": 0.34210526315789475,
+   "within20": 0.6842105263157895
   },
   {
    "material": "42CrMo4_FABEST_bar",
    "method": "GSE",
    "n": 38,
-   "mean": 0.1101654426899732,
-   "sd": 0.14542279557786364,
+   "mean": 0.11016544268997334,
+   "sd": 0.14542279557786356,
    "within10": 0.42105263157894735,
    "within20": 0.7105263157894737
   },
   {
    "material": "42CrMo4_FABEST_bar",
-   "method": "LI",
+   "method": "DANGVAN",
    "n": 38,
-   "mean": 0.19860589548824206,
-   "sd": 0.16244838469910672,
-   "within10": 0.10526315789473684,
-   "within20": 0.42105263157894735
+   "mean": -0.019699742121138755,
+   "sd": 0.2441977866344796,
+   "within10": 0.05263157894736842,
+   "within20": 0.631578947368421
   },
   {
    "material": "42CrMo4_FABEST_bar",
    "method": "CARSPA",
    "n": 38,
-   "mean": -0.042055795778066576,
+   "mean": -0.04205579577806438,
    "sd": 0.6004861246137058,
    "within10": 0.0,
    "within20": 0.05263157894736842
+  },
+  {
+   "material": "42CrMo4_FABEST_bar",
+   "method": "MATAKE",
+   "n": 38,
+   "mean": -0.019699742035083758,
+   "sd": 0.24419778679532483,
+   "within10": 0.05263157894736842,
+   "within20": 0.631578947368421
   },
   {
    "material": "42CrMo4_FABEST_bar",
@@ -3168,91 +3689,100 @@
   },
   {
    "material": "42CrMo4_FABEST_bar",
-   "method": "FS",
+   "method": "MKBM",
    "n": 38,
-   "mean": -0.10816022610703092,
-   "sd": 0.21740612269874574,
-   "within10": 0.34210526315789475,
-   "within20": 0.6842105263157895
+   "mean": -0.09195692115652317,
+   "sd": 0.17391663570797286,
+   "within10": 0.5,
+   "within20": 0.868421052631579
   },
   {
    "material": "42CrMo4_FABEST_bar",
    "method": "ZHANGYAO",
    "n": 38,
-   "mean": -0.05728164682697788,
-   "sd": 0.12639951617955378,
+   "mean": -0.057281645622138555,
+   "sd": 0.1263995164950601,
    "within10": 0.6052631578947368,
    "within20": 0.9473684210526315
   },
   {
    "material": "42CrMo4_FABEST_bar",
-   "method": "DANGVAN",
+   "method": "LI",
    "n": 38,
-   "mean": -0.01969974212113911,
-   "sd": 0.24419778663447966,
-   "within10": 0.05263157894736842,
-   "within20": 0.631578947368421
-  },
-  {
-   "material": "42CrMo4_FABEST_bar",
-   "method": "MATAKE",
-   "n": 38,
-   "mean": -0.019699742035087058,
-   "sd": 0.24419778679532447,
-   "within10": 0.05263157894736842,
-   "within20": 0.631578947368421
-  },
-  {
-   "material": "42CrMo4_FABEST_bar",
-   "method": "MGSE_ZHU",
-   "n": 38,
-   "mean": 0.19860589548824178,
-   "sd": 0.16244838469910666,
+   "mean": 0.19860589548824206,
+   "sd": 0.1624483846991067,
    "within10": 0.10526315789473684,
    "within20": 0.42105263157894735
   },
   {
    "material": "42CrMo4_FABEST_bar",
-   "method": "MWCM",
-   "n": 30,
-   "mean": 0.2268507362044501,
-   "sd": 0.723906969736654,
-   "within10": 0.03333333333333333,
-   "within20": 0.23333333333333334
-  },
-  {
-   "material": "42CrMo4_FABEST_bar",
    "method": "NINIC",
    "n": 38,
-   "mean": 0.08860197353311727,
+   "mean": 0.08860197353311759,
    "sd": 0.4869236723298696,
    "within10": 0.0,
    "within20": 0.05263157894736842
   },
   {
    "material": "42CrMo4_FABEST_bar",
-   "method": "MGSE_YU",
+   "method": "MWCM",
+   "n": 30,
+   "mean": 0.22685073620445015,
+   "sd": 0.7239069697366541,
+   "within10": 0.03333333333333333,
+   "within20": 0.23333333333333334
+  },
+  {
+   "material": "42CrMo4_FABEST_bar",
+   "method": "FS",
    "n": 38,
-   "mean": 0.15907487218167038,
-   "sd": 0.14749981468647308,
-   "within10": 0.18421052631578946,
-   "within20": 0.6052631578947368
+   "mean": -0.1081602261070326,
+   "sd": 0.2174061226987457,
+   "within10": 0.34210526315789475,
+   "within20": 0.6842105263157895
+  },
+  {
+   "material": "42CrMo4_FABEST_bar",
+   "method": "LIU2021",
+   "n": 38,
+   "mean": -0.05557848132674218,
+   "sd": 0.12174856555789966,
+   "within10": 0.7631578947368421,
+   "within20": 0.9736842105263158
+  },
+  {
+   "material": "42CrMo4_FABEST_bar",
+   "method": "MGSE_ZHU",
+   "n": 38,
+   "mean": 0.19860589548824198,
+   "sd": 0.1624483846991067,
+   "within10": 0.10526315789473684,
+   "within20": 0.42105263157894735
   },
   {
    "material": "42CrMo4_FABEST_bar",
    "method": "VSE",
    "n": 38,
-   "mean": -0.10816022610703288,
+   "mean": -0.10816022610703192,
    "sd": 0.21740612269874582,
    "within10": 0.34210526315789475,
    "within20": 0.6842105263157895
   },
   {
    "material": "42CrMo4_FABEST_bar",
+   "method": "MGSE_YU",
+   "n": 38,
+   "mean": 0.15907487239894347,
+   "sd": 0.14749981492840017,
+   "within10": 0.18421052631578946,
+   "within20": 0.6052631578947368
+  },
+  {
+   "material": "42CrMo4_FABEST_bar",
    "method": "MCD",
    "n": 38,
-   "mean": -0.06297931133731738,
-   "sd": 0.13934023990476171,
+   "mean": -0.0629793113373164,
+   "sd": 0.13934023990476185,
    "within10": 0.631578947368421,
    "within20": 0.9736842105263158
   },
@@ -3260,80 +3790,71 @@
    "material": "42CrMo4_FABEST_bar",
    "method": "GSA",
    "n": 38,
-   "mean": 0.16087437190423318,
-   "sd": 0.14878922843572095,
+   "mean": 0.16087437190423157,
+   "sd": 0.1487892284357211,
    "within10": 0.18421052631578946,
    "within20": 0.6052631578947368
   },
   {
    "material": "42CrMo4_FABEST_bar",
-   "method": "LIU2021",
-   "n": 38,
-   "mean": -0.055578481791858605,
-   "sd": 0.12174856589280415,
-   "within10": 0.7631578947368421,
-   "within20": 0.9736842105263158
-  },
-  {
-   "material": "42CrMo4_FABEST_bar",
    "method": "GAM",
    "n": 38,
-   "mean": -0.05003357814334443,
-   "sd": 0.5416209976321161,
+   "mean": -0.05003357814334412,
+   "sd": 0.5416209976321162,
    "within10": 0.0,
    "within20": 0.02631578947368421
   },
   {
    "material": "42CrMo4_FABEST_bar",
-   "method": "MMMH",
-   "n": 38,
-   "mean": -0.05258597452804444,
-   "sd": 0.13361211205452714,
-   "within10": 0.7894736842105263,
-   "within20": 0.9736842105263158
-  },
-  {
-   "material": "42CrMo4_FABEST_bar",
    "method": "MMP",
    "n": 38,
-   "mean": -0.07777301575351662,
-   "sd": 0.13405401342822235,
+   "mean": -0.0777730157535163,
+   "sd": 0.13405401342822237,
    "within10": 0.7368421052631579,
    "within20": 0.9210526315789473
   },
   {
    "material": "42CrMo4_FABEST_bar",
+   "method": "MMMH",
+   "n": 38,
+   "mean": -0.052585974528044095,
+   "sd": 0.1336121120545272,
+   "within10": 0.7894736842105263,
+   "within20": 0.9736842105263158
+  },
+  {
+   "material": "42CrMo4_FABEST_bar",
    "method": "VHN",
    "n": 38,
-   "mean": 0.017723981204442418,
-   "sd": 0.245254750589059,
+   "mean": 0.017723981204442747,
+   "sd": 0.24525475058905913,
    "within10": 0.2894736842105263,
    "within20": 0.7105263157894737
   },
   {
    "material": "42CrMo4_FABEST_bar",
-   "method": "SINES",
+   "method": "CROSSLAND",
    "n": 38,
-   "mean": -0.024290114490577382,
-   "sd": 0.20202337168564935,
-   "within10": 0.34210526315789475,
+   "mean": -0.026281089203047846,
+   "sd": 0.18995365879906828,
+   "within10": 0.39473684210526316,
    "within20": 0.7631578947368421
   },
   {
    "material": "42CrMo4_FABEST_bar",
-   "method": "CROSSLAND",
+   "method": "SINES",
    "n": 38,
-   "mean": -0.026281089203048186,
-   "sd": 0.1899536587990682,
-   "within10": 0.39473684210526316,
+   "mean": -0.024290114490577244,
+   "sd": 0.20202337168564932,
+   "within10": 0.34210526315789475,
    "within20": 0.7631578947368421
   },
   {
    "material": "42CrMo4_FABEST_bar",
    "method": "COIN",
    "n": 38,
-   "mean": -0.1081602261070326,
-   "sd": 0.21740612269874582,
+   "mean": -0.10816022610703228,
+   "sd": 0.21740612269874587,
    "within10": 0.34210526315789475,
    "within20": 0.6842105263157895
   },
@@ -3341,35 +3862,35 @@
    "material": "42CrMo4_FABEST_bar",
    "method": "OTT",
    "n": 38,
-   "mean": -0.052585974528045185,
-   "sd": 0.1336121120545272,
+   "mean": -0.052585974528043276,
+   "sd": 0.13361211205452733,
    "within10": 0.7894736842105263,
+   "within20": 0.9736842105263158
+  },
+  {
+   "material": "42CrMo4_FABEST_bar",
+   "method": "CAIM",
+   "n": 38,
+   "mean": -0.038451826736098274,
+   "sd": 0.13505777957870682,
+   "within10": 0.7631578947368421,
    "within20": 0.9736842105263158
   },
   {
    "material": "42CrMo4_FABEST_bar",
    "method": "PI",
    "n": 38,
-   "mean": 0.01772432039209069,
+   "mean": 0.017724320392091264,
    "sd": 0.2452558623648083,
    "within10": 0.2894736842105263,
    "within20": 0.7105263157894737
   },
   {
    "material": "42CrMo4_FABEST_bar",
-   "method": "CAIM",
-   "n": 38,
-   "mean": -0.038451826736098614,
-   "sd": 0.13505777957870677,
-   "within10": 0.7631578947368421,
-   "within20": 0.9736842105263158
-  },
-  {
-   "material": "42CrMo4_FABEST_bar",
    "method": "BP",
    "n": 38,
-   "mean": -0.038451826736098184,
-   "sd": 0.13505777957870677,
+   "mean": -0.0384518267360978,
+   "sd": 0.1350577795787068,
    "within10": 0.7631578947368421,
    "within20": 0.9736842105263158
   },
@@ -3377,55 +3898,55 @@
    "material": "42CrMo4_FABEST_bar",
    "method": "PDS_SWT",
    "n": 38,
-   "mean": -0.1044251133319473,
-   "sd": 0.29105177363115214,
+   "mean": -0.10442511333194698,
+   "sd": 0.2910517736311522,
    "within10": 0.13157894736842105,
    "within20": 0.5263157894736842
-  },
-  {
-   "material": "42CrMo4_FABEST_bar",
-   "method": "PDS_FS",
-   "n": 38,
-   "mean": -0.10816022610702994,
-   "sd": 0.21740612269874587,
-   "within10": 0.34210526315789475,
-   "within20": 0.6842105263157895
-  },
-  {
-   "material": "42CrMo4_FABEST_bar",
-   "method": "MOREL",
-   "n": 38,
-   "mean": -0.11226878349040974,
-   "sd": 0.6797229178349353,
-   "within10": 0.02631578947368421,
-   "within20": 0.10526315789473684
   },
   {
    "material": "42CrMo4_FABEST_bar",
    "method": "PAPADOPOULOS",
    "n": 38,
-   "mean": -0.036408364504809526,
-   "sd": 0.35891994389308435,
+   "mean": -0.036408364504809346,
+   "sd": 0.3589199438930842,
    "within10": 0.05263157894736842,
    "within20": 0.15789473684210525
   },
   {
    "material": "42CrMo4_FABEST_bar",
-   "method": "SWTD",
+   "method": "MOREL",
    "n": 38,
-   "mean": -0.07490616179899191,
-   "sd": 0.2546667760896348,
-   "within10": 0.13157894736842105,
-   "within20": 0.5263157894736842
+   "mean": -0.11226878349042889,
+   "sd": 0.6797229178350177,
+   "within10": 0.02631578947368421,
+   "within20": 0.10526315789473684
+  },
+  {
+   "material": "42CrMo4_FABEST_bar",
+   "method": "PDS_FS",
+   "n": 38,
+   "mean": -0.10816022610703427,
+   "sd": 0.21740612269874598,
+   "within10": 0.34210526315789475,
+   "within20": 0.6842105263157895
   },
   {
    "material": "42CrMo4_FABEST_bar",
    "method": "EK",
    "n": 38,
-   "mean": -0.06302570099039836,
-   "sd": 0.13813580359778777,
+   "mean": -0.06302570099039788,
+   "sd": 0.1381358035977876,
    "within10": 0.7368421052631579,
    "within20": 0.8947368421052632
+  },
+  {
+   "material": "42CrMo4_FABEST_bar",
+   "method": "SWTD",
+   "n": 38,
+   "mean": -0.0749061617989916,
+   "sd": 0.25466677608963484,
+   "within10": 0.13157894736842105,
+   "within20": 0.5263157894736842
   },
   {
    "material": "42CrMo4_Santus",
@@ -3438,29 +3959,74 @@
   },
   {
    "material": "42CrMo4_Santus",
-   "method": "FIN",
-   "n": 9,
-   "mean": 0.28528289746657465,
-   "sd": 0.0228459021691328,
-   "within10": 0.0,
-   "within20": 0.0
-  },
-  {
-   "material": "42CrMo4_Santus",
    "method": "WANG2018",
    "n": 36,
-   "mean": -0.2900850039646987,
-   "sd": 0.17027044564480331,
+   "mean": -0.29008500396469555,
+   "sd": 0.1702704456448033,
    "within10": 0.25,
    "within20": 0.25
   },
   {
    "material": "42CrMo4_Santus",
+   "method": "LIU2025",
+   "n": 18,
+   "mean": 0.3803808712192823,
+   "sd": 0.04310151693279391,
+   "within10": 0.0,
+   "within20": 0.0
+  },
+  {
+   "material": "42CrMo4_Santus",
    "method": "MSWT",
    "n": 9,
-   "mean": 0.13867994719771004,
-   "sd": 0.022845902169132782,
+   "mean": 0.13867994719771007,
+   "sd": 0.022845902169132744,
    "within10": 0.0,
+   "within20": 1.0
+  },
+  {
+   "material": "42CrMo4_Santus",
+   "method": "FIN",
+   "n": 9,
+   "mean": 0.285282897466577,
+   "sd": 0.022845902169132768,
+   "within10": 0.0,
+   "within20": 0.0
+  },
+  {
+   "material": "42CrMo4_Santus",
+   "method": "GSE",
+   "n": 18,
+   "mean": 0.388029695723567,
+   "sd": 0.09991802701752424,
+   "within10": 0.0,
+   "within20": 0.0
+  },
+  {
+   "material": "42CrMo4_Santus",
+   "method": "WANG2022",
+   "n": 36,
+   "mean": -0.11746129123359308,
+   "sd": 0.09847229541920641,
+   "within10": 0.5,
+   "within20": 0.7222222222222222
+  },
+  {
+   "material": "42CrMo4_Santus",
+   "method": "MWHS",
+   "n": 36,
+   "mean": -0.2556563485135124,
+   "sd": 0.06803405819867879,
+   "within10": 0.027777777777777776,
+   "within20": 0.16666666666666666
+  },
+  {
+   "material": "42CrMo4_Santus",
+   "method": "DANGVAN",
+   "n": 18,
+   "mean": -0.06261893286146415,
+   "sd": 0.1239410322325806,
+   "within10": 0.3888888888888889,
    "within20": 1.0
   },
   {
@@ -3474,66 +4040,21 @@
   },
   {
    "material": "42CrMo4_Santus",
-   "method": "LIU2025",
-   "n": 18,
-   "mean": 0.38038087044076946,
-   "sd": 0.04310151754212924,
-   "within10": 0.0,
-   "within20": 0.0
-  },
-  {
-   "material": "42CrMo4_Santus",
-   "method": "WANG2022",
-   "n": 36,
-   "mean": -0.11746129082030048,
-   "sd": 0.09847229597617699,
-   "within10": 0.5,
-   "within20": 0.7222222222222222
-  },
-  {
-   "material": "42CrMo4_Santus",
-   "method": "MKBM",
-   "n": 18,
-   "mean": 0.11863796627693407,
-   "sd": 0.12481725215687801,
-   "within10": 0.5555555555555556,
-   "within20": 0.5555555555555556
-  },
-  {
-   "material": "42CrMo4_Santus",
-   "method": "MWHS",
-   "n": 36,
-   "mean": -0.2556563486437049,
-   "sd": 0.06803405830077748,
-   "within10": 0.027777777777777776,
-   "within20": 0.16666666666666666
-  },
-  {
-   "material": "42CrMo4_Santus",
-   "method": "GSE",
-   "n": 18,
-   "mean": 0.38802969572356694,
-   "sd": 0.09991802701752425,
-   "within10": 0.0,
-   "within20": 0.0
-  },
-  {
-   "material": "42CrMo4_Santus",
-   "method": "LI",
-   "n": 9,
-   "mean": 0.1777563297584704,
-   "sd": 0.02284590345380872,
-   "within10": 0.0,
-   "within20": 0.5555555555555556
-  },
-  {
-   "material": "42CrMo4_Santus",
    "method": "CARSPA",
    "n": 18,
-   "mean": 0.10384731717559409,
-   "sd": 0.10268322376593984,
+   "mean": 0.10384731717559402,
+   "sd": 0.10268322376593997,
    "within10": 0.4444444444444444,
    "within20": 0.7222222222222222
+  },
+  {
+   "material": "42CrMo4_Santus",
+   "method": "MATAKE",
+   "n": 18,
+   "mean": -0.06261893392083386,
+   "sd": 0.12394103224968524,
+   "within10": 0.3888888888888889,
+   "within20": 1.0
   },
   {
    "material": "42CrMo4_Santus",
@@ -3555,57 +4076,30 @@
   },
   {
    "material": "42CrMo4_Santus",
-   "method": "FS",
-   "n": 9,
-   "mean": -0.18453888845974678,
-   "sd": 0.04735107941142113,
-   "within10": 0.0,
-   "within20": 0.6666666666666666
+   "method": "MKBM",
+   "n": 18,
+   "mean": 0.11863796594459508,
+   "sd": 0.12481725215011436,
+   "within10": 0.5555555555555556,
+   "within20": 0.5555555555555556
   },
   {
    "material": "42CrMo4_Santus",
    "method": "ZHANGYAO",
    "n": 18,
-   "mean": -0.0484999222678222,
-   "sd": 0.1252429543503967,
+   "mean": -0.04849992200391472,
+   "sd": 0.12524295441094302,
    "within10": 0.4444444444444444,
    "within20": 1.0
   },
   {
    "material": "42CrMo4_Santus",
-   "method": "DANGVAN",
-   "n": 18,
-   "mean": -0.06261893286146415,
-   "sd": 0.1239410322325806,
-   "within10": 0.3888888888888889,
-   "within20": 1.0
-  },
-  {
-   "material": "42CrMo4_Santus",
-   "method": "MATAKE",
-   "n": 18,
-   "mean": -0.06261893392083552,
-   "sd": 0.12394103224968522,
-   "within10": 0.3888888888888889,
-   "within20": 1.0
-  },
-  {
-   "material": "42CrMo4_Santus",
-   "method": "MGSE_ZHU",
+   "method": "LI",
    "n": 9,
-   "mean": 0.4577154436486252,
-   "sd": 0.022845902382803828,
+   "mean": 0.17775633080665917,
+   "sd": 0.02284590283220393,
    "within10": 0.0,
-   "within20": 0.0
-  },
-  {
-   "material": "42CrMo4_Santus",
-   "method": "MWCM",
-   "n": 18,
-   "mean": -0.06261893454823254,
-   "sd": 0.12394103225981522,
-   "within10": 0.3888888888888889,
-   "within20": 1.0
+   "within20": 0.5555555555555556
   },
   {
    "material": "42CrMo4_Santus",
@@ -3618,10 +4112,37 @@
   },
   {
    "material": "42CrMo4_Santus",
-   "method": "MGSE_YU",
+   "method": "MWCM",
    "n": 18,
-   "mean": 0.48982233895922367,
-   "sd": 0.09991802718584535,
+   "mean": -0.06261893454823254,
+   "sd": 0.12394103225981522,
+   "within10": 0.3888888888888889,
+   "within20": 1.0
+  },
+  {
+   "material": "42CrMo4_Santus",
+   "method": "FS",
+   "n": 9,
+   "mean": -0.18453888845974703,
+   "sd": 0.04735107941142116,
+   "within10": 0.0,
+   "within20": 0.6666666666666666
+  },
+  {
+   "material": "42CrMo4_Santus",
+   "method": "LIU2021",
+   "n": 18,
+   "mean": 0.3216802092267599,
+   "sd": 0.1252372026594537,
+   "within10": 0.0,
+   "within20": 0.05555555555555555
+  },
+  {
+   "material": "42CrMo4_Santus",
+   "method": "MGSE_ZHU",
+   "n": 9,
+   "mean": 0.4577154433061968,
+   "sd": 0.02284590233585291,
    "within10": 0.0,
    "within20": 0.0
   },
@@ -3629,17 +4150,17 @@
    "material": "42CrMo4_Santus",
    "method": "VSE",
    "n": 18,
-   "mean": -0.14803920271001517,
-   "sd": 0.12394103223258054,
+   "mean": -0.1480392027100155,
+   "sd": 0.12394103223258053,
    "within10": 0.4444444444444444,
    "within20": 0.5
   },
   {
    "material": "42CrMo4_Santus",
-   "method": "MMCCM",
-   "n": 9,
-   "mean": -0.31337271327455113,
-   "sd": 0.029311526341155733,
+   "method": "MGSE_YU",
+   "n": 18,
+   "mean": 0.48982233878811043,
+   "sd": 0.09991802714885939,
    "within10": 0.0,
    "within20": 0.0
   },
@@ -3654,30 +4175,21 @@
   },
   {
    "material": "42CrMo4_Santus",
-   "method": "GSA",
-   "n": 18,
-   "mean": 0.506153194503463,
-   "sd": 0.09991802701752418,
+   "method": "MMCCM",
+   "n": 9,
+   "mean": -0.31337271327455113,
+   "sd": 0.029311526341155733,
    "within10": 0.0,
    "within20": 0.0
   },
   {
    "material": "42CrMo4_Santus",
-   "method": "LIU2021",
+   "method": "GSA",
    "n": 18,
-   "mean": 0.32168020936236424,
-   "sd": 0.12523720265350718,
+   "mean": 0.5061531945034645,
+   "sd": 0.09991802701752418,
    "within10": 0.0,
-   "within20": 0.05555555555555555
-  },
-  {
-   "material": "42CrMo4_Santus",
-   "method": "PBP",
-   "n": 18,
-   "mean": -0.06261893286146401,
-   "sd": 0.12394103223258057,
-   "within10": 0.3888888888888889,
-   "within20": 1.0
+   "within20": 0.0
   },
   {
    "material": "42CrMo4_Santus",
@@ -3690,20 +4202,11 @@
   },
   {
    "material": "42CrMo4_Santus",
-   "method": "MMMH",
+   "method": "PBP",
    "n": 18,
-   "mean": 0.04051376986616323,
-   "sd": 0.04523244343113473,
-   "within10": 0.8888888888888888,
-   "within20": 1.0
-  },
-  {
-   "material": "42CrMo4_Santus",
-   "method": "MMP",
-   "n": 18,
-   "mean": 0.0030475922094060598,
-   "sd": 0.06540806901343266,
-   "within10": 0.8888888888888888,
+   "mean": -0.06261893286146412,
+   "sd": 0.12394103223258056,
+   "within10": 0.3888888888888889,
    "within20": 1.0
   },
   {
@@ -3717,11 +4220,38 @@
   },
   {
    "material": "42CrMo4_Santus",
+   "method": "MMP",
+   "n": 18,
+   "mean": 0.003047592209406038,
+   "sd": 0.0654080690134327,
+   "within10": 0.8888888888888888,
+   "within20": 1.0
+  },
+  {
+   "material": "42CrMo4_Santus",
+   "method": "MMMH",
+   "n": 18,
+   "mean": 0.04051376986616323,
+   "sd": 0.04523244343113473,
+   "within10": 0.8888888888888888,
+   "within20": 1.0
+  },
+  {
+   "material": "42CrMo4_Santus",
    "method": "VHN",
    "n": 18,
    "mean": -0.04928192569478123,
    "sd": 0.12498053488472337,
    "within10": 0.4444444444444444,
+   "within20": 1.0
+  },
+  {
+   "material": "42CrMo4_Santus",
+   "method": "CROSSLAND",
+   "n": 18,
+   "mean": -0.06261893286146401,
+   "sd": 0.12394103223258057,
+   "within10": 0.3888888888888889,
    "within20": 1.0
   },
   {
@@ -3732,15 +4262,6 @@
    "sd": 0.12394103223258053,
    "within10": 0.0,
    "within20": 0.5
-  },
-  {
-   "material": "42CrMo4_Santus",
-   "method": "CROSSLAND",
-   "n": 18,
-   "mean": -0.06261893286146401,
-   "sd": 0.12394103223258057,
-   "within10": 0.3888888888888889,
-   "within20": 1.0
   },
   {
    "material": "42CrMo4_Santus",
@@ -3771,21 +4292,21 @@
   },
   {
    "material": "42CrMo4_Santus",
-   "method": "PI",
-   "n": 18,
-   "mean": 0.1787399383678806,
-   "sd": 0.12391730972770311,
-   "within10": 0.5,
-   "within20": 0.5
-  },
-  {
-   "material": "42CrMo4_Santus",
    "method": "CAIM",
    "n": 18,
    "mean": 0.0038708890712018415,
    "sd": 0.06478596115594941,
    "within10": 0.8888888888888888,
    "within20": 1.0
+  },
+  {
+   "material": "42CrMo4_Santus",
+   "method": "PI",
+   "n": 18,
+   "mean": 0.17873993836788088,
+   "sd": 0.12391730972770303,
+   "within10": 0.5,
+   "within20": 0.5
   },
   {
    "material": "42CrMo4_Santus",
@@ -3800,8 +4321,8 @@
    "material": "42CrMo4_Santus",
    "method": "PDS_SWT",
    "n": 18,
-   "mean": 0.06610209402580446,
-   "sd": 0.04418811901920838,
+   "mean": 0.06610209402580419,
+   "sd": 0.044188119019208376,
    "within10": 0.7222222222222222,
    "within20": 1.0
   },
@@ -3809,8 +4330,17 @@
    "material": "42CrMo4_Santus",
    "method": "RFB",
    "n": 18,
-   "mean": -0.04552023206868676,
-   "sd": 0.10758674788373981,
+   "mean": -0.04552023206868691,
+   "sd": 0.10758674788373983,
+   "within10": 0.3888888888888889,
+   "within20": 1.0
+  },
+  {
+   "material": "42CrMo4_Santus",
+   "method": "PAPADOPOULOS",
+   "n": 18,
+   "mean": -0.06261893286146401,
+   "sd": 0.12394103223258057,
    "within10": 0.3888888888888889,
    "within20": 1.0
   },
@@ -3825,24 +4355,6 @@
   },
   {
    "material": "42CrMo4_Santus",
-   "method": "PAPADOPOULOS",
-   "n": 18,
-   "mean": -0.06261893286146401,
-   "sd": 0.12394103223258057,
-   "within10": 0.3888888888888889,
-   "within20": 1.0
-  },
-  {
-   "material": "42CrMo4_Santus",
-   "method": "SWTD",
-   "n": 18,
-   "mean": 0.31446335833576045,
-   "sd": 0.09991802701752432,
-   "within10": 0.0,
-   "within20": 0.05555555555555555
-  },
-  {
-   "material": "42CrMo4_Santus",
    "method": "EK",
    "n": 18,
    "mean": 0.11608799939037688,
@@ -3851,128 +4363,83 @@
    "within20": 0.5555555555555556
   },
   {
+   "material": "42CrMo4_Santus",
+   "method": "SWTD",
+   "n": 18,
+   "mean": 0.3144633583357605,
+   "sd": 0.09991802701752428,
+   "within10": 0.0,
+   "within20": 0.05555555555555555
+  },
+  {
    "material": "Al6082_T6_Susmel",
    "method": "LIUMAHADEVAN",
    "n": 27,
-   "mean": 0.03824546967437662,
-   "sd": 0.07482511038185424,
+   "mean": 0.038245469688227895,
+   "sd": 0.07482511061805126,
    "within10": 0.6666666666666666,
    "within20": 1.0
   },
   {
    "material": "Al6082_T6_Susmel",
-   "method": "FIN",
-   "n": 28,
-   "mean": 0.0681177108227962,
-   "sd": 0.09018353480895278,
-   "within10": 0.5,
-   "within20": 0.9642857142857143
-  },
-  {
-   "material": "Al6082_T6_Susmel",
    "method": "WANG2018",
    "n": 36,
-   "mean": 0.07629767299083626,
-   "sd": 0.061774385046203174,
+   "mean": 0.07629767299083753,
+   "sd": 0.06177438504620311,
    "within10": 0.6111111111111112,
    "within20": 0.9722222222222222
   },
   {
    "material": "Al6082_T6_Susmel",
-   "method": "MSWT",
-   "n": 28,
-   "mean": 0.05809975598157196,
-   "sd": 0.08134623088246344,
-   "within10": 0.5357142857142857,
-   "within20": 0.9642857142857143
-  },
-  {
-   "material": "Al6082_T6_Susmel",
    "method": "LIU2025",
    "n": 28,
-   "mean": 0.036315181958852784,
-   "sd": 0.08033478036629398,
+   "mean": 0.03631518194080645,
+   "sd": 0.08033478035240534,
    "within10": 0.75,
    "within20": 1.0
   },
   {
    "material": "Al6082_T6_Susmel",
-   "method": "MKBM",
+   "method": "MSWT",
    "n": 28,
-   "mean": 0.06902028473294658,
-   "sd": 0.1098974875644202,
-   "within10": 0.6785714285714286,
-   "within20": 0.7857142857142857
+   "mean": 0.058099755981570404,
+   "sd": 0.08134623088246372,
+   "within10": 0.5357142857142857,
+   "within20": 0.9642857142857143
   },
   {
    "material": "Al6082_T6_Susmel",
-   "method": "MWHS",
-   "n": 36,
-   "mean": 0.17870452530889366,
-   "sd": 0.07590338076945347,
-   "within10": 0.08333333333333333,
-   "within20": 0.5833333333333334
+   "method": "FIN",
+   "n": 28,
+   "mean": 0.06811771082279396,
+   "sd": 0.09018353480895402,
+   "within10": 0.5,
+   "within20": 0.9642857142857143
   },
   {
    "material": "Al6082_T6_Susmel",
    "method": "GSE",
    "n": 28,
-   "mean": 0.005679737970036845,
-   "sd": 0.07946237947142536,
+   "mean": 0.005679737970036105,
+   "sd": 0.07946237947142556,
    "within10": 0.7857142857142857,
    "within20": 1.0
   },
   {
    "material": "Al6082_T6_Susmel",
-   "method": "LI",
-   "n": 28,
-   "mean": 0.06548264378575375,
-   "sd": 0.08502132120423757,
-   "within10": 0.42857142857142855,
-   "within20": 0.9285714285714286
-  },
-  {
-   "material": "Al6082_T6_Susmel",
-   "method": "KUJAWSKI2021",
-   "n": 28,
-   "mean": -0.17377723862354708,
-   "sd": 0.12852457181487154,
-   "within10": 0.2857142857142857,
-   "within20": 0.7142857142857143
-  },
-  {
-   "material": "Al6082_T6_Susmel",
-   "method": "SWT",
-   "n": 28,
-   "mean": -0.17488990736451362,
-   "sd": 0.1286337780934392,
-   "within10": 0.2857142857142857,
-   "within20": 0.6785714285714286
-  },
-  {
-   "material": "Al6082_T6_Susmel",
-   "method": "FS",
-   "n": 28,
-   "mean": 0.03932924325980179,
-   "sd": 0.12386942679544036,
-   "within10": 0.4642857142857143,
-   "within20": 0.8928571428571429
-  },
-  {
-   "material": "Al6082_T6_Susmel",
-   "method": "ZHANGYAO",
-   "n": 28,
-   "mean": 0.03750718991499868,
-   "sd": 0.13223918043551744,
-   "within10": 0.39285714285714285,
-   "within20": 0.8928571428571429
+   "method": "MWHS",
+   "n": 36,
+   "mean": 0.17870452556643465,
+   "sd": 0.07590338068761696,
+   "within10": 0.08333333333333333,
+   "within20": 0.5833333333333334
   },
   {
    "material": "Al6082_T6_Susmel",
    "method": "DANGVAN",
    "n": 28,
-   "mean": -0.006092093269137557,
-   "sd": 0.1377553258005131,
+   "mean": -0.006092093269138649,
+   "sd": 0.13775532580051347,
    "within10": 0.5357142857142857,
    "within20": 0.9285714285714286
   },
@@ -3980,80 +4447,143 @@
    "material": "Al6082_T6_Susmel",
    "method": "MATAKE",
    "n": 28,
-   "mean": 0.029375544054599346,
-   "sd": 0.1081645365200758,
+   "mean": 0.029375544140727294,
+   "sd": 0.10816453658577102,
    "within10": 0.5357142857142857,
    "within20": 0.8928571428571429
   },
   {
    "material": "Al6082_T6_Susmel",
-   "method": "MGSE_ZHU",
+   "method": "KUJAWSKI2021",
    "n": 28,
-   "mean": 0.05377742057328646,
-   "sd": 0.13877912465192827,
+   "mean": -0.17377723862354807,
+   "sd": 0.12852457181487176,
    "within10": 0.2857142857142857,
+   "within20": 0.7142857142857143
+  },
+  {
+   "material": "Al6082_T6_Susmel",
+   "method": "SWT",
+   "n": 28,
+   "mean": -0.17488990736451468,
+   "sd": 0.1286337780934394,
+   "within10": 0.2857142857142857,
+   "within20": 0.6785714285714286
+  },
+  {
+   "material": "Al6082_T6_Susmel",
+   "method": "MKBM",
+   "n": 28,
+   "mean": 0.06902028475521116,
+   "sd": 0.10989748730237207,
+   "within10": 0.6785714285714286,
+   "within20": 0.7857142857142857
+  },
+  {
+   "material": "Al6082_T6_Susmel",
+   "method": "ZHANGYAO",
+   "n": 28,
+   "mean": 0.037507189955033715,
+   "sd": 0.13223918049821815,
+   "within10": 0.39285714285714285,
    "within20": 0.8928571428571429
   },
   {
    "material": "Al6082_T6_Susmel",
-   "method": "MWCM",
+   "method": "LI",
    "n": 28,
-   "mean": 0.03279704002211616,
-   "sd": 0.0999943808978401,
-   "within10": 0.6071428571428571,
+   "mean": 0.06548264380406012,
+   "sd": 0.08502132120850246,
+   "within10": 0.42857142857142855,
    "within20": 0.9285714285714286
   },
   {
    "material": "Al6082_T6_Susmel",
    "method": "NINIC",
    "n": 28,
-   "mean": 0.030726676386603945,
-   "sd": 0.0803913472769396,
+   "mean": 0.030726676386602484,
+   "sd": 0.08039134727693993,
    "within10": 0.8214285714285714,
    "within20": 1.0
   },
   {
    "material": "Al6082_T6_Susmel",
-   "method": "MGSE_YU",
+   "method": "MWCM",
    "n": 28,
-   "mean": 0.02946828530614587,
-   "sd": 0.10704069528142475,
+   "mean": 0.032797040114032006,
+   "sd": 0.09999438096387549,
    "within10": 0.6071428571428571,
    "within20": 0.9285714285714286
   },
   {
    "material": "Al6082_T6_Susmel",
+   "method": "FS",
+   "n": 28,
+   "mean": 0.039329243198437024,
+   "sd": 0.12386942676500687,
+   "within10": 0.4642857142857143,
+   "within20": 0.8928571428571429
+  },
+  {
+   "material": "Al6082_T6_Susmel",
+   "method": "MGSE_ZHU",
+   "n": 28,
+   "mean": 0.053777420365144955,
+   "sd": 0.1387791247262046,
+   "within10": 0.2857142857142857,
+   "within20": 0.8928571428571429
+  },
+  {
+   "material": "Al6082_T6_Susmel",
    "method": "VSE",
    "n": 28,
-   "mean": -0.12129208633082125,
-   "sd": 0.11525060716001354,
+   "mean": -0.12129208633082274,
+   "sd": 0.11525060716001367,
    "within10": 0.42857142857142855,
    "within20": 0.8571428571428571
   },
   {
    "material": "Al6082_T6_Susmel",
+   "method": "MGSE_YU",
+   "n": 28,
+   "mean": 0.029468284755042512,
+   "sd": 0.10704069520562011,
+   "within10": 0.6071428571428571,
+   "within20": 0.9285714285714286
+  },
+  {
+   "material": "Al6082_T6_Susmel",
    "method": "MCD",
    "n": 28,
-   "mean": 0.035512906692174946,
-   "sd": 0.12074267981469705,
+   "mean": 0.035512906756280056,
+   "sd": 0.12074267985983338,
    "within10": 0.5,
    "within20": 0.8928571428571429
   },
   {
    "material": "Al6082_T6_Susmel",
-   "method": "PBP",
+   "method": "GAM",
    "n": 28,
-   "mean": 0.05103157703242884,
-   "sd": 0.07568519287165569,
+   "mean": 0.051012785854101426,
+   "sd": 0.07568587013311492,
    "within10": 0.75,
    "within20": 0.9642857142857143
   },
   {
    "material": "Al6082_T6_Susmel",
-   "method": "GAM",
+   "method": "PBP",
    "n": 28,
-   "mean": 0.051012785854102634,
-   "sd": 0.07568587013311459,
+   "mean": 0.05103157703242816,
+   "sd": 0.075685192871656,
+   "within10": 0.75,
+   "within20": 0.9642857142857143
+  },
+  {
+   "material": "Al6082_T6_Susmel",
+   "method": "MMP",
+   "n": 28,
+   "mean": 0.05057278519156373,
+   "sd": 0.07600077754038519,
    "within10": 0.75,
    "within20": 0.9642857142857143
   },
@@ -4061,44 +4591,35 @@
    "material": "Al6082_T6_Susmel",
    "method": "MMMH",
    "n": 28,
-   "mean": -0.04707754494078729,
-   "sd": 0.15233985143116732,
+   "mean": -0.04707754494078883,
+   "sd": 0.1523398514311677,
    "within10": 0.5714285714285714,
    "within20": 0.8571428571428571
-  },
-  {
-   "material": "Al6082_T6_Susmel",
-   "method": "MMP",
-   "n": 28,
-   "mean": 0.05057278519156495,
-   "sd": 0.07600077754038487,
-   "within10": 0.75,
-   "within20": 0.9642857142857143
   },
   {
    "material": "Al6082_T6_Susmel",
    "method": "VHN",
    "n": 28,
-   "mean": 0.014842163159662794,
-   "sd": 0.09270274380850005,
+   "mean": 0.014842163159662154,
+   "sd": 0.09270274380850041,
    "within10": 0.8214285714285714,
    "within20": 0.9642857142857143
   },
   {
    "material": "Al6082_T6_Susmel",
-   "method": "SINES",
+   "method": "CROSSLAND",
    "n": 28,
-   "mean": -0.0481620731539764,
-   "sd": 0.1528734269160158,
+   "mean": -0.04623476222362555,
+   "sd": 0.1518641633514409,
    "within10": 0.5714285714285714,
    "within20": 0.8571428571428571
   },
   {
    "material": "Al6082_T6_Susmel",
-   "method": "CROSSLAND",
+   "method": "SINES",
    "n": 28,
-   "mean": -0.04623476222362476,
-   "sd": 0.1518641633514405,
+   "mean": -0.048162073153977414,
+   "sd": 0.15287342691601624,
    "within10": 0.5714285714285714,
    "within20": 0.8571428571428571
   },
@@ -4106,8 +4627,8 @@
    "material": "Al6082_T6_Susmel",
    "method": "COIN",
    "n": 28,
-   "mean": 0.05099865073348717,
-   "sd": 0.07568530203572758,
+   "mean": 0.05099865073348559,
+   "sd": 0.07568530203572787,
    "within10": 0.75,
    "within20": 0.9642857142857143
   },
@@ -4115,26 +4636,26 @@
    "material": "Al6082_T6_Susmel",
    "method": "OTT",
    "n": 28,
-   "mean": -0.047248017807306364,
-   "sd": 0.1523341658693822,
+   "mean": -0.04724801780731012,
+   "sd": 0.15233416586938334,
    "within10": 0.5714285714285714,
    "within20": 0.8571428571428571
   },
   {
    "material": "Al6082_T6_Susmel",
-   "method": "PI",
+   "method": "CAIM",
    "n": 28,
-   "mean": 0.02311519601341555,
-   "sd": 0.08259952364654134,
+   "mean": 0.025790185850384072,
+   "sd": 0.0825380667151119,
    "within10": 0.7857142857142857,
    "within20": 0.9642857142857143
   },
   {
    "material": "Al6082_T6_Susmel",
-   "method": "CAIM",
+   "method": "PI",
    "n": 28,
-   "mean": 0.025790185850384954,
-   "sd": 0.0825380667151116,
+   "mean": 0.0231151960134142,
+   "sd": 0.08259952364654163,
    "within10": 0.7857142857142857,
    "within20": 0.9642857142857143
   },
@@ -4142,8 +4663,8 @@
    "material": "Al6082_T6_Susmel",
    "method": "BP",
    "n": 28,
-   "mean": 0.02366723691571335,
-   "sd": 0.0828792474075066,
+   "mean": 0.023667236915712538,
+   "sd": 0.08287924740750702,
    "within10": 0.7857142857142857,
    "within20": 0.9642857142857143
   },
@@ -4151,8 +4672,8 @@
    "material": "Al6082_T6_Susmel",
    "method": "PDS_SWT",
    "n": 28,
-   "mean": -0.14238632662882225,
-   "sd": 0.1101396100764956,
+   "mean": -0.14238632662882303,
+   "sd": 0.11013961007649575,
    "within10": 0.42857142857142855,
    "within20": 0.75
   },
@@ -4160,19 +4681,19 @@
    "material": "Al6082_T6_Susmel",
    "method": "RFB",
    "n": 28,
-   "mean": 0.0222287060914662,
-   "sd": 0.08293902369429455,
+   "mean": 0.02222870609146496,
+   "sd": 0.08293902369429497,
    "within10": 0.7857142857142857,
    "within20": 0.9642857142857143
   },
   {
    "material": "Al6082_T6_Susmel",
-   "method": "PDS_FS",
+   "method": "PAPADOPOULOS",
    "n": 28,
-   "mean": 0.09530454184846278,
-   "sd": 0.07789630780196534,
-   "within10": 0.39285714285714285,
-   "within20": 0.8928571428571429
+   "mean": 0.03784699821397113,
+   "sd": 0.09162462427493519,
+   "within10": 0.6428571428571429,
+   "within20": 0.9642857142857143
   },
   {
    "material": "Al6082_T6_Susmel",
@@ -4185,66 +4706,282 @@
   },
   {
    "material": "Al6082_T6_Susmel",
-   "method": "PAPADOPOULOS",
+   "method": "PDS_FS",
    "n": 28,
-   "mean": 0.03784699821397266,
-   "sd": 0.09162462427493483,
-   "within10": 0.6428571428571429,
-   "within20": 0.9642857142857143
-  },
-  {
-   "material": "Al6082_T6_Susmel",
-   "method": "SWTD",
-   "n": 28,
-   "mean": -0.08380181582550521,
-   "sd": 0.14033963659558643,
-   "within10": 0.6785714285714286,
-   "within20": 0.8571428571428571
+   "mean": 0.09530454184846368,
+   "sd": 0.07789630780196484,
+   "within10": 0.39285714285714285,
+   "within20": 0.8928571428571429
   },
   {
    "material": "Al6082_T6_Susmel",
    "method": "EK",
    "n": 28,
-   "mean": -0.09403547650160035,
-   "sd": 0.1331880872047705,
+   "mean": -0.09403547650160167,
+   "sd": 0.13318808720477077,
    "within10": 0.6428571428571429,
    "within20": 0.8571428571428571
+  },
+  {
+   "material": "Al6082_T6_Susmel",
+   "method": "SWTD",
+   "n": 28,
+   "mean": -0.0838018158255063,
+   "sd": 0.14033963659558663,
+   "within10": 0.6785714285714286,
+   "within20": 0.8571428571428571
+  },
+  {
+   "material": "S355_Dantas",
+   "method": "LIU2025",
+   "n": 21,
+   "mean": 0.027138202578469852,
+   "sd": 0.08110684063448353,
+   "within10": 0.7619047619047619,
+   "within20": 1.0
+  },
+  {
+   "material": "S355_Dantas",
+   "method": "MSWT",
+   "n": 21,
+   "mean": -0.038455339543351265,
+   "sd": 0.1955657053756467,
+   "within10": 0.2857142857142857,
+   "within20": 0.5714285714285714
+  },
+  {
+   "material": "S355_Dantas",
+   "method": "FIN",
+   "n": 21,
+   "mean": -0.038455339543349995,
+   "sd": 0.19556570537564663,
+   "within10": 0.2857142857142857,
+   "within20": 0.5714285714285714
+  },
+  {
+   "material": "S355_Dantas",
+   "method": "GSE",
+   "n": 21,
+   "mean": 0.11020210743458109,
+   "sd": 0.06346314962457908,
+   "within10": 0.47619047619047616,
+   "within20": 0.9047619047619048
+  },
+  {
+   "material": "S355_Dantas",
+   "method": "KUJAWSKI2021",
+   "n": 21,
+   "mean": 0.08277859779816256,
+   "sd": 0.07070578117084196,
+   "within10": 0.5238095238095238,
+   "within20": 0.9523809523809523
+  },
+  {
+   "material": "S355_Dantas",
+   "method": "SWT",
+   "n": 21,
+   "mean": 0.08277859779816256,
+   "sd": 0.07070578117084196,
+   "within10": 0.5238095238095238,
+   "within20": 0.9523809523809523
+  },
+  {
+   "material": "S355_Dantas",
+   "method": "MKBM",
+   "n": 21,
+   "mean": -0.07228683446695368,
+   "sd": 0.11782520247269515,
+   "within10": 0.38095238095238093,
+   "within20": 0.9523809523809523
+  },
+  {
+   "material": "S355_Dantas",
+   "method": "LI",
+   "n": 21,
+   "mean": 0.17920103458462033,
+   "sd": 0.08674489346347546,
+   "within10": 0.19047619047619047,
+   "within20": 0.6190476190476191
+  },
+  {
+   "material": "S355_Dantas",
+   "method": "FS",
+   "n": 21,
+   "mean": -0.03845533954335446,
+   "sd": 0.1955657053756467,
+   "within10": 0.2857142857142857,
+   "within20": 0.5714285714285714
+  },
+  {
+   "material": "S355_Dantas",
+   "method": "LIU2021",
+   "n": 21,
+   "mean": -0.0066376598919995556,
+   "sd": 0.13076495354160983,
+   "within10": 0.3333333333333333,
+   "within20": 0.9047619047619048
+  },
+  {
+   "material": "S355_Dantas",
+   "method": "MGSE_ZHU",
+   "n": 21,
+   "mean": 0.1792010345846203,
+   "sd": 0.08674489346347547,
+   "within10": 0.19047619047619047,
+   "within20": 0.6190476190476191
+  },
+  {
+   "material": "S355_Dantas",
+   "method": "VSE",
+   "n": 21,
+   "mean": -0.13487777632980882,
+   "sd": 0.12277431093122176,
+   "within10": 0.38095238095238093,
+   "within20": 0.7142857142857143
+  },
+  {
+   "material": "S355_Dantas",
+   "method": "MGSE_YU",
+   "n": 21,
+   "mean": 0.14064645918573457,
+   "sd": 0.06866185311495292,
+   "within10": 0.2857142857142857,
+   "within20": 0.7142857142857143
+  },
+  {
+   "material": "S355_Dantas",
+   "method": "GSA",
+   "n": 21,
+   "mean": 0.14614842604065711,
+   "sd": 0.07060663975852037,
+   "within10": 0.2857142857142857,
+   "within20": 0.7142857142857143
+  },
+  {
+   "material": "S355_Dantas",
+   "method": "MATSUBARA",
+   "n": 21,
+   "mean": 0.034015149633786136,
+   "sd": 0.05577712667354696,
+   "within10": 0.8571428571428571,
+   "within20": 1.0
+  },
+  {
+   "material": "S355_Dantas",
+   "method": "PDS_SWT",
+   "n": 21,
+   "mean": 0.07104262974463335,
+   "sd": 0.07463193783305065,
+   "within10": 0.5238095238095238,
+   "within20": 0.9523809523809523
+  },
+  {
+   "material": "S355_Dantas",
+   "method": "PDS_FS",
+   "n": 21,
+   "mean": -0.03845533954335462,
+   "sd": 0.19556570537564674,
+   "within10": 0.2857142857142857,
+   "within20": 0.5714285714285714
+  },
+  {
+   "material": "S355_Dantas",
+   "method": "EK",
+   "n": 21,
+   "mean": 0.01436973744453556,
+   "sd": 0.05902842113470428,
+   "within10": 0.9047619047619048,
+   "within20": 1.0
+  },
+  {
+   "material": "S355_Dantas",
+   "method": "SWTD",
+   "n": 21,
+   "mean": 0.12466334672749169,
+   "sd": 0.06501564051342745,
+   "within10": 0.2857142857142857,
+   "within20": 0.7619047619047619
   },
   {
    "material": "42CrMo4_Reis",
    "method": "LIUMAHADEVAN",
    "n": 14,
-   "mean": 0.12217556094788376,
-   "sd": 0.024602888265547084,
+   "mean": 0.12217556025742136,
+   "sd": 0.024602888251050645,
    "within10": 0.21428571428571427,
    "within20": 1.0
   },
   {
    "material": "42CrMo4_Reis",
-   "method": "FIN",
-   "n": 14,
-   "mean": 0.20939683396288622,
-   "sd": 0.05313331413528265,
-   "within10": 0.0,
-   "within20": 0.35714285714285715
-  },
-  {
-   "material": "42CrMo4_Reis",
    "method": "WANG2018",
    "n": 20,
-   "mean": -0.13942168451753464,
-   "sd": 0.11721647863287865,
+   "mean": -0.1394216845175341,
+   "sd": 0.11721647863287869,
    "within10": 0.7,
    "within20": 0.7
   },
   {
    "material": "42CrMo4_Reis",
+   "method": "LIU2025",
+   "n": 19,
+   "mean": 0.27549500157029305,
+   "sd": 0.05516924220398112,
+   "within10": 0.0,
+   "within20": 0.0
+  },
+  {
+   "material": "42CrMo4_Reis",
    "method": "MSWT",
    "n": 14,
-   "mean": 0.1650727419392926,
-   "sd": 0.04233932425194469,
+   "mean": 0.1650727419392925,
+   "sd": 0.042339324251944636,
    "within10": 0.0,
    "within20": 0.7142857142857143
+  },
+  {
+   "material": "42CrMo4_Reis",
+   "method": "FIN",
+   "n": 14,
+   "mean": 0.2093968339628849,
+   "sd": 0.053133314135282564,
+   "within10": 0.0,
+   "within20": 0.35714285714285715
+  },
+  {
+   "material": "42CrMo4_Reis",
+   "method": "GSE",
+   "n": 19,
+   "mean": 0.22461133086703763,
+   "sd": 0.05226714001883314,
+   "within10": 0.0,
+   "within20": 0.2631578947368421
+  },
+  {
+   "material": "42CrMo4_Reis",
+   "method": "WANG2022",
+   "n": 20,
+   "mean": 0.2094647924256751,
+   "sd": 0.19952452953445535,
+   "within10": 0.3,
+   "within20": 0.7
+  },
+  {
+   "material": "42CrMo4_Reis",
+   "method": "MWHS",
+   "n": 20,
+   "mean": -0.0049703216739251125,
+   "sd": 0.1340295970173178,
+   "within10": 0.45,
+   "within20": 0.95
+  },
+  {
+   "material": "42CrMo4_Reis",
+   "method": "DANGVAN",
+   "n": 19,
+   "mean": 0.0722486014115943,
+   "sd": 0.10281994277638207,
+   "within10": 0.47368421052631576,
+   "within20": 0.8421052631578947
   },
   {
    "material": "42CrMo4_Reis",
@@ -4257,111 +4994,12 @@
   },
   {
    "material": "42CrMo4_Reis",
-   "method": "LIU2025",
-   "n": 19,
-   "mean": 0.2754950014494618,
-   "sd": 0.055169242680034675,
-   "within10": 0.0,
-   "within20": 0.0
-  },
-  {
-   "material": "42CrMo4_Reis",
-   "method": "WANG2022",
-   "n": 20,
-   "mean": 0.209464792927971,
-   "sd": 0.19952452912855412,
-   "within10": 0.3,
-   "within20": 0.7
-  },
-  {
-   "material": "42CrMo4_Reis",
-   "method": "MKBM",
-   "n": 19,
-   "mean": 0.26647777571614945,
-   "sd": 0.13566754970961037,
-   "within10": 0.05263157894736842,
-   "within20": 0.3157894736842105
-  },
-  {
-   "material": "42CrMo4_Reis",
-   "method": "MWHS",
-   "n": 20,
-   "mean": -0.0049703216739241315,
-   "sd": 0.13402959701731776,
-   "within10": 0.45,
-   "within20": 0.95
-  },
-  {
-   "material": "42CrMo4_Reis",
-   "method": "GSE",
-   "n": 19,
-   "mean": 0.22461133086703775,
-   "sd": 0.052267140018833154,
-   "within10": 0.0,
-   "within20": 0.2631578947368421
-  },
-  {
-   "material": "42CrMo4_Reis",
-   "method": "LI",
-   "n": 14,
-   "mean": 0.3378793799865129,
-   "sd": 0.2792607303546371,
-   "within10": 0.2857142857142857,
-   "within20": 0.5714285714285714
-  },
-  {
-   "material": "42CrMo4_Reis",
    "method": "CARSPA",
    "n": 19,
-   "mean": 0.09103826412937836,
-   "sd": 0.13030348123376911,
+   "mean": 0.09103826412937481,
+   "sd": 0.13030348123376959,
    "within10": 0.15789473684210525,
    "within20": 0.7894736842105263
-  },
-  {
-   "material": "42CrMo4_Reis",
-   "method": "KUJAWSKI2021",
-   "n": 19,
-   "mean": 0.021449905926617375,
-   "sd": 0.12781642799717072,
-   "within10": 0.47368421052631576,
-   "within20": 0.9473684210526315
-  },
-  {
-   "material": "42CrMo4_Reis",
-   "method": "SWT",
-   "n": 19,
-   "mean": 0.021449905926617375,
-   "sd": 0.12781642799717072,
-   "within10": 0.47368421052631576,
-   "within20": 0.9473684210526315
-  },
-  {
-   "material": "42CrMo4_Reis",
-   "method": "FS",
-   "n": 14,
-   "mean": 0.23214539336583687,
-   "sd": 0.047985397375786595,
-   "within10": 0.0,
-   "within20": 0.14285714285714285
-  },
-  {
-   "material": "42CrMo4_Reis",
-   "method": "ZHANGYAO",
-   "n": 19,
-   "mean": 0.18958658802628495,
-   "sd": 0.14922594565638972,
-   "within10": 0.2631578947368421,
-   "within20": 0.5789473684210527
-  },
-  {
-   "material": "42CrMo4_Reis",
-   "method": "DANGVAN",
-   "n": 19,
-   "mean": 0.07224860141159421,
-   "sd": 0.10281994277638203,
-   "within10": 0.47368421052631576,
-   "within20": 0.8421052631578947
   },
   {
    "material": "42CrMo4_Reis",
@@ -4374,12 +5012,57 @@
   },
   {
    "material": "42CrMo4_Reis",
-   "method": "MGSE_ZHU",
+   "method": "KUJAWSKI2021",
+   "n": 19,
+   "mean": 0.021449905926617708,
+   "sd": 0.12781642799717075,
+   "within10": 0.47368421052631576,
+   "within20": 0.9473684210526315
+  },
+  {
+   "material": "42CrMo4_Reis",
+   "method": "SWT",
+   "n": 19,
+   "mean": 0.021449905926617708,
+   "sd": 0.12781642799717075,
+   "within10": 0.47368421052631576,
+   "within20": 0.9473684210526315
+  },
+  {
+   "material": "42CrMo4_Reis",
+   "method": "MKBM",
+   "n": 19,
+   "mean": 0.2664777750274834,
+   "sd": 0.13566755050270213,
+   "within10": 0.05263157894736842,
+   "within20": 0.3157894736842105
+  },
+  {
+   "material": "42CrMo4_Reis",
+   "method": "ZHANGYAO",
+   "n": 19,
+   "mean": 0.18958658817620597,
+   "sd": 0.14922594532415132,
+   "within10": 0.2631578947368421,
+   "within20": 0.5789473684210527
+  },
+  {
+   "material": "42CrMo4_Reis",
+   "method": "LI",
    "n": 14,
-   "mean": 0.19800636239007355,
-   "sd": 0.0429721900720964,
-   "within10": 0.0,
-   "within20": 0.2857142857142857
+   "mean": 0.33787937823829184,
+   "sd": 0.2792607303282648,
+   "within10": 0.2857142857142857,
+   "within20": 0.5714285714285714
+  },
+  {
+   "material": "42CrMo4_Reis",
+   "method": "NINIC",
+   "n": 19,
+   "mean": 0.1017187621099391,
+   "sd": 0.08912349047649917,
+   "within10": 0.3157894736842105,
+   "within20": 0.7894736842105263
   },
   {
    "material": "42CrMo4_Reis",
@@ -4392,30 +5075,57 @@
   },
   {
    "material": "42CrMo4_Reis",
-   "method": "NINIC",
-   "n": 19,
-   "mean": 0.10171876210993908,
-   "sd": 0.08912349047649916,
-   "within10": 0.3157894736842105,
-   "within20": 0.7894736842105263
+   "method": "FS",
+   "n": 14,
+   "mean": 0.23214539336583676,
+   "sd": 0.04798539737578654,
+   "within10": 0.0,
+   "within20": 0.14285714285714285
   },
   {
    "material": "42CrMo4_Reis",
-   "method": "MGSE_YU",
+   "method": "LIU2021",
    "n": 19,
-   "mean": 0.23627759087973285,
-   "sd": 0.0815237561347577,
-   "within10": 0.05263157894736842,
-   "within20": 0.2631578947368421
+   "mean": 0.282325327069698,
+   "sd": 0.057197324548114624,
+   "within10": 0.0,
+   "within20": 0.0
+  },
+  {
+   "material": "42CrMo4_Reis",
+   "method": "MGSE_ZHU",
+   "n": 14,
+   "mean": 0.19800636233472987,
+   "sd": 0.04297219072445639,
+   "within10": 0.0,
+   "within20": 0.2857142857142857
   },
   {
    "material": "42CrMo4_Reis",
    "method": "VSE",
    "n": 19,
-   "mean": 0.07828902737979761,
+   "mean": 0.07828902737979834,
    "sd": 0.12887142528748644,
    "within10": 0.21052631578947367,
    "within20": 0.8947368421052632
+  },
+  {
+   "material": "42CrMo4_Reis",
+   "method": "MGSE_YU",
+   "n": 19,
+   "mean": 0.23627759070516138,
+   "sd": 0.08152375622882697,
+   "within10": 0.05263157894736842,
+   "within20": 0.2631578947368421
+  },
+  {
+   "material": "42CrMo4_Reis",
+   "method": "MCD",
+   "n": 19,
+   "mean": 0.2508713496954029,
+   "sd": 0.05380955698179374,
+   "within10": 0.0,
+   "within20": 0.15789473684210525
   },
   {
    "material": "42CrMo4_Reis",
@@ -4428,15 +5138,6 @@
   },
   {
    "material": "42CrMo4_Reis",
-   "method": "MCD",
-   "n": 19,
-   "mean": 0.25087134969540315,
-   "sd": 0.05380955698179364,
-   "within10": 0.0,
-   "within20": 0.15789473684210525
-  },
-  {
-   "material": "42CrMo4_Reis",
    "method": "GSA",
    "n": 19,
    "mean": 0.2803765875036045,
@@ -4446,12 +5147,21 @@
   },
   {
    "material": "42CrMo4_Reis",
-   "method": "LIU2021",
+   "method": "KHALIJ",
    "n": 19,
-   "mean": 0.28232532737105487,
-   "sd": 0.057197324127565494,
-   "within10": 0.0,
-   "within20": 0.0
+   "mean": 0.1303232041934245,
+   "sd": 0.08997866643848046,
+   "within10": 0.2631578947368421,
+   "within20": 0.6842105263157895
+  },
+  {
+   "material": "42CrMo4_Reis",
+   "method": "GAM",
+   "n": 19,
+   "mean": 0.07613673499276565,
+   "sd": 0.09827631960968575,
+   "within10": 0.42105263157894735,
+   "within20": 0.8947368421052632
   },
   {
    "material": "42CrMo4_Reis",
@@ -4464,30 +5174,21 @@
   },
   {
    "material": "42CrMo4_Reis",
-   "method": "GAM",
+   "method": "MMP",
    "n": 19,
-   "mean": 0.07613673499276552,
-   "sd": 0.0982763196096858,
-   "within10": 0.42105263157894735,
+   "mean": 0.07427466329129388,
+   "sd": 0.0960500763492056,
+   "within10": 0.47368421052631576,
    "within20": 0.8947368421052632
   },
   {
    "material": "42CrMo4_Reis",
    "method": "MMMH",
    "n": 19,
-   "mean": 0.011089396407305743,
-   "sd": 0.08139730494394812,
+   "mean": 0.011089396407305567,
+   "sd": 0.08139730494394813,
    "within10": 0.7894736842105263,
    "within20": 1.0
-  },
-  {
-   "material": "42CrMo4_Reis",
-   "method": "MMP",
-   "n": 19,
-   "mean": 0.07427466329129408,
-   "sd": 0.09605007634920561,
-   "within10": 0.47368421052631576,
-   "within20": 0.8947368421052632
   },
   {
    "material": "42CrMo4_Reis",
@@ -4500,12 +5201,12 @@
   },
   {
    "material": "42CrMo4_Reis",
-   "method": "KHALIJ",
+   "method": "CROSSLAND",
    "n": 19,
-   "mean": 0.13032320419342452,
-   "sd": 0.08997866643848045,
-   "within10": 0.2631578947368421,
-   "within20": 0.6842105263157895
+   "mean": 0.034248642834715466,
+   "sd": 0.10603396102957828,
+   "within10": 0.5263157894736842,
+   "within20": 0.9473684210526315
   },
   {
    "material": "42CrMo4_Reis",
@@ -4518,19 +5219,10 @@
   },
   {
    "material": "42CrMo4_Reis",
-   "method": "CROSSLAND",
-   "n": 19,
-   "mean": 0.03424864283471528,
-   "sd": 0.1060339610295783,
-   "within10": 0.5263157894736842,
-   "within20": 0.9473684210526315
-  },
-  {
-   "material": "42CrMo4_Reis",
    "method": "COIN",
    "n": 19,
-   "mean": 0.07427466329129405,
-   "sd": 0.09605007634920562,
+   "mean": 0.07427466329129388,
+   "sd": 0.0960500763492056,
    "within10": 0.47368421052631576,
    "within20": 0.8947368421052632
   },
@@ -4538,8 +5230,8 @@
    "material": "42CrMo4_Reis",
    "method": "OTT",
    "n": 19,
-   "mean": 0.16094547585544297,
-   "sd": 0.1468631868887746,
+   "mean": 0.16094547585544447,
+   "sd": 0.14686318688877456,
    "within10": 0.3157894736842105,
    "within20": 0.3157894736842105
   },
@@ -4556,10 +5248,19 @@
    "material": "42CrMo4_Reis",
    "method": "SIH",
    "n": 19,
-   "mean": 0.07155835856349797,
+   "mean": 0.0715583585634981,
    "sd": 0.09347832941081366,
    "within10": 0.47368421052631576,
    "within20": 0.8947368421052632
+  },
+  {
+   "material": "42CrMo4_Reis",
+   "method": "CAIM",
+   "n": 19,
+   "mean": 0.08858826076889238,
+   "sd": 0.09993798858469916,
+   "within10": 0.2631578947368421,
+   "within20": 0.8421052631578947
   },
   {
    "material": "42CrMo4_Reis",
@@ -4572,19 +5273,10 @@
   },
   {
    "material": "42CrMo4_Reis",
-   "method": "CAIM",
-   "n": 19,
-   "mean": 0.08858826076889256,
-   "sd": 0.09993798858469916,
-   "within10": 0.2631578947368421,
-   "within20": 0.8421052631578947
-  },
-  {
-   "material": "42CrMo4_Reis",
    "method": "BP",
    "n": 19,
-   "mean": 0.07155900608093853,
-   "sd": 0.09347893095009847,
+   "mean": 0.07155900608093833,
+   "sd": 0.0934789309500985,
    "within10": 0.47368421052631576,
    "within20": 0.8947368421052632
   },
@@ -4592,8 +5284,8 @@
    "material": "42CrMo4_Reis",
    "method": "PDS_SWT",
    "n": 19,
-   "mean": 0.08469514769750731,
-   "sd": 0.0783295917059448,
+   "mean": 0.0846951476975074,
+   "sd": 0.07832959170594479,
    "within10": 0.47368421052631576,
    "within20": 0.9473684210526315
   },
@@ -4601,10 +5293,19 @@
    "material": "42CrMo4_Reis",
    "method": "RFB",
    "n": 19,
-   "mean": 0.0761740517873055,
-   "sd": 0.09796690856191662,
+   "mean": 0.0761740517873053,
+   "sd": 0.09796690856191664,
    "within10": 0.47368421052631576,
    "within20": 0.8947368421052632
+  },
+  {
+   "material": "42CrMo4_Reis",
+   "method": "PAPADOPOULOS",
+   "n": 19,
+   "mean": 0.10212049160446872,
+   "sd": 0.10644780889870382,
+   "within10": 0.2631578947368421,
+   "within20": 0.7894736842105263
   },
   {
    "material": "42CrMo4_Reis",
@@ -4617,12 +5318,12 @@
   },
   {
    "material": "42CrMo4_Reis",
-   "method": "PAPADOPOULOS",
+   "method": "EK",
    "n": 19,
-   "mean": 0.10212049160446852,
-   "sd": 0.1064478088987039,
-   "within10": 0.2631578947368421,
-   "within20": 0.7894736842105263
+   "mean": 0.11875779827992243,
+   "sd": 0.11847867777718242,
+   "within10": 0.3684210526315789,
+   "within20": 0.5263157894736842
   },
   {
    "material": "42CrMo4_Reis",
@@ -4632,15 +5333,6 @@
    "sd": 0.12321501771699418,
    "within10": 0.3684210526315789,
    "within20": 0.47368421052631576
-  },
-  {
-   "material": "42CrMo4_Reis",
-   "method": "EK",
-   "n": 19,
-   "mean": 0.11875779827992243,
-   "sd": 0.11847867777718242,
-   "within10": 0.3684210526315789,
-   "within20": 0.5263157894736842
   },
   {
    "material": "Cr5_WorkRoll_Kim",
@@ -4655,70 +5347,70 @@
    "material": "Cr5_WorkRoll_Kim",
    "method": "WANG2018",
    "n": 19,
-   "mean": -0.5882814072479146,
-   "sd": 0.22992575576992802,
+   "mean": -0.588281407247916,
+   "sd": 0.22992575576992888,
    "within10": 0.0,
    "within20": 0.10526315789473684
   },
   {
    "material": "Cr5_WorkRoll_Kim",
-   "method": "MSWT",
-   "n": 13,
-   "mean": 0.03718725394100106,
-   "sd": 0.10714241149037652,
-   "within10": 0.6923076923076923,
-   "within20": 0.9230769230769231
-  },
-  {
-   "material": "Cr5_WorkRoll_Kim",
    "method": "LIU2025",
    "n": 19,
-   "mean": 0.2927950254055488,
-   "sd": 0.3758972792627837,
+   "mean": 0.2927950260175822,
+   "sd": 0.3758972793200012,
    "within10": 0.05263157894736842,
    "within20": 0.3684210526315789
   },
   {
    "material": "Cr5_WorkRoll_Kim",
-   "method": "MKBM",
-   "n": 19,
-   "mean": 0.22485746697690678,
-   "sd": 0.33114632773608016,
-   "within10": 0.05263157894736842,
-   "within20": 0.2631578947368421
-  },
-  {
-   "material": "Cr5_WorkRoll_Kim",
-   "method": "MWHS",
-   "n": 19,
-   "mean": -0.548257902425387,
-   "sd": 0.16094369939459885,
-   "within10": 0.0,
-   "within20": 0.05263157894736842
+   "method": "MSWT",
+   "n": 13,
+   "mean": 0.03718725394100116,
+   "sd": 0.10714241149037643,
+   "within10": 0.6923076923076923,
+   "within20": 0.9230769230769231
   },
   {
    "material": "Cr5_WorkRoll_Kim",
    "method": "GSE",
    "n": 19,
-   "mean": 0.30349614991599216,
-   "sd": 0.30135440704151983,
+   "mean": 0.3034961499159921,
+   "sd": 0.3013544070415197,
    "within10": 0.2631578947368421,
    "within20": 0.42105263157894735
   },
   {
    "material": "Cr5_WorkRoll_Kim",
-   "method": "LI",
-   "n": 13,
-   "mean": 0.070771524512228,
-   "sd": 0.12627322906286237,
-   "within10": 0.6923076923076923,
-   "within20": 0.6923076923076923
+   "method": "MWHS",
+   "n": 19,
+   "mean": -0.5482579026753708,
+   "sd": 0.16094369974800177,
+   "within10": 0.0,
+   "within20": 0.05263157894736842
+  },
+  {
+   "material": "Cr5_WorkRoll_Kim",
+   "method": "DANGVAN",
+   "n": 19,
+   "mean": 0.04258443052727668,
+   "sd": 0.07744859566944146,
+   "within10": 0.7894736842105263,
+   "within20": 0.9473684210526315
+  },
+  {
+   "material": "Cr5_WorkRoll_Kim",
+   "method": "MATAKE",
+   "n": 19,
+   "mean": 0.0425844276846069,
+   "sd": 0.07744859450506886,
+   "within10": 0.7894736842105263,
+   "within20": 0.9473684210526315
   },
   {
    "material": "Cr5_WorkRoll_Kim",
    "method": "KUJAWSKI2021",
    "n": 19,
-   "mean": 0.15845101330611636,
+   "mean": 0.1584510133061161,
    "sd": 0.16836884519361492,
    "within10": 0.47368421052631576,
    "within20": 0.47368421052631576
@@ -4727,82 +5419,100 @@
    "material": "Cr5_WorkRoll_Kim",
    "method": "SWT",
    "n": 19,
-   "mean": 0.13443463130782934,
-   "sd": 0.17277333185041402,
+   "mean": 0.13443463130782907,
+   "sd": 0.17277333185041396,
    "within10": 0.47368421052631576,
    "within20": 0.631578947368421
   },
   {
    "material": "Cr5_WorkRoll_Kim",
+   "method": "MKBM",
+   "n": 19,
+   "mean": 0.22485746963548206,
+   "sd": 0.33114632747725353,
+   "within10": 0.05263157894736842,
+   "within20": 0.2631578947368421
+  },
+  {
+   "material": "Cr5_WorkRoll_Kim",
    "method": "ZHANGYAO",
    "n": 19,
-   "mean": 0.062020552709386036,
-   "sd": 0.19019198041910643,
+   "mean": 0.06202055362844932,
+   "sd": 0.1901919797943036,
    "within10": 0.3157894736842105,
    "within20": 0.6842105263157895
   },
   {
    "material": "Cr5_WorkRoll_Kim",
-   "method": "DANGVAN",
-   "n": 19,
-   "mean": 0.042584430527276826,
-   "sd": 0.07744859566944153,
-   "within10": 0.7894736842105263,
-   "within20": 0.9473684210526315
-  },
-  {
-   "material": "Cr5_WorkRoll_Kim",
-   "method": "MATAKE",
-   "n": 19,
-   "mean": 0.04258442768461097,
-   "sd": 0.07744859450506941,
-   "within10": 0.7894736842105263,
-   "within20": 0.9473684210526315
-  },
-  {
-   "material": "Cr5_WorkRoll_Kim",
-   "method": "MGSE_ZHU",
+   "method": "LI",
    "n": 13,
-   "mean": 0.10791037843544599,
-   "sd": 0.1529948266472458,
-   "within10": 0.46153846153846156,
+   "mean": 0.07077153159236407,
+   "sd": 0.12627322928830123,
+   "within10": 0.6923076923076923,
    "within20": 0.6923076923076923
+  },
+  {
+   "material": "Cr5_WorkRoll_Kim",
+   "method": "NINIC",
+   "n": 19,
+   "mean": 0.12338395544841257,
+   "sd": 0.1778405835042132,
+   "within10": 0.2631578947368421,
+   "within20": 0.5263157894736842
   },
   {
    "material": "Cr5_WorkRoll_Kim",
    "method": "MWCM",
    "n": 17,
-   "mean": 0.13069683689727918,
+   "mean": 0.13069683689727898,
    "sd": 0.47104984707285136,
    "within10": 0.7058823529411765,
    "within20": 0.8823529411764706
   },
   {
    "material": "Cr5_WorkRoll_Kim",
-   "method": "NINIC",
+   "method": "LIU2021",
    "n": 19,
-   "mean": 0.12338395544841252,
-   "sd": 0.17784058350421325,
-   "within10": 0.2631578947368421,
-   "within20": 0.5263157894736842
+   "mean": 0.3020826147467724,
+   "sd": 0.4170966561963156,
+   "within10": 0.05263157894736842,
+   "within20": 0.3157894736842105
   },
   {
    "material": "Cr5_WorkRoll_Kim",
-   "method": "MGSE_YU",
-   "n": 19,
-   "mean": 0.3671617153346977,
-   "sd": 0.3387297971989248,
-   "within10": 0.2631578947368421,
-   "within20": 0.3684210526315789
+   "method": "MGSE_ZHU",
+   "n": 13,
+   "mean": 0.10791038387417515,
+   "sd": 0.1529948273440487,
+   "within10": 0.46153846153846156,
+   "within20": 0.6923076923076923
   },
   {
    "material": "Cr5_WorkRoll_Kim",
    "method": "VSE",
    "n": 19,
-   "mean": 0.14446749321429178,
-   "sd": 0.2677907432399652,
+   "mean": 0.14446749321429153,
+   "sd": 0.26779074323996516,
    "within10": 0.05263157894736842,
    "within20": 0.21052631578947367
+  },
+  {
+   "material": "Cr5_WorkRoll_Kim",
+   "method": "MGSE_YU",
+   "n": 19,
+   "mean": 0.36716171697766087,
+   "sd": 0.33872979712711293,
+   "within10": 0.2631578947368421,
+   "within20": 0.3684210526315789
+  },
+  {
+   "material": "Cr5_WorkRoll_Kim",
+   "method": "MCD",
+   "n": 19,
+   "mean": 0.26021423567185337,
+   "sd": 0.34791808966542687,
+   "within10": 0.15789473684210525,
+   "within20": 0.47368421052631576
   },
   {
    "material": "Cr5_WorkRoll_Kim",
@@ -4815,91 +5525,73 @@
   },
   {
    "material": "Cr5_WorkRoll_Kim",
-   "method": "MCD",
-   "n": 19,
-   "mean": 0.26021423567185653,
-   "sd": 0.34791808966542687,
-   "within10": 0.15789473684210525,
-   "within20": 0.47368421052631576
-  },
-  {
-   "material": "Cr5_WorkRoll_Kim",
    "method": "GSA",
    "n": 19,
-   "mean": 0.3717757531969915,
-   "sd": 0.3466464302887653,
+   "mean": 0.3717757531969932,
+   "sd": 0.34664643028876535,
    "within10": 0.2631578947368421,
    "within20": 0.3684210526315789
   },
   {
    "material": "Cr5_WorkRoll_Kim",
-   "method": "LIU2021",
-   "n": 19,
-   "mean": 0.30208261398796143,
-   "sd": 0.41709665612516683,
-   "within10": 0.05263157894736842,
-   "within20": 0.3157894736842105
-  },
-  {
-   "material": "Cr5_WorkRoll_Kim",
    "method": "PBP",
    "n": 19,
-   "mean": 0.2803968620959225,
-   "sd": 0.6577831930610152,
+   "mean": 0.28039686209592235,
+   "sd": 0.657783193061015,
    "within10": 0.5263157894736842,
-   "within20": 0.7894736842105263
-  },
-  {
-   "material": "Cr5_WorkRoll_Kim",
-   "method": "MMMH",
-   "n": 19,
-   "mean": 0.04642471217031723,
-   "sd": 0.16622294798799384,
-   "within10": 0.47368421052631576,
    "within20": 0.7894736842105263
   },
   {
    "material": "Cr5_WorkRoll_Kim",
    "method": "MMP",
    "n": 19,
-   "mean": 0.04644010031797739,
+   "mean": 0.04644010031797713,
    "sd": 0.16954412205840963,
    "within10": 0.42105263157894735,
    "within20": 0.7894736842105263
   },
   {
    "material": "Cr5_WorkRoll_Kim",
+   "method": "MMMH",
+   "n": 19,
+   "mean": 0.04642471217031683,
+   "sd": 0.16622294798799384,
+   "within10": 0.47368421052631576,
+   "within20": 0.7894736842105263
+  },
+  {
+   "material": "Cr5_WorkRoll_Kim",
    "method": "VHN",
    "n": 19,
-   "mean": 0.07573491462171453,
-   "sd": 0.09274890704756636,
+   "mean": 0.07573491462171456,
+   "sd": 0.0927489070475663,
    "within10": 0.631578947368421,
    "within20": 0.8421052631578947
   },
   {
    "material": "Cr5_WorkRoll_Kim",
+   "method": "CROSSLAND",
+   "n": 19,
+   "mean": 0.044273689139637355,
+   "sd": 0.08465143500212784,
+   "within10": 0.7894736842105263,
+   "within20": 0.9473684210526315
+  },
+  {
+   "material": "Cr5_WorkRoll_Kim",
    "method": "SINES",
    "n": 19,
-   "mean": 0.2809727685838068,
+   "mean": 0.2809727685838071,
    "sd": 0.3546287303316033,
    "within10": 0.42105263157894735,
    "within20": 0.47368421052631576
   },
   {
    "material": "Cr5_WorkRoll_Kim",
-   "method": "CROSSLAND",
-   "n": 19,
-   "mean": 0.04427368913963752,
-   "sd": 0.08465143500212793,
-   "within10": 0.7894736842105263,
-   "within20": 0.9473684210526315
-  },
-  {
-   "material": "Cr5_WorkRoll_Kim",
    "method": "COIN",
    "n": 19,
-   "mean": 0.042110155449942954,
-   "sd": 0.2287158710128529,
+   "mean": 0.042110155449942524,
+   "sd": 0.22871587101285287,
    "within10": 0.3684210526315789,
    "within20": 0.5263157894736842
   },
@@ -4907,8 +5599,8 @@
    "material": "Cr5_WorkRoll_Kim",
    "method": "OTT",
    "n": 19,
-   "mean": 0.27653680787818247,
-   "sd": 0.3693019544164928,
+   "mean": 0.27653680787817975,
+   "sd": 0.3693019544164927,
    "within10": 0.15789473684210525,
    "within20": 0.47368421052631576
   },
@@ -4916,7 +5608,7 @@
    "material": "Cr5_WorkRoll_Kim",
    "method": "PI",
    "n": 19,
-   "mean": 0.2360888422103498,
+   "mean": 0.23608884221034945,
    "sd": 0.2698708173848577,
    "within10": 0.47368421052631576,
    "within20": 0.5789473684210527
@@ -4925,8 +5617,8 @@
    "material": "Cr5_WorkRoll_Kim",
    "method": "BP",
    "n": 19,
-   "mean": 0.049659361364011084,
-   "sd": 0.16782055512369398,
+   "mean": 0.049659361364011,
+   "sd": 0.16782055512369384,
    "within10": 0.47368421052631576,
    "within20": 0.7894736842105263
   },
@@ -4934,10 +5626,19 @@
    "material": "Cr5_WorkRoll_Kim",
    "method": "PDS_SWT",
    "n": 19,
-   "mean": 0.16578171063762034,
-   "sd": 0.2145732077413995,
+   "mean": 0.1657817106376203,
+   "sd": 0.21457320774139949,
    "within10": 0.47368421052631576,
    "within20": 0.631578947368421
+  },
+  {
+   "material": "Cr5_WorkRoll_Kim",
+   "method": "PAPADOPOULOS",
+   "n": 19,
+   "mean": 0.03478800067193223,
+   "sd": 0.09369402043464448,
+   "within10": 0.7368421052631579,
+   "within20": 0.9473684210526315
   },
   {
    "material": "Cr5_WorkRoll_Kim",
@@ -4950,30 +5651,21 @@
   },
   {
    "material": "Cr5_WorkRoll_Kim",
-   "method": "PAPADOPOULOS",
+   "method": "EK",
    "n": 19,
-   "mean": 0.03478800067193231,
-   "sd": 0.09369402043464453,
-   "within10": 0.7368421052631579,
-   "within20": 0.9473684210526315
+   "mean": 0.2364282184102201,
+   "sd": 0.31435517800246754,
+   "within10": 0.21052631578947367,
+   "within20": 0.47368421052631576
   },
   {
    "material": "Cr5_WorkRoll_Kim",
    "method": "SWTD",
    "n": 19,
-   "mean": 0.22105030789975066,
-   "sd": 0.2924665896464499,
+   "mean": 0.22105030789975064,
+   "sd": 0.29246658964644984,
    "within10": 0.47368421052631576,
    "within20": 0.631578947368421
-  },
-  {
-   "material": "Cr5_WorkRoll_Kim",
-   "method": "EK",
-   "n": 19,
-   "mean": 0.23642821841022005,
-   "sd": 0.31435517800246754,
-   "within10": 0.21052631578947367,
-   "within20": 0.47368421052631576
   }
  ]
 }
